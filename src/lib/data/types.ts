@@ -315,6 +315,15 @@ export interface Implementation {
 	note?: string;
 }
 
+/** Verification status for Gödel-theorem applicability (G1/G2) checks. */
+export type GuidanceStatus =
+	| 'not-applicable'
+	| 'lean-verified'
+	| 'partial'
+	| 'literature-only'
+	| 'unverified'
+	| 'unsupported';
+
 export interface CatalogNode {
 	id: NonEmptyString;
 	label: NonEmptyString;
@@ -330,17 +339,19 @@ export interface CatalogNode {
 	 * Gödel's first incompleteness theorem applies. Standard sufficient condition:
 	 * theory is r.e., consistent, and interprets Q. Also applies via essential
 	 * undecidability for theories too weak to interpret Q (e.g. R₀).
-	 * `true`/`false` = Lean-verified; 'literature-only'/'unverified' = no Lean instance decision.
-	 * A failed instance search is NOT evidence of `false`.
+	 * 'lean-verified' = Lean instance decision; 'literature-only'/'unverified' =
+	 * no Lean instance decision. A failed instance search is NOT evidence of
+	 * non-applicability.
 	 */
-	g1Applicable?: boolean | 'literature-only' | 'unverified';
+	g1Status: GuidanceStatus;
 	/**
 	 * Gödel's second incompleteness theorem applies (theory can formalize its own
 	 * provability and Con(T) is unprovable in T, given consistency).
-	 * `true`/`false` = Lean-verified; 'literature-only'/'unverified' = no Lean instance decision.
-	 * A failed instance search is NOT evidence of `false`.
+	 * 'lean-verified' = Lean instance decision; 'literature-only'/'unverified' =
+	 * no Lean instance decision. A failed instance search is NOT evidence of
+	 * non-applicability.
 	 */
-	g2Applicable?: boolean | 'literature-only' | 'unverified';
+	g2Status: GuidanceStatus;
 	/** True when the node intentionally has no Lean implementation (literature-only node). */
 	noLeanImplementation?: boolean;
 	notes?: string;

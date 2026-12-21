@@ -58,18 +58,15 @@ def parseLogicsRow (row : Array String) : Except String (Array String) := do
   let language ← sqlTextCell row 3 "language"
   let familyId ← sqlTextCell row 4 "family_id"
   let essentiallyUndecidable ← sqlOptionalNatCell row 5 "essentially_undecidable"
-  let g1Applicable ← sqlOptionalNatCell row 6 "g1_applicable"
-  let g1Status ← sqlOptionalTextCell row 7 "g1_status"
-  let g2Applicable ← sqlOptionalNatCell row 8 "g2_applicable"
-  let g2Status ← sqlOptionalTextCell row 9 "g2_status"
-  let noLeanImplementation ← sqlOptionalNatCell row 10 "no_lean_implementation"
-  let notes ← sqlOptionalTextCell row 11 "notes"
-  let description ← sqlTextCell row 12 "description"
-  let differences ← sqlTextCell row 13 "differences"
+  let g1Status ← sqlTextCell row 6 "g1_status"
+  let g2Status ← sqlTextCell row 7 "g2_status"
+  let noLeanImplementation ← sqlOptionalNatCell row 8 "no_lean_implementation"
+  let notes ← sqlOptionalTextCell row 9 "notes"
+  let description ← sqlTextCell row 10 "description"
+  let differences ← sqlTextCell row 11 "differences"
   return #[
     label, subtitle, kind, language, familyId, essentiallyUndecidable,
-    g1Applicable, g1Status, g2Applicable, g2Status, noLeanImplementation, notes,
-    description, differences
+    g1Status, g2Status, noLeanImplementation, notes, description, differences
   ]
 
 def parseMatrixRepoCellSemanticsRow (row : Array String) : Except String (Array String) := do
@@ -103,7 +100,7 @@ def writeDirectHumanMigration (inputDirectory outputDirectory : System.FilePath)
     ["id", "label", "description", "cluster_id"] parseCategoriesRow
   let logicsSql ← csvInsertSql inputDirectory "logics"
     ["label", "subtitle", "kind", "language", "family_id", "essentially_undecidable",
-      "g1_applicable", "g1_status", "g2_applicable", "g2_status", "no_lean_implementation", "notes",
+      "g1_status", "g2_status", "no_lean_implementation", "notes",
       "description", "differences"]
     parseLogicsRow
   let matrixCellSemanticsSql ← csvInsertSql inputDirectory "matrix_repo_cell_semantics"

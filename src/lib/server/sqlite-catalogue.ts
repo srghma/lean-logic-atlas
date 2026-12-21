@@ -2,6 +2,7 @@ import type { Database } from './sqlite-database';
 import type {
 	Citation,
 	EvidenceRef,
+	GuidanceStatus,
 	Implementation,
 	LogicZooPayload,
 	RelationStatus
@@ -60,21 +61,8 @@ export function readSqliteExport(db: Database): {
 		return value === 1;
 	}
 
-	function optionalApplicable(
-		row: DbRow,
-		prefix: 'g1' | 'g2'
-	): boolean | 'literature-only' | 'unverified' | undefined {
-		const applicable = row[`${prefix}_applicable`];
-		const status = optionalText(row, `${prefix}_status`);
-		if (applicable === null && status === undefined) return undefined;
-		if (typeof applicable === 'number' && (applicable === 0 || applicable === 1)) {
-			if (status !== 'lean-verified') throw new Error(`Invalid ${prefix} applicability status`);
-			return applicable === 1;
-		}
-		if (applicable === null && (status === 'literature-only' || status === 'unverified')) {
-			return status;
-		}
-		throw new Error(`Invalid ${prefix} applicability values`);
+	function guidanceStatus(row: DbRow, prefix: 'g1' | 'g2'): GuidanceStatus {
+		return enumText<GuidanceStatus>(row, `${prefix}_status`);
 	}
 
 	function formatCitation(citation: Citation): string {
@@ -118,8 +106,8 @@ export function readSqliteExport(db: Database): {
 		const essentiallyUndecidable = optionalBoolean(row, 'essentially_undecidable');
 		const noLeanImplementation = optionalBoolean(row, 'no_lean_implementation');
 		const notes = optionalText(row, 'notes');
-		const g1Applicable = optionalApplicable(row, 'g1');
-		const g2Applicable = optionalApplicable(row, 'g2');
+		const g1Status = guidanceStatus(row, 'g1');
+		const g2Status = guidanceStatus(row, 'g2');
 		return {
 			label,
 			subtitle: text(row, 'subtitle'),
@@ -129,8 +117,8 @@ export function readSqliteExport(db: Database): {
 			cluster: enumText<NaturalNode['cluster']>(row, 'cluster_id'),
 			implementations: implementationsByLogic.get(label) ?? [],
 			...(essentiallyUndecidable === undefined ? {} : { essentiallyUndecidable }),
-			...(g1Applicable === undefined ? {} : { g1Applicable }),
-			...(g2Applicable === undefined ? {} : { g2Applicable }),
+			g1Status,
+			g2Status,
 			...(noLeanImplementation === undefined ? {} : { noLeanImplementation }),
 			...(notes === undefined ? {} : { notes })
 		};

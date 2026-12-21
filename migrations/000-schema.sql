@@ -90,14 +90,14 @@ CREATE TABLE logics (
   essentially_undecidable INTEGER CHECK (
     essentially_undecidable IS NULL OR essentially_undecidable IN (0, 1)
   ),
-  -- Boolean applicability and its verification tier are separate facts.
-  g1_applicable INTEGER CHECK (g1_applicable IS NULL OR g1_applicable IN (0, 1)),
-  g1_status TEXT CHECK (g1_status IS NULL OR g1_status IN (
-    'lean-verified', 'partial', 'literature-only', 'unverified', 'unsupported'
+  -- Gödel theorem applicability as a single verification-status enum.
+  -- 'not-applicable' replaces the old (NULL, NULL) pair; 'lean-verified'
+  -- replaces the old (1, 'lean-verified') pair.
+  g1_status TEXT NOT NULL CHECK (g1_status IN (
+    'not-applicable', 'lean-verified', 'partial', 'literature-only', 'unverified', 'unsupported'
   )),
-  g2_applicable INTEGER CHECK (g2_applicable IS NULL OR g2_applicable IN (0, 1)),
-  g2_status TEXT CHECK (g2_status IS NULL OR g2_status IN (
-    'lean-verified', 'partial', 'literature-only', 'unverified', 'unsupported'
+  g2_status TEXT NOT NULL CHECK (g2_status IN (
+    'not-applicable', 'lean-verified', 'partial', 'literature-only', 'unverified', 'unsupported'
   )),
   no_lean_implementation INTEGER CHECK (
     no_lean_implementation IS NULL OR no_lean_implementation IN (0, 1)
@@ -105,16 +105,6 @@ CREATE TABLE logics (
   notes TEXT,
   description TEXT NOT NULL,
   differences TEXT NOT NULL,
-  CHECK (
-    (g1_applicable IS NULL AND g1_status IS NULL)
-    OR (g1_applicable IS NOT NULL AND g1_status = 'lean-verified')
-    OR (g1_applicable IS NULL AND g1_status IN ('literature-only', 'unverified'))
-  ),
-  CHECK (
-    (g2_applicable IS NULL AND g2_status IS NULL)
-    OR (g2_applicable IS NOT NULL AND g2_status = 'lean-verified')
-    OR (g2_applicable IS NULL AND g2_status IN ('literature-only', 'unverified'))
-  ),
   CHECK (
     label = trim(label, char(9,10,11,12,13,32))
     AND subtitle = trim(subtitle, char(9,10,11,12,13,32))

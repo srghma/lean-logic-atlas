@@ -1173,16 +1173,16 @@
 							</dd>
 						</div>
 					{/if}
-					{#if selectedCatalogNode?.g1Applicable !== undefined}
+					{#if selectedCatalogNode && selectedCatalogNode.g1Status !== 'not-applicable'}
 						<div>
 							<dt class="text-zinc-500">G1</dt>
-							<dd class="text-zinc-300">{selectedCatalogNode?.g1Applicable}</dd>
+							<dd class="text-zinc-300">{selectedCatalogNode.g1Status}</dd>
 						</div>
 					{/if}
-					{#if selectedCatalogNode?.g2Applicable !== undefined}
+					{#if selectedCatalogNode && selectedCatalogNode.g2Status !== 'not-applicable'}
 						<div>
 							<dt class="text-zinc-500">G2</dt>
-							<dd class="text-zinc-300">{selectedCatalogNode?.g2Applicable}</dd>
+							<dd class="text-zinc-300">{selectedCatalogNode.g2Status}</dd>
 						</div>
 					{/if}
 					{#if selectedNode.noLeanImplementation}
