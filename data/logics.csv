@@ -192,3 +192,4 @@ Z₂,Second-order arithmetic (Foundation),theory,second-order,first-second-order
 Σ¹ₖ,Second-order alternation hierarchy,logic,second-order,first-second-order,,not-applicable,not-applicable,,Split from sol — audit T4.1/T2.8,,
 Σ₃ Normal Forms,Σ₃/Π₃ CNF/DNF normal forms (cslib-frontier),framework,propositional,propositional,,not-applicable,not-applicable,,Added from audit T1.2 — frontier Σ₃ normal forms,,
 Ω₁,Omega-1 axiom: ∀x ∃y (y = x^(log x)) — smash function,theory,arithmetic,program-arithmetic,,not-applicable,not-applicable,,Foundation/Zoo/arithmetic.json,,
+Sea Battle,Pedagogical Sea-Battle Temporal Example,pedagogical,temporal,temporal-process,,not-applicable,not-applicable,1,CSwL/SeaBattle.lean,Educational chapter ('Batalha Naval') modeling turns/actions and future-contingents.,Found only in CSwL as a pedagogical Verso chapter.

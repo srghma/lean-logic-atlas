@@ -1,8 +1,8 @@
 /**
  * Cross-file consistency validation.
  *
- * Callers pass the matrix coverage stored in matrix_logic_nodes; no legacy
- * TypeScript mapping is used as a fallback.
+ * Callers pass coverage derived from the logics catalog and implementation
+ * rows; no legacy TypeScript mapping is used as a fallback.
  * Structural inconsistencies throw; grammar failures can optionally remain
  * warnings so the detail drawer can display them.
  */

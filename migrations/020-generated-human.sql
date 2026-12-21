@@ -17,6 +17,7 @@ INSERT INTO logics (label, subtitle, kind, language, family_id, essentially_unde
 ('Program WP', 'Weakest precondition for imperative programs (cslib-frontier)', 'calculus', 'program', 'program-arithmetic', NULL, 'not-applicable', 'not-applicable', NULL, 'Split from hoare-wp — audit T4.1', '', ''),
 ('Redundancy', 'Redundancy proof system (LRAT/RUP)', 'proof-system', 'propositional', 'propositional', NULL, 'not-applicable', 'not-applicable', NULL, 'Added from audit T4.1 — frontier proof systems', '', ''),
 ('Resolution', 'Resolution proof system for propositional logic', 'proof-system', 'propositional', 'propositional', NULL, 'not-applicable', 'not-applicable', NULL, 'Added from audit T1.2/T4.1 — frontier proof systems', 'Resolution, Frege, Extended Frege, Cutting Planes, Stabbing Planes, Polynomial Calculus, Nullstellensatz, IPS, and Sum-of-Squares.', 'Unique to cslib-frontier; built for proof-size/degree/space lower and upper bounds rather than general logical metatheory.'),
+('Sea Battle', 'Pedagogical Sea-Battle Temporal Example', 'pedagogical', 'temporal', 'temporal-process', NULL, 'not-applicable', 'not-applicable', 1, 'CSwL/SeaBattle.lean', 'Educational chapter (''Batalha Naval'') modeling turns/actions and future-contingents.', 'Found only in CSwL as a pedagogical Verso chapter.'),
 ('A (Artemov)', 'GL + {¬□ⁿ⊥} (≊ PL(PA, PA + Con_ω(PA)))', 'logic', 'modal', 'modal-provability', NULL, 'not-applicable', 'not-applicable', NULL, 'Foundation/Zoo/provability_logic.typ', '', ''),
 ('BTL (Tense)', 'Basic Temporal Logic with future & past modalities', 'logic', 'modal', 'temporal-process', NULL, 'not-applicable', 'not-applicable', NULL, NULL, 'Bidirectional tense logic with future (F/G) and past (P/H) temporal modalities.', 'Implemented exclusively in cslib as a bidirectional specialization of multimodal logic.'),
 ('CLL (cslib)', 'Classical linear logic (cslib)', 'logic', 'linear', 'linear', NULL, 'not-applicable', 'not-applicable', NULL, 'Split from cll — audit T4.1', 'Full propositional classical linear logic with multiplicatives (⊗, ⅋), additives (&, ⊕), exponentials (!, ?), units, and De Morgan duality.', 'Implemented in cslib (propositional sequent calculus + phase semantics; CutElimination.lean has TODOs) and unity-of-logic (CLL.Formula and polarized sequent calculus CLL.LLK). Foundation''s first-order LL, GoI, and coherence spaces were removed in PR #855.'),
@@ -207,6 +208,7 @@ INSERT INTO logics (label, subtitle, kind, language, family_id, essentially_unde
 INSERT INTO matrix_repo_cell_semantics (logic_label, repo_id, status, note) VALUES
 ('CLL⁻ (CLC)', 'unity-of-logic', 'verified', 'CLLneg.Formula and calculus CLLneg.CLC.'),
 ('Resolution', 'cslib-frontier', 'verified', NULL),
+('Sea Battle', 'CSwL', 'pedagogical', 'Pedagogical Verso chapter CSwL/SeaBattle.lean (Batalha Naval).'),
 ('BTL (Tense)', 'cslib', 'verified', NULL),
 ('CLL (cslib)', 'Foundation', 'removed', 'Removed in PR #855 (July 2026): first-order LL, GoI, coherence spaces'),
 ('CLL (cslib)', 'unity-of-logic', 'verified', 'CLL.Formula and polarized sequent calculus CLL.LLK.'),
