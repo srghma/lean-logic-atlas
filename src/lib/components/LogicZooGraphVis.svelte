@@ -585,6 +585,7 @@
 
 	function movePan(event: MouseEvent) {
 		if (!panStart || !graphContainer) return;
+		event.preventDefault();
 		graphContainer.scrollLeft = panStart.left - (event.clientX - panStart.x);
 		graphContainer.scrollTop = panStart.top - (event.clientY - panStart.y);
 	}
@@ -594,11 +595,9 @@
 		panning = false;
 	}
 
-	$effect(() => {
-		if (!graphContainer) return;
-		graphContainer.addEventListener('mousedown', startPan);
-		return () => graphContainer.removeEventListener('mousedown', startPan);
-	});
+	function preventMiddleAuxClick(event: MouseEvent) {
+		if (event.button === 1) event.preventDefault();
+	}
 
 	function nodeAccent(node: LogicZooNode): string {
 		if (isMetaNode(node)) return '#71717a';
@@ -918,8 +917,11 @@
 			? 'flex min-h-0 flex-1 flex-col gap-4 lg:flex-row'
 			: `grid gap-4 ${selectedNode ? 'lg:grid-cols-[1fr_380px]' : ''}`}
 	>
+		<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 		<div
 			bind:this={graphContainer}
+			onmousedown={startPan}
+			onauxclick={preventMiddleAuxClick}
 			role="application"
 			aria-label="Logic zoo graph canvas — middle-drag to pan"
 			class:cursor-grabbing={panning}
