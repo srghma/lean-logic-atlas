@@ -204,8 +204,10 @@
 		{/if}
 	</div>
 
-	<!-- Matrix Table -->
-	<div class="overflow-x-auto rounded-xl border border-zinc-800 bg-zinc-900/40 shadow-xl">
+	<!-- Matrix Table: viewport-height scroll container so the horizontal
+	     scrollbar stays visible at the bottom of the viewport instead of
+	     sitting at the bottom of the full 193-row table. -->
+	<div class="max-h-[calc(100vh-12rem)] overflow-auto rounded-xl border border-zinc-800 bg-zinc-900/40 shadow-xl">
 		<table class="w-full min-w-[1280px] border-collapse text-left text-xs">
 			<thead
 				class="sticky top-0 z-10 bg-zinc-900/95 text-[11px] tracking-wider text-zinc-400 uppercase backdrop-blur"
