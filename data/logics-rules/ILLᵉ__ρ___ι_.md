@@ -6,9 +6,9 @@ _Extended intuitionistic linear logic: the full linear language shared with $\ma
 
 ## Formulas and Abbreviations
 
-$$A, B ::= X \mid \top \mid \bot \mid 1 \mid 0 \mid A \otimes B \mid A \parr B \mid A \,\&\, B \mid A \oplus B \mid {\neg}A \mid {!A} \mid {?A}$$
+$$A, B ::= X \mid \top \mid \bot \mid 1 \mid 0 \mid A \otimes B \mid A \mathbin{⅋} B \mid A \,\&\, B \mid A \oplus B \mid {\neg}A \mid {!A} \mid {?A}$$
 
-$$A \multimap B := ({\neg}A) \parr B \qquad (\text{up-linear implication})$$
+$$A \multimap B := ({\neg}A) \mathbin{⅋} B \qquad (\text{up-linear implication})$$
 
 ## Identity, Cut, and Structural Rules
 
@@ -38,7 +38,7 @@ $$\dfrac{!\Delta, A \vdash {?}\Gamma}{!\Delta, {?}A \vdash {?}\Gamma} \quad (?L^
 
 ## Connective Rules
 
-The connective rules have the same shapes as in $\mathbf{LLK}$: units $1_R, 0_L, \top_L, \top_R, \bot_L, \bot_R$; multiplicatives $\otimes_L, \otimes_R, {\parr}_L, {\parr}_R$; additives $\&_{Li}, \&R, \oplus_L, \oplus_{Ri}$; and linear negation ${\neg}L, {\neg}R$.
+The connective rules have the same shapes as in $\mathbf{LLK}$: units $1_R, 0_L, \top_L, \top_R, \bot_L, \bot_R$; multiplicatives $\otimes_L, \otimes_R, {\mathbin{⅋}}_L, {\mathbin{⅋}}_R$; additives $\&_{Li}, \&R, \oplus_L, \oplus_{Ri}$; and linear negation ${\neg}L, {\neg}R$.
 
 ## Additional Laws ($\mathbf{ILC}_\iota$ Only: Weakly Distributive Rules)
 

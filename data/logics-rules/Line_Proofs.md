@@ -7,7 +7,7 @@ _A generic framework for line-based DAG derivations, factored once over an arbit
 ## Formulas and Abbreviations
 
 $$
-\text{rule } R ::= (\text{premises} \vdash \text{concl}) \qquad (\text{axioms have premises} = [\])
+\text{rule } R ::= (\text{premises} \vdash \text{concl}) \qquad (\text{axioms have premises} = [])
 $$
 
 A derivation `LineProof R Γ` is a reverse-chronological list of lines, each a hypothesis from $\Gamma$ or the conclusion of a rule of $R$ applied to earlier lines.

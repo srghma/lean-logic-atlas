@@ -20,6 +20,7 @@
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
 		"catalog:validate": "just check",
+		"validate:markdown": "bun scripts/validate-markdown-latex.ts",
 		"audit": "just check",
 		"test": "vitest run"
 	},

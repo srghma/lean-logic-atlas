@@ -29,7 +29,7 @@ $$\dfrac{}{v \Leftrightarrow \psi} \quad (\mathrm{ext}),\qquad v \text{ fresh: }
 
 $$\begin{aligned}
 &\mathbf{EF} \text{ is sound and implicationally complete; it refutes exactly the unsatisfiable CNFs}
-&& (\text{soundness & completeness}) \\
+&& (\text{soundness \& completeness}) \\
 &\text{a straight-line De Morgan Boolean program with } g \text{ shared gates compiles into } g \text{ extension axioms}
 && (\text{circuit wire-extension, size} \le 11 \cdot g) \\
 &\text{satisfying valuations of the extension axioms are precisely those carrying the circuit trace on every wire}

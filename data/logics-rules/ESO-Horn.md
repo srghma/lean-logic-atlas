@@ -33,7 +33,7 @@ $$
 
 $$\begin{aligned}
 &\text{the closed relations are exactly the pre-fixed points of the immediate-consequence operator}
-&& (\text{closed_iff_consequence_le}) \\
+&& (\text{closed\_iff\_consequence\_le}) \\
 &\text{truth is decided by the single canonical least fixed point, with no search over relations}
 && (\text{least-model semantics}) \\
 &\text{SO∃-Horn embeds into ordinary ESO preserving truth (}toESO\text{)}

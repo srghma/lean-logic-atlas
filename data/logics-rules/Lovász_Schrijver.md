@@ -27,7 +27,7 @@ $$\begin{aligned}
 &\text{sound over } \{0,1\}^V \text{ for } \mathbf{LS}, \mathbf{LS}_+ \text{, and over } [0,1]^V \text{ for } \mathbf{boxLift}
 && (\text{soundness}) \\
 &\mathbf{Resolution} \leq_p \mathbf{LS} \leq_p \mathbf{LS}_+ \text{, and } \mathbf{LS} \text{ / } \mathbf{LS}_+ \text{ are refutation complete}
-&& (\text{simulation & completeness}) \\
+&& (\text{simulation \& completeness}) \\
 &\mathbf{LS}_+ \text{ refutes the pigeonhole principle } \mathrm{PHP}^m_n \ (m > n) \text{ in round } 1, \text{ while } \mathbf{LS} \text{ needs rank} \geq n - 1
 && (\mathbf{LS} \subsetneq \mathbf{LS}_+ \text{ separation}) \\
 &\mathbf{LS} \text{ and } \mathbf{LS}_+ \text{ have exact rank } n \text{ on the Chvátal–Cook–Hartmann half-cube corner system}

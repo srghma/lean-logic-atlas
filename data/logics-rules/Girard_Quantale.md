@@ -31,11 +31,11 @@ $$\begin{aligned}
 
 $$\begin{aligned}
 &\llbracket \top \rrbracket = 1, \quad \llbracket \bot \rrbracket = d, \quad \llbracket 1 \rrbracket = \top, \quad \llbracket 0 \rrbracket = \bot \\
-&\llbracket A \otimes B \rrbracket = a * b, \quad \llbracket A \parr B \rrbracket = (a^\perp * b^\perp)^\perp \\
+&\llbracket A \otimes B \rrbracket = a * b, \quad \llbracket A \mathbin{⅋} B \rrbracket = (a^\perp * b^\perp)^\perp \\
 &\llbracket A \,\&\, B \rrbracket = a \sqcap b, \quad \llbracket A \oplus B \rrbracket = a \sqcup b, \quad \llbracket {\neg}A \rrbracket = a^\perp, \quad \llbracket {!A} \rrbracket = !a, \quad \llbracket {?A} \rrbracket = (!(a^\perp))^\perp
 \end{aligned}$$
 
-A sequent $\Delta \vdash \Gamma$ is **valid** when $\prod \llbracket \Delta \rrbracket \le {\parr} \llbracket \Gamma \rrbracket$, i.e. $\prod \llbracket \Delta \rrbracket * \prod \llbracket \Gamma \rrbracket^\perp \le d$.
+A sequent $\Delta \vdash \Gamma$ is **valid** when $\prod \llbracket \Delta \rrbracket \le {\mathbin{⅋}} \llbracket \Gamma \rrbracket$, i.e. $\prod \llbracket \Delta \rrbracket * \prod \llbracket \Gamma \rrbracket^\perp \le d$.
 
 ## Key Facts
 

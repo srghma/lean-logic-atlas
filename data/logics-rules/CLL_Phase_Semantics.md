@@ -18,7 +18,7 @@ With $X \cdot Y$ the pointwise product and $I$ the idempotents belonging to $1$:
 
 $$X^\perp \quad\text{(linear negation of a fact; cslib postfix \texttt{ᗮ})} \qquad X \otimes Y := (X \cdot Y)^{\perp\perp} \quad\text{(tensor)}$$
 
-$$X \mathbin{\parr} Y := (X^\perp \cdot Y^\perp)^\perp \quad\text{(par)} \qquad X \multimap Y := (X \cdot Y^\perp)^\perp = \{m \mid \forall x \in X.\, m\cdot x \in Y\}$$
+$$X \mathbin{⅋} Y := (X^\perp \cdot Y^\perp)^\perp \quad\text{(par)} \qquad X \multimap Y := (X \cdot Y^\perp)^\perp = \{m \mid \forall x \in X.\, m\cdot x \in Y\}$$
 
 $$X \mathbin{\&} Y := X \cap Y \quad\text{(with)} \qquad X \oplus Y := (X \cup Y)^{\perp\perp} \quad\text{(oplus)}$$
 
@@ -30,14 +30,14 @@ Constants: $1 := \bot^\perp$, $0 := \top^\perp$, $\bot := \{1\}^\perp$, $\top :=
 
 $$(X^\perp)^\perp = X, \qquad (\bot)^\perp = 1, \qquad (1)^\perp = \bot, \qquad (\top)^\perp = 0, \qquad (0)^\perp = \top$$
 
-$$1 \otimes X = X, \qquad \bot \mathbin{\parr} X = X, \qquad \top \mathbin{\&} X = X, \qquad 0 \oplus X = X$$
+$$1 \otimes X = X, \qquad \bot \mathbin{⅋} X = X, \qquad \top \mathbin{\&} X = X, \qquad 0 \oplus X = X$$
 
-$$(X \otimes Y)^\perp = X^\perp \mathbin{\parr} Y^\perp, \qquad (X \oplus Y)^\perp = X^\perp \mathbin{\&} Y^\perp \quad\text{(De Morgan)}$$
+$$(X \otimes Y)^\perp = X^\perp \mathbin{⅋} Y^\perp, \qquad (X \oplus Y)^\perp = X^\perp \mathbin{\&} Y^\perp \quad\text{(De Morgan)}$$
 
-$$X \otimes (Y \oplus Z) = (X \otimes Y) \oplus (X \otimes Z), \qquad X \mathbin{\parr} (Y \mathbin{\&} Z) = (X \mathbin{\parr} Y) \mathbin{\&} (X \mathbin{\parr} Z)$$
+$$X \otimes (Y \oplus Z) = (X \otimes Y) \oplus (X \otimes Z), \qquad X \mathbin{⅋} (Y \mathbin{\&} Z) = (X \mathbin{⅋} Y) \mathbin{\&} (X \mathbin{⅋} Z)$$
 
 A fact $X$ is **valid** (`IsValid`) when $1 \in X$; $X \mathbin{\&} Y$ is valid iff both $X$ and $Y$ are.
 
 ## Interpretation of Propositions
 
-Given a valuation $v$ of atoms to facts, $\llbracket P \rrbracket_v$ (`interpProp`) maps: $\mathrm{atom}\;a \mapsto v(a)$, $\mathrm{atomDual}\;a \mapsto (v(a))^\perp$, $1 \mapsto 1$, $0 \mapsto 0$, $\top \mapsto \top$, $\bot \mapsto \bot$, and each connective to its fact operation ($\otimes$, $\parr$, $\&$, $\oplus$, $!$, ${?}$).
+Given a valuation $v$ of atoms to facts, $\llbracket P \rrbracket_v$ (`interpProp`) maps: $\mathrm{atom}\;a \mapsto v(a)$, $\mathrm{atomDual}\;a \mapsto (v(a))^\perp$, $1 \mapsto 1$, $0 \mapsto 0$, $\top \mapsto \top$, $\bot \mapsto \bot$, and each connective to its fact operation ($\otimes$, $\mathbin{⅋}$, $\&$, $\oplus$, $!$, ${?}$).

@@ -37,7 +37,7 @@ $$\begin{aligned}
 &\text{over any commutative semiring, every common zero of } F \text{ is a zero of } q
 && (\text{soundness}) \\
 &\text{over a nontrivial commutative ring, refutations certify unsatisfiability of Boolean polynomial systems and CNFs}
-&& (\text{Boolean & CNF refutation soundness}) \\
+&& (\text{Boolean \& CNF refutation soundness}) \\
 &\text{over a field, } \mathbf{IPS} \text{ refutability coincides with Nullstellensatz refutability}
 && (\text{completeness over fields})
 \end{aligned}$$

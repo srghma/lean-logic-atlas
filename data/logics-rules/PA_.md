@@ -45,8 +45,8 @@ From these axioms one can derive the familiar ordered semiring properties:
 $$\begin{aligned}
 &0 \cdot x = 0 && \text{(zeroMul, from mulZero + mulComm)} \\
 &1 \cdot x = x && \text{(oneMul, from mulOne + mulComm)} \\
-&x \leq y \leftrightarrow x < y + 1 && \text{(le_iff_lt_succ)} \\
-&x < y \leftrightarrow x + 1 \leq y && \text{(lt_iff_succ_le)} \\
+&x \leq y \leftrightarrow x < y + 1 && \text{(le\_iff\_lt\_succ)} \\
+&x < y \leftrightarrow x + 1 \leq y && \text{(lt\_iff\_succ\_le)} \\
 &\text{Every model of } \mathbf{PA}^- \text{ is a commutative semiring with a linear order compatible with } +, \cdot
 \end{aligned}$$
 

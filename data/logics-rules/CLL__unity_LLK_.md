@@ -8,9 +8,9 @@ _Notational convention (this project): $\top$ is the unit of $\otimes$ and $1$ i
 
 ## Formulas and Abbreviations
 
-$$A, B ::= X \mid \top \mid \bot \mid 1 \mid 0 \mid A \otimes B \mid A \parr B \mid A \,\&\, B \mid A \oplus B \mid {\neg}A \mid {!A} \mid {?A}$$
+$$A, B ::= X \mid \top \mid \bot \mid 1 \mid 0 \mid A \otimes B \mid A \mathbin{⅋} B \mid A \,\&\, B \mid A \oplus B \mid {\neg}A \mid {!A} \mid {?A}$$
 
-$${\neg}A = A^\perp \;(\text{linear negation}), \qquad A \multimap B := ({\neg}A) \parr B$$
+$${\neg}A = A^\perp \;(\text{linear negation}), \qquad A \multimap B := ({\neg}A) \mathbin{⅋} B$$
 
 ## Identity, Cut, and Structural Rules
 
@@ -58,9 +58,9 @@ $$\dfrac{\Delta, A_1, A_2 \vdash \Gamma}{\Delta, A_1 \otimes A_2 \vdash \Gamma} 
 \qquad
 \dfrac{\Delta_1 \vdash B_1, \Gamma_1 \quad \Delta_2 \vdash B_2, \Gamma_2}{\Delta_1, \Delta_2 \vdash B_1 \otimes B_2, \Gamma_1, \Gamma_2} \quad (\otimes_R)$$
 
-$$\dfrac{\Delta_1, A_1 \vdash \Gamma_1 \quad \Delta_2, A_2 \vdash \Gamma_2}{\Delta_1, \Delta_2, A_1 \parr A_2 \vdash \Gamma_1, \Gamma_2} \quad (\parr_L)
+$$\dfrac{\Delta_1, A_1 \vdash \Gamma_1 \quad \Delta_2, A_2 \vdash \Gamma_2}{\Delta_1, \Delta_2, A_1 \mathbin{⅋} A_2 \vdash \Gamma_1, \Gamma_2} \quad (\mathbin{⅋}_L)
 \qquad
-\dfrac{\Delta \vdash B_1, B_2, \Gamma}{\Delta \vdash B_1 \parr B_2, \Gamma} \quad (\parr_R)$$
+\dfrac{\Delta \vdash B_1, B_2, \Gamma}{\Delta \vdash B_1 \mathbin{⅋} B_2, \Gamma} \quad (\mathbin{⅋}_R)$$
 
 Additives:
 

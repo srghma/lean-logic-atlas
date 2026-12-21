@@ -8,9 +8,9 @@ _The multiplicative fragment of classical linear logic, defined in cslib as a **
 
 CLL propositions restricted to the multiplicatives and units (`Proposition.IsMLL`):
 
-$$A ::= p \mid p^\perp \mid 1 \mid \bot \mid A \otimes B \mid A \mathbin{\parr} B$$
+$$A ::= p \mid p^\perp \mid 1 \mid \bot \mid A \otimes B \mid A \mathbin{⅋} B$$
 
-(all other CLL constructors — $0$, $\top$, $\oplus$, $\&$, $!$, ${?}$ — are excluded). Duality stays within MLL (`isMLL_dual`): $(A \otimes B)^\perp = A^\perp \mathbin{\parr} B^\perp$, $1^\perp = \bot$.
+(all other CLL constructors — $0$, $\top$, $\oplus$, $\&$, $!$, ${?}$ — are excluded). Duality stays within MLL (`isMLL_dual`): $(A \otimes B)^\perp = A^\perp \mathbin{⅋} B^\perp$, $1^\perp = \bot$.
 
 ## Sequents and Rules
 
@@ -20,7 +20,7 @@ $$\dfrac{}{\vdash \{A, A^\perp\}} \;(\texttt{ax}) \qquad\qquad \dfrac{}{\vdash \
 
 $$\dfrac{\vdash \Gamma}{\vdash \bot, \Gamma} \;(\texttt{bot}) \qquad\qquad \dfrac{\vdash A, \Gamma \quad \vdash B, \Delta}{\vdash A \otimes B, \Gamma + \Delta} \;(\texttt{tensor})$$
 
-$$\dfrac{\vdash A, B, \Gamma}{\vdash A \mathbin{\parr} B, \Gamma} \;(\texttt{parr}) \qquad\qquad \dfrac{\vdash A, \Gamma \quad \vdash A^\perp, \Delta}{\vdash \Gamma + \Delta} \;(\texttt{cut})$$
+$$\dfrac{\vdash A, B, \Gamma}{\vdash A \mathbin{⅋} B, \Gamma} \;(\texttt{parr}) \qquad\qquad \dfrac{\vdash A, \Gamma \quad \vdash A^\perp, \Delta}{\vdash \Gamma + \Delta} \;(\texttt{cut})$$
 
 ## Bundled Fragment
 

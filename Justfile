@@ -14,8 +14,12 @@ test:
 check-types:
     bun run check
 
+# Validate LaTeX in every Markdown file
+validate-markdown:
+    bun run validate:markdown
+
 # Run all checks against the SQLite catalogue
-check: catalogue test check-types
+check: catalogue test check-types validate-markdown
 
 # Full Lean pipeline: generate SQL, build SQLite DB, export JSON, validate
 catalogue:

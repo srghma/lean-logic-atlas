@@ -2,7 +2,7 @@
 
 > **Gödel Incompleteness Status:** **Cannot prove Gödel 1 or Gödel 2** (a semantics construction for the decidable propositional logic $\mathbf{MLL}$; it is not a theory of arithmetic).
 
-_Simplified Geometry of Interaction for multiplicative linear logic without neutrals (unit-free $\mathbf{MLL}$), after Girard (*GoI V*) and Seiller (*Interaction graphs: multiplicatives*). A **project** $\mathfrak{a}$ over a carrier $\alpha$ is a pair of a *wager* $\mathfrak{a}.\mathrm{wager} \in \mathbb{N}$ (a remnant of self-closed cycles) and a *plot* $\mathfrak{a}.\mathrm{plot} \in \mathrm{Perm}(\alpha)$ (a permutation of loci). Projects compose by $+$ (disjoint sum of loci) and $*$ (composition of plots), and interact via **execution** $\mathbin{\text{∷}}$ (trace), inducing a phase semantics of **conducts**._
+_Simplified Geometry of Interaction for multiplicative linear logic without neutrals (unit-free $\mathbf{MLL}$), after Girard (*GoI V*) and Seiller (*Interaction graphs: multiplicatives*). A **project** $\mathfrak{a}$ over a carrier $\alpha$ is a pair of a *wager* $\mathfrak{a}.\mathrm{wager} \in \mathbb{N}$ (a remnant of self-closed cycles) and a *plot* $\mathfrak{a}.\mathrm{plot} \in \mathrm{Perm}(\alpha)$ (a permutation of loci). Projects compose by $+$ (disjoint sum of loci) and $*$ (composition of plots), and interact via **execution** $\mathbin{∷}$ (trace), inducing a phase semantics of **conducts**._
 
 _Formalized in `Foundation-pre-855/Foundation/LinearLogic/MLL/GoI.lean` (structure `MLL.GoI.Project`, verified) on top of `Foundation/LinearLogic/MLL/Propositional.lean`._
 
@@ -68,7 +68,7 @@ $$
 $$
 
 $$
-\mathfrak{f} \mathbin{\text{∷}} \mathfrak{a} \;=\; \bigl(\mathfrak{f} * \mathfrak{a}.\mathrm{subtypeExtend}\bigr).\mathrm{trace}\ P
+\mathfrak{f} \mathbin{∷} \mathfrak{a} \;=\; \bigl(\mathfrak{f} * \mathfrak{a}.\mathrm{subtypeExtend}\bigr).\mathrm{trace}\ P
 \qquad (\text{execution; } \mathfrak{a} \text{ lives on the } P\text{-loci})
 $$
 
@@ -78,9 +78,9 @@ $$
 \begin{aligned}
 (\mathfrak{a}_1 + \mathfrak{b}_1) * (\mathfrak{a}_2 + \mathfrak{b}_2) & = \mathfrak{a}_1 * \mathfrak{a}_2 + \mathfrak{b}_1 * \mathfrak{b}_2 && (\text{distributivity of } * \text{ over } +) \\
 \langle \mathfrak{a} \mid \mathfrak{b} \rangle & = \langle \mathfrak{b} \mid \mathfrak{a} \rangle && (\text{commutativity of measurement}) \\
-\langle \mathfrak{f} \mid \mathfrak{a} + \mathfrak{b} \rangle & = \langle \mathfrak{f} \mathbin{\text{∷}} \mathfrak{a} \mid \mathfrak{b} \rangle && (\text{execution adjoint}) \\
-\mathfrak{f} \mathbin{\text{∷}} \mathfrak{a} \perp \mathfrak{b} & \Longleftrightarrow \mathfrak{f} \perp \mathfrak{a} + \mathfrak{b} && (\text{polarity adjoint}) \\
-(\mathfrak{f} \mathbin{\text{∷}} \mathfrak{a}) * \mathfrak{b} & = (\mathfrak{f} * \mathfrak{b}.\mathrm{subtypeExtend}) \mathbin{\text{∷}} \mathfrak{a} && (\text{execution--multiplication}) \\
+\langle \mathfrak{f} \mid \mathfrak{a} + \mathfrak{b} \rangle & = \langle \mathfrak{f} \mathbin{∷} \mathfrak{a} \mid \mathfrak{b} \rangle && (\text{execution adjoint}) \\
+\mathfrak{f} \mathbin{∷} \mathfrak{a} \perp \mathfrak{b} & \Longleftrightarrow \mathfrak{f} \perp \mathfrak{a} + \mathfrak{b} && (\text{polarity adjoint}) \\
+(\mathfrak{f} \mathbin{∷} \mathfrak{a}) * \mathfrak{b} & = (\mathfrak{f} * \mathfrak{b}.\mathrm{subtypeExtend}) \mathbin{∷} \mathfrak{a} && (\text{execution--multiplication}) \\
 A^{\perp\perp\perp} & = A^{\perp} \qquad A \subseteq A^{\perp\perp} && (\text{tripoler; bipoler closure})
 \end{aligned}
 $$
@@ -91,7 +91,7 @@ $$
 \begin{aligned}
 A \otimes B &:= \{\mathfrak{a} + \mathfrak{b} \mid \mathfrak{a} \in A,\ \mathfrak{b} \in B\}^{\perp\perp} \\
 A \mathbin{\text{⅋}} B &:= \{\mathfrak{a} + \mathfrak{b} \mid \mathfrak{a} \in A^{\perp},\ \mathfrak{b} \in B^{\perp}\}^{\perp} \\
-A \multimap B &:= \{\mathfrak{f} \mid \forall \mathfrak{a} \in A,\ \mathfrak{f} \mathbin{\text{∷}} \mathfrak{a} \in B\}
+A \multimap B &:= \{\mathfrak{f} \mid \forall \mathfrak{a} \in A,\ \mathfrak{f} \mathbin{∷} \mathfrak{a} \in B\}
 \end{aligned}
 $$
 

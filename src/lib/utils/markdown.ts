@@ -53,12 +53,15 @@ const mathInline = {
 };
 
 marked.use({ gfm: true, breaks: false });
-marked.use({ extensions: [mathBlock, mathInline] });
+// Shared with the Markdown LaTeX validator so both use the same math tokens.
+export const markdownMathExtensions = [mathBlock, mathInline];
+
+marked.use({ extensions: markdownMathExtensions });
 
 export function renderMarkdown(md: string): string {
-	return marked.parse(md, { async: false }) as string;
+	return marked.parse<string, string>(md, { async: false });
 }
 
 export function renderInlineMarkdown(md: string): string {
-	return marked.parseInline(md, { async: false }) as string;
+	return marked.parseInline<string, string>(md, { async: false });
 }

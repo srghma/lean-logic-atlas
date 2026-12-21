@@ -27,7 +27,7 @@ The closure is monotone in its body relation (`interpretation_respects`); the de
 
 $$\begin{aligned}
 &\text{reflexivity, edge inclusion, and transitivity of the closure relation}
-&& (\text{realize_tc_refl / _of_body / _trans}) \\
+&& (\text{realize\_tc\_refl / \_of\_body / \_trans}) \\
 &\text{over finite ordered structures, FO(TC) captures NL (Immerman)}
 && (\text{complexity capture})
 \end{aligned}$$

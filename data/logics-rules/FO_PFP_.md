@@ -26,7 +26,7 @@ The binder may be nested arbitrarily and used at any polarity; on a finite unive
 
 $$\begin{aligned}
 &\text{finite powerset pigeonhole bound at stage } 2^{|M|^k}
-&& (\text{iterate_two_pow_eq_interpretation}) \\
+&& (\text{iterate\_two\_pow\_eq\_interpretation}) \\
 &\text{on finite structures, every FO(LFP) formula agrees with its FO(PFP) semantics}
 && (\mathbf{FO(LFP)} \subseteq \mathbf{FO(PFP)}) \\
 &\text{full-tuple interpretations pull back FO(PFP) sentences preserving truth}

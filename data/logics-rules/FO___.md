@@ -27,7 +27,7 @@ Ordinary first-order connectives and quantifiers over positions; the order $<$ a
 
 $$\begin{aligned}
 &\text{a language is first-order definable iff it is the language of a sentence over the word vocabulary}
-&& (\text{foDefinable_iff_exists_sentence}) \\
+&& (\text{foDefinable\_iff\_exists\_sentence}) \\
 &\text{first-order definable languages of finite words are exactly the star-free regular languages (McNaughton–Papert)}
 && (\mathbf{FO[<]} \leftrightarrow \text{star-free}) \\
 &\text{first-order definable languages are regular}

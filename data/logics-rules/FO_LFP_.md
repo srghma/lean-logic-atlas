@@ -25,7 +25,7 @@ The binder binds a $k$-ary relation variable $R$ and $k$ first-order variables $
 
 $$\begin{aligned}
 &\text{on a domain of size } n, \text{ an arity-} k \text{ fixed point stabilizes at stage } n^k
-&& (\text{iterate_card_pow_eq_lfp}) \\
+&& (\text{iterate\_card\_pow\_eq\_lfp}) \\
 &\text{over finite ordered structures, FO(LFP) captures P (Immerman–Vardi)}
 && (\text{complexity capture})
 \end{aligned}$$

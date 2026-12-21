@@ -26,7 +26,7 @@ The binder may be nested arbitrarily and used at any polarity (unlike LFP, no po
 
 $$\begin{aligned}
 &\text{finite stabilization at stage } |M|^k
-&& (\text{stage_card_eq_ifpVal}) \\
+&& (\text{stage\_card\_eq\_ifpVal}) \\
 &\text{every checked FO(LFP) formula agrees with its IFP interpretation on every finite structure}
 && (\mathbf{FO(LFP)} \subseteq \mathbf{FO(IFP)}) \\
 &\textbf{Gurevich–Shelah theorem: } \mathbf{FO(IFP)} = \mathbf{FO(LFP)} \text{ on finite structures}
