@@ -6,7 +6,7 @@ import { defineConfig } from 'vite';
 
 // SITE_BASE is set by `just publish` so the static build is served under
 // https://srghma.github.io/lean-logic-atlas/. Local dev/builds leave it empty.
-const siteBase = process.env.SITE_BASE ?? '';
+const siteBase = (process.env.SITE_BASE ?? '') as '' | `/${string}`;
 
 export default defineConfig({
 	plugins: [

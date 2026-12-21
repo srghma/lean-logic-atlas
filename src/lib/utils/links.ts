@@ -59,11 +59,15 @@ export function buildFileHref(
 	if (!repo) throw new Error('Cannot build GitHub link without repository metadata.');
 	if (!repo.remoteUrl) throw new Error(`Missing remoteUrl for repository ${repo.id}.`);
 
+	// On the published static build, link to the exact scanned commit instead
+	// of the branch tip; the dev server keeps branch links.
+	const ref = import.meta.env.DEV ? resolveRef(repo) : repo.commit || resolveRef(repo);
+
 	return buildFileUrl(
 		{
 			scheme: 'github',
 			remoteUrl: repo.remoteUrl,
-			ref: resolveRef(repo)
+			ref
 		},
 		relPath,
 		safeLine

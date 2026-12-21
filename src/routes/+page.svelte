@@ -47,6 +47,8 @@
 
 	let activeTab = $state<'matrix' | 'differences' | 'tree' | 'zoo'>('matrix');
 	let linkMode = $state<LinkMode>('github');
+	// The published static build has no dev server — GitHub links only.
+	const published = !import.meta.env.DEV;
 	let selectedLogic = $state<LogicFamilyInfo | null>(null);
 	let selectedRepo = $state<RepoId | undefined>(undefined);
 	let notesTarget = $state<{
@@ -116,7 +118,9 @@
 					</p>
 				</div>
 
-				<!-- Link Target Mode -->
+				<!-- Link Target Mode (dev server only: the published static site
+					always uses GitHub links) -->
+				{#if !published}
 				<div
 					class="flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950 p-1 text-xs"
 				>
@@ -144,6 +148,7 @@
 						Antigravity IDE local
 					</button>
 				</div>
+				{/if}
 			</div>
 
 			<!-- Repo Sync Pills & Tabs -->
