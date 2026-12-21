@@ -260,3 +260,9 @@ Z₂,Foundation,FFL.SecondOrder.Theory.Arithmetic,,,verified,,auto
 Σ₃ Normal Forms,cslib-frontier,Cslib.Logic.PL.IsSigmaThree,,,verified,,auto
 Ω₁,Foundation,_root_.FFL.Omega1,,,verified,,auto
 Ω₁,Foundation-pre-855,_root_.LO.Omega1,,,verified,,auto
+P,cslib-frontier,Cslib.Complexity.P,,,verified,,auto
+NP,cslib-frontier,Cslib.Complexity.NP,,,verified,,auto
+L,cslib-frontier,Cslib.Complexity.L,,,verified,,auto
+NL,cslib-frontier,Cslib.Complexity.NL,,,verified,,auto
+PH,cslib-frontier,Cslib.Complexity.PH,,,verified,,auto
+PSPACE,cslib-frontier,Cslib.Complexity.PSPACE,,,verified,,auto

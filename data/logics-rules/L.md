@@ -4,7 +4,7 @@
 
 _Deterministic logarithmic space: problems decided by a deterministic multi-tape Turing machine whose work tapes stay within $c \cdot (\log_2 n + 1)$ cells on inputs of length $n$ (any number of work tapes; input tape read-only and free). Descriptively, $\mathbf{L}$ is captured by first-order logic extended with **deterministic transitive closure**, $\mathbf{L} = \mathbf{FO}(\mathrm{DTC})$ on canonically ordered finite structures (Immerman 1987, Theorem 4.2)._
 
-_Formalized in cslib-frontier: `Classes/LogSpace.lean` (class $\mathbf{L}$), `Logics/FirstOrder/Operator/DeterministicTransitiveClosure.lean` ($\mathbf{FO}(\mathrm{DTC})$ syntax and semantics), `Classes/LogSpace/FirstOrder/DeterministicTransitiveClosure/` (capture: `dtcDefinable_iff_encodedLanguage_mem_L`)._
+_Formalized in cslib-frontier: `Computability/Complexity/Classes/LogSpace.lean` (class $\mathbf{L}$), `Logics/FirstOrder/Operator/DeterministicTransitiveClosure.lean` ($\mathbf{FO}(\mathrm{DTC})$ syntax and semantics), `Computability/Complexity/Classes/LogSpace/FirstOrder/DeterministicTransitiveClosure/` (capture: `dtcDefinable_iff_encodedLanguage_mem_L`)._
 
 ## Formulas and Abbreviations
 

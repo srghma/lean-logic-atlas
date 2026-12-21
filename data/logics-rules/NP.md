@@ -4,7 +4,7 @@
 
 _Nondeterministic polynomial time: problems with polynomial-time verifiable certificates — $A \in \mathbf{NP}$ when there is a polynomial $p$ and a polynomial-time function $V$ such that $a \in A$ iff some certificate $w$ of length exactly $p(|\mathrm{enc}\, a|)$ makes $V(a, w)$ true; equivalently, projections of polynomially balanced witness sets in $\mathbf{P}$, or problems decided in polynomial time by nondeterministic machines. Descriptively, $\mathbf{NP}$ is captured by **existential second-order logic**, $\mathbf{NP} = \mathbf{ESO}$ (Fagin 1974)._
 
-_Formalized in cslib-frontier: `Classes/NP.lean` (class $\mathbf{NP}$), `Logics/SecondOrder/Existential.lean` ($\mathbf{ESO}$ sentences and definability), `Classes/Fagin/` (capture, ordered and unordered)._
+_Formalized in cslib-frontier: `Computability/Complexity/Classes/NP.lean` (class $\mathbf{NP}$), `Logics/SecondOrder/Existential.lean` ($\mathbf{ESO}$ sentences and definability), `Computability/Complexity/Fagin/` (capture, ordered and unordered)._
 
 ## Formulas and Abbreviations
 

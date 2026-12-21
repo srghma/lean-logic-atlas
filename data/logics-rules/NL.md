@@ -4,7 +4,7 @@
 
 _Nondeterministic logarithmic space: problems decided by one nondeterministic multi-tape Turing machine whose every computation prefix stays within $c \cdot (\log_2 n + 1)$ work-tape cells, with every branch halting and acceptance by some path outputting $[\mathrm{true}]$. Descriptively, $\mathbf{NL}$ is captured by first-order logic extended with **transitive closure**, $\mathbf{NL} = \mathbf{FO}(\mathrm{TC}) = \mathbf{FO}(\text{positive } \mathrm{TC})$ on canonically ordered finite structures (Immerman)._
 
-_Formalized in cslib-frontier: `Classes/LogSpace.lean` (class $\mathbf{NL}$), `Logics/FirstOrder/Operator/TransitiveClosure.lean` ($\mathbf{FO}(\mathrm{TC})$ syntax and semantics), `Classes/LogSpace/FirstOrder/TransitiveClosure/Converse.lean` (capture)._
+_Formalized in cslib-frontier: `Computability/Complexity/Classes/LogSpace.lean` (class $\mathbf{NL}$), `Logics/FirstOrder/Operator/TransitiveClosure.lean` ($\mathbf{FO}(\mathrm{TC})$ syntax and semantics), `Computability/Complexity/Classes/LogSpace/FirstOrder/TransitiveClosure/Converse.lean` (capture)._
 
 ## Formulas and Abbreviations
 

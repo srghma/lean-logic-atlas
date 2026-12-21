@@ -86,7 +86,12 @@ export const REPO_SPECS: RepoSpec[] = [
 			'CslibFrontier/Languages/SQL/Expr.lean',
 			'CslibFrontier/Languages/CombinatoryLogic/PartialCombinatoryAlgebra.lean',
 			'CslibFrontier/Languages/Probabilistic/OracleComp.lean',
-			'CslibFrontier/Foundations/TermRewriting/CriticalPair.lean'
+			'CslibFrontier/Foundations/TermRewriting/CriticalPair.lean',
+			'CslibFrontier/Computability/Complexity/Classes/P.lean',
+			'CslibFrontier/Computability/Complexity/Classes/NP.lean',
+			'CslibFrontier/Computability/Complexity/Classes/LogSpace.lean',
+			'CslibFrontier/Computability/Complexity/Classes/PH.lean',
+			'CslibFrontier/Computability/Complexity/Classes/Space.lean'
 		]
 	},
 	{

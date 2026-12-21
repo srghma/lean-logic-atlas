@@ -4,7 +4,7 @@
 
 _Deterministic polynomial time: problems decided by a Boolean function computable in polynomial time on multi-tape Turing machines (equivalently, decidable within time and space bounded by polynomials in the encoded input length; a polynomial time bound alone suffices). Descriptively, $\mathbf{P}$ is captured by first-order logic extended with **least fixed points**, $\mathbf{P} = \mathbf{FO}(\mathrm{LFP})$ on canonically ordered finite structures (Immerman–Vardi 1986)._
 
-_Formalized in cslib-frontier: `Classes/P.lean` (class $\mathbf{P}$), `Logics/FirstOrder/Operator/LeastFixedPoint.lean` ($\mathbf{FO}(\mathrm{LFP})$ syntax and semantics), `Classes/P/FirstOrder/` (poly-time model checker), `ImmermanVardi.lean` (capture: `lfpDefinable_iff_encodedLanguage_mem_P`)._
+_Formalized in cslib-frontier: `Computability/Complexity/Classes/P.lean` (class $\mathbf{P}$), `Logics/FirstOrder/Operator/LeastFixedPoint.lean` ($\mathbf{FO}(\mathrm{LFP})$ syntax and semantics), `Computability/Complexity/Classes/P/FirstOrder/` (poly-time model checker), `Computability/Complexity/ImmermanVardi.lean` (capture: `lfpDefinable_iff_encodedLanguage_mem_P`)._
 
 ## Formulas and Abbreviations
 

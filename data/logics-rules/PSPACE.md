@@ -4,7 +4,7 @@
 
 _Deterministic polynomial space: problems decidable by a multi-tape Turing machine within space bounded by a polynomial in the encoded input length. Descriptively, $\mathbf{PSPACE}$ is captured by first-order logic extended with **partial fixed points**, $\mathbf{PSPACE} = \mathbf{FO}(\mathrm{PFP})$ on canonically ordered finite structures (Vardi 1982)._
 
-_Formalized in cslib-frontier: `Logics/FirstOrder/Operator/PartialFixedPoint.lean` ($\mathbf{FO}(\mathrm{PFP})$ syntax and semantics), `Classes/PSPACE/FirstOrder.lean` ($\mathbf{FO}(\mathrm{PFP}) \subseteq \mathbf{PSPACE}$), `Classes/AbiteboulVianu/Ordered.lean` ($\mathbf{PSPACE} \subseteq \mathbf{FO}(\mathrm{PFP})$; capture: `pfpDefinable_iff_encodedLanguage_mem_PSPACE`)._
+_Formalized in cslib-frontier: `Logics/FirstOrder/Operator/PartialFixedPoint.lean` ($\mathbf{FO}(\mathrm{PFP})$ syntax and semantics), `Computability/Complexity/Classes/PSPACE/FirstOrder.lean` ($\mathbf{FO}(\mathrm{PFP}) \subseteq \mathbf{PSPACE}$), `Computability/Complexity/AbiteboulVianu/Ordered.lean` ($\mathbf{PSPACE} \subseteq \mathbf{FO}(\mathrm{PFP})$; capture: `pfpDefinable_iff_encodedLanguage_mem_PSPACE`)._
 
 ## Formulas and Abbreviations
 

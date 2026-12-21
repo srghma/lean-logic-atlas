@@ -4,7 +4,7 @@
 
 _The polynomial hierarchy: levels $\Sigma_k^p, \Pi_k^p$ defined by polynomial-time verifiers with $k$ alternating quantifiers over polynomially bounded certificates — $A \in \Sigma_k^p$ iff $a \in A \leftrightarrow \exists w_1\, \forall w_2\, \exists w_3 \dots\, V(a, w_1 \dots w_k) = \mathrm{true}$ — and $\mathbf{PH} = \bigcup_k \Sigma_k^p$. Descriptively, the second-order alternation hierarchy captures it level by level: $\Sigma_k^1 = \Sigma_k^p$ and $\Pi_k^1 = \Pi_k^p$ for every $k \geq 1$, and full second-order logic captures $\mathbf{PH}$ ($\mathbf{SO} = \mathbf{PH}$, Stockmeyer 1976)._
 
-_Formalized in cslib-frontier: `Classes/PH.lean` (classes $\Sigma_k^p, \Pi_k^p, \mathbf{PH}$), `Logics/SecondOrder/Alternation.lean` (prenex alternating sentences $\Sigma_k^1 / \Pi_k^1$), `Classes/Stockmeyer.lean` (capture: $\mathbf{SO} = \mathbf{PH}$)._
+_Formalized in cslib-frontier: `Computability/Complexity/Classes/PH.lean` (classes $\Sigma_k^p, \Pi_k^p, \mathbf{PH}$), `Logics/SecondOrder/Alternation.lean` (prenex alternating sentences $\Sigma_k^1 / \Pi_k^1$), `Computability/Complexity/Stockmeyer.lean` (capture: $\mathbf{SO} = \mathbf{PH}$)._
 
 ## Formulas and Abbreviations
 
