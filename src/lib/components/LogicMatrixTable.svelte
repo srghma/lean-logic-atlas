@@ -7,7 +7,8 @@
 		Archive,
 		BookOpen,
 		CheckCircle2,
-		Clock
+		Clock,
+		FileCode
 	} from '@lucide/svelte';
 	import type {
 		CategoryMeta,
@@ -21,6 +22,7 @@
 		handleLocalLinkClick,
 		REPO_LABELS,
 		REPO_ORDER,
+		buildFileHref,
 		buildGrammarHref
 	} from '#lib/utils/links';
 	import { createFuzzySearch, applyFilters, when } from '#lib/utils/search';
@@ -332,6 +334,28 @@
 												</a>
 											{/each}
 										</div>
+
+										<!-- Implementation file links -->
+										{#if cell.files.length > 0}
+											<div class="flex flex-col gap-1">
+												{#each cell.files as f (f.relPath)}
+													{@const href = buildFileHref(repo, f.relPath, f.decls[0]?.line ?? 1, linkMode)}
+													<a
+														{href}
+														onclick={(event) => handleLocalLinkClick(event, linkMode)}
+														target={linkMode === 'github' ? '_blank' : undefined}
+														rel={linkMode === 'github' ? 'external noreferrer' : 'external'}
+														title={`${f.relPath} — ${f.lineCount} lines, ${f.decls.length} declarations`}
+														class="group flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-950/80 px-2 py-1 text-[11px] text-zinc-200 transition-colors hover:border-indigo-500/60 hover:bg-indigo-950/30"
+													>
+														<FileCode class="h-3 w-3 shrink-0 text-zinc-500 group-hover:text-indigo-300" />
+														<span class="truncate font-mono text-[10px]">{f.relPath.split('/').pop()}</span>
+														<span class="shrink-0 text-[10px] text-zinc-500">L{f.decls[0]?.line ?? 1}</span>
+														<ExternalLink class="ml-auto h-3 w-3 shrink-0 text-zinc-500 group-hover:text-indigo-300" />
+													</a>
+												{/each}
+											</div>
+										{/if}
 
 										{#if cell.note}
 											<p class="text-[10px] leading-snug text-zinc-400">{cell.note}</p>

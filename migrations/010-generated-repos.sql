@@ -8,5 +8,5 @@ INSERT INTO repos (id, code_root, remote_url, branch, commit_hash, total_lean_fi
 ('cslib', 'Cslib', 'https://github.com/leanprover/cslib', 'main', '8279282593a9', 401),
 ('cslib-frontier', 'CslibFrontier', 'https://github.com/cslib-community/cslib-frontier', 'main', '2ea1689559e8', 22775),
 ('manyvalued', 'Manyvalued', 'https://github.com/cslib-community/manyvalued', 'main', 'aafa5ec2f6ab', 16),
-('unity-of-logic', 'RequestProject', 'https://github.com/srghma/lean-melearning-2001.06138-sequent-calculi-for-a-unity-of-logic', 'main', '91064985e32d', 26);
+('unity-of-logic', 'RequestProject', 'https://github.com/srghma/lean-melearning-2001.06138-sequent-calculi-for-a-unity-of-logic', 'main', 'a804244dab43', 26);
 COMMIT;
