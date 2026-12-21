@@ -1,5 +1,6 @@
 import Std
 import CatalogueCreator.Config
+import CatalogueCreator.Jsonl
 
 namespace CatalogueCreator
 
@@ -304,23 +305,66 @@ def scanRepo (spec : RepoSpec) : IO RepoScan := do
   }
   return { repo := repo, files := files, decls := decls }
 
-def foundationTargets : List String :=
-  ["Foundation/Logic", "Foundation/Propositional", "Foundation/FirstOrder", "Foundation/SecondOrder", "Foundation/ProvabilityLogic"]
+/-- Machine-specific repository root paths stay in CatalogueCreator.Config;
+    structural spec data (id, codeRoot, logicTargets, logicFiles) lives in
+    data/repo-specs.json, shared with the web app as the single source. -/
+def rootPathFor (id : String) : String :=
+  match id with
+  | "CSwL" => Config.cswlRoot
+  | "Foundation" => Config.foundationRoot
+  | "Foundation-pre-855" => Config.foundationPre855Root
+  | "alc" => Config.alcRoot
+  | "cslib" => Config.cslibRoot
+  | "cslib-frontier" => Config.cslibFrontierRoot
+  | "manyvalued" => Config.manyvaluedRoot
+  | "unity-of-logic" => Config.unityOfLogicRoot
+  | _ => ""
 
-def foundationPre855Targets : List String :=
-  ["Foundation/Logic", "Foundation/Propositional", "Foundation/FirstOrder", "Foundation/SecondOrder", "Foundation/LinearLogic", "Foundation/Semantics/CoherenceSpace"]
+/-- Read and parse a JSON file. -/
+def readJsonFile (path : System.FilePath) : IO Lean.Json := do
+  let raw ← IO.FS.readFile path
+  match Lean.Json.parse raw with
+  | .error message => throw (.userError s!"Could not parse JSON {path}: {message}")
+  | .ok value => return value
 
-def repoSpecs : List RepoSpec :=
-  [
-    { id := "CSwL", rootPath := Config.cswlRoot, codeRoot := "CSwL", logicTargets := ["CSwL/Logic", "CSwL/ModelChecking.lean", "CSwL/SeaBattle.lean"] },
-    { id := "Foundation", rootPath := Config.foundationRoot, codeRoot := "Foundation", logicTargets := foundationTargets },
-    { id := "Foundation-pre-855", rootPath := Config.foundationPre855Root, codeRoot := "Foundation", logicTargets := foundationPre855Targets },
-    { id := "alc", rootPath := Config.alcRoot, codeRoot := "Alc", logicTargets := ["Alc"] },
-    { id := "cslib", rootPath := Config.cslibRoot, codeRoot := "Cslib", logicTargets := ["Cslib/Logics", "Cslib/Foundations/Logic"], logicFiles := ["Cslib/Languages/CCS/Basic.lean", "Cslib/Languages/CombinatoryLogic/Defs.lean", "Cslib/Languages/LambdaCalculus/LocallyNameless/Untyped/Basic.lean", "Cslib/Languages/LambdaCalculus/LocallyNameless/Stlc/Basic.lean", "Cslib/Languages/StatefulProcesses/Basic.lean", "Cslib/Languages/Mech/Choreography/Basic.lean", "Cslib/Foundations/RelationAlgebra/Basic.lean"] },
-    { id := "cslib-frontier", rootPath := Config.cslibFrontierRoot, codeRoot := "CslibFrontier", logicTargets := ["CslibFrontier/Logics", "CslibFrontier/Foundations/Logic", "CslibFrontier/DataStructure/StateTransition/Hoare.lean", "CslibFrontier/DataStructure/StateTransition/CostHoare.lean", "CslibFrontier/DataStructure/StateTransition/WP.lean", "CslibFrontier/Computability/Program/WP.lean"], logicFiles := ["CslibFrontier/Computability/Languages/StarFree.lean", "CslibFrontier/Languages/LambdaCalculus/PureTypeSystem/Syntax.lean", "CslibFrontier/Languages/Imp/Syntax.lean", "CslibFrontier/Languages/SQL/Expr.lean", "CslibFrontier/Languages/CombinatoryLogic/PartialCombinatoryAlgebra.lean", "CslibFrontier/Languages/Probabilistic/OracleComp.lean", "CslibFrontier/Foundations/TermRewriting/CriticalPair.lean", "CslibFrontier/Computability/Complexity/Classes/P.lean", "CslibFrontier/Computability/Complexity/Classes/NP.lean", "CslibFrontier/Computability/Complexity/Classes/LogSpace.lean", "CslibFrontier/Computability/Complexity/Classes/PH.lean", "CslibFrontier/Computability/Complexity/Classes/Space.lean"] },
-    { id := "manyvalued", rootPath := Config.manyvaluedRoot, codeRoot := "Manyvalued", logicTargets := ["Manyvalued/Logics"] },
-    { id := "unity-of-logic", rootPath := Config.unityOfLogicRoot, codeRoot := "RequestProject", logicTargets := ["RequestProject/Logics/Formulas.lean", "RequestProject/Logics/Calculi.lean", "RequestProject/Logics/Translations.lean", "RequestProject/Logics/Diagram.lean", "RequestProject/Relevance", "RequestProject/Semantics"] }
-  ]
+/-- Read a string array field from a JSON object. -/
+def jsonStringArrayField (row : Lean.Json) (key : String) : Except String (List String) := do
+  let value ← row.getObjVal? key
+  let items ← value.getArr?
+  return (← items.mapM fun item => item.getStr?).toList
+
+/-- Repository specs, loaded from data/repo-specs.json. -/
+def repoSpecs : IO (List RepoSpec) := do
+  let json ← readJsonFile "data/repo-specs.json"
+  let entries ← match json.getArr? with
+    | .error message => throw (.userError s!"data/repo-specs.json must be a JSON array: {message}")
+    | .ok entries => pure entries
+  let mut specs : List RepoSpec := []
+  for entry in entries do
+    let parseEntry : Except String RepoSpec := do
+      let id ← jsonStringField entry "id"
+      let codeRoot ← jsonStringField entry "codeRoot"
+      let logicTargets ← jsonStringArrayField entry "logicTargets"
+      let logicFiles ← match entry.getObjVal? "logicFiles" with
+        | .error _ => pure []
+        | .ok value =>
+            if value.isNull then pure []
+            else do
+              let items ← value.getArr?
+              pure (← items.mapM fun item => item.getStr?).toList
+      let root := rootPathFor id
+      if root.isEmpty then throw s!"unknown repo id {id}"
+      return {
+        id := id
+        rootPath := root
+        codeRoot := codeRoot
+        logicTargets := logicTargets
+        logicFiles := logicFiles
+      }
+    match parseEntry with
+    | .error message => throw (.userError s!"data/repo-specs.json entry: {message}")
+    | .ok spec => specs := spec :: specs
+  return specs.reverse
 
 def sqlQuote (s : String) : String :=
   "'" ++ String.intercalate "''" (s.splitOn "'") ++ "'"
@@ -521,7 +565,7 @@ def repoMigrations (scans : Array RepoScan) (referencedFiles : Array (String × 
 
 def scanAllRepos : IO (Array RepoScan) := do
   let mut result := #[]
-  for spec in repoSpecs do
+  for spec in (← repoSpecs) do
     result := result.push (← scanRepo spec)
   return result
 
