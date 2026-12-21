@@ -172,7 +172,7 @@ CREATE TABLE implementations (
   file TEXT NOT NULL CHECK (length(file) > 0),
   line INTEGER NOT NULL CHECK (line > 0),
   status TEXT NOT NULL CHECK (status IN (
-    'verified', 'partial', 'unverified', 'pedagogical'
+    'verified', 'partial', 'unverified', 'todo', 'removed', 'pedagogical'
   )),
   note TEXT,
   resolution TEXT NOT NULL DEFAULT 'auto' CHECK (resolution IN (
@@ -201,7 +201,7 @@ CREATE TABLE matrix_repo_cell_semantics (
     ON UPDATE CASCADE ON DELETE CASCADE,
   repo_id TEXT NOT NULL REFERENCES repos(id) ON DELETE CASCADE,
   status TEXT CHECK (status IS NULL OR status IN (
-    'complete', 'partial', 'todo', 'removed', 'pedagogical'
+    'verified', 'partial', 'unverified', 'todo', 'removed', 'pedagogical'
   )),
   note TEXT,
   PRIMARY KEY (logic_label, repo_id),
@@ -230,7 +230,7 @@ CREATE TABLE grammars (
   line INTEGER NOT NULL CHECK (line > 0),
   gist TEXT NOT NULL,
   status TEXT CHECK (status IS NULL OR status IN (
-    'complete', 'partial', 'todo', 'removed', 'pedagogical'
+    'verified', 'partial', 'unverified', 'todo', 'removed', 'pedagogical'
   )),
   resolution TEXT NOT NULL DEFAULT 'auto' CHECK (resolution IN (
     'auto', 'doc', 'comment-block', 'kind-drift'

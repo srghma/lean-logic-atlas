@@ -290,9 +290,10 @@ function buildInfoData(db: Database, updatedAt: string): LogicInfoPayload {
 	// Map implementation statuses onto the matrix cell badge vocabulary.
 	function deriveImplStatus(impls: DbRow[]): string | undefined {
 		const statuses = new Set(impls.map((row) => text(row, 'status')));
-		if (statuses.has('verified')) return 'complete';
+		if (statuses.has('verified')) return 'verified';
 		if (statuses.has('partial')) return 'partial';
 		if (statuses.has('pedagogical')) return 'pedagogical';
+		if (statuses.has('unverified')) return 'unverified';
 		return undefined;
 	}
 

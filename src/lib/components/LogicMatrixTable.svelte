@@ -113,9 +113,12 @@
 	function statusBadgeClass(cell: RepoLogicCell): string {
 		switch (cell.status) {
 			case 'partial':
+			case 'unverified':
 				return 'border-amber-700/60 bg-amber-950/50 text-amber-300';
 			case 'todo':
 				return 'border-orange-700/60 bg-orange-950/50 text-orange-300';
+			case 'removed':
+				return 'border-rose-700/60 bg-rose-950/50 text-rose-300';
 			case 'pedagogical':
 				return 'border-sky-700/60 bg-sky-950/50 text-sky-300';
 			default:
@@ -276,8 +279,12 @@
 											>
 												{#if cell.status === 'pedagogical'}
 													<BookOpen class="h-2.5 w-2.5" />
-												{:else if cell.status === 'partial'}
+												{:else if cell.status === 'partial' || cell.status === 'unverified'}
 													<AlertTriangle class="h-2.5 w-2.5" />
+												{:else if cell.status === 'todo'}
+													<Clock class="h-2.5 w-2.5" />
+												{:else if cell.status === 'removed'}
+													<Archive class="h-2.5 w-2.5" />
 												{:else}
 													<CheckCircle2 class="h-2.5 w-2.5" />
 												{/if}

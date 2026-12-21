@@ -83,7 +83,13 @@ export interface CategoryMeta {
 	description: string;
 }
 
-export type ImplStatus = 'complete' | 'partial' | 'todo' | 'removed' | 'pedagogical';
+export type ImplStatus =
+	| 'verified'
+	| 'partial'
+	| 'unverified'
+	| 'todo'
+	| 'removed'
+	| 'pedagogical';
 
 export interface GrammarLink {
 	label: string;
@@ -233,7 +239,7 @@ export type LanguageClass =
 	| 'process'
 	| 'other';
 
-export type ImplementationStatus = 'verified' | 'partial' | 'unverified' | 'pedagogical';
+export type ImplementationStatus = ImplStatus;
 
 /**
  * Direction conventions per relation kind (from → to):

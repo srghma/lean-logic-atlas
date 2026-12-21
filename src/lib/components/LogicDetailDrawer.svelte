@@ -1,6 +1,12 @@
 <script lang="ts">
 	import { X, ExternalLink, FileCode, FolderOpen, AlertCircle } from '@lucide/svelte';
-	import type { LinkMode, LogicFamilyInfo, RepoId, ScannedProjectsPayload } from '#lib/data/types';
+	import type {
+		ImplStatus,
+		LinkMode,
+		LogicFamilyInfo,
+		RepoId,
+		ScannedProjectsPayload
+	} from '#lib/data/types';
 	import {
 		REPO_ORDER,
 		buildFileHref,
@@ -19,6 +25,22 @@
 	}
 
 	let { logic, focusRepo, treeData, linkMode, onClose }: Props = $props();
+
+	function badgeClass(status: ImplStatus | undefined): string {
+		switch (status) {
+			case 'partial':
+			case 'unverified':
+				return 'bg-amber-950/60 text-amber-300';
+			case 'todo':
+				return 'bg-orange-950/60 text-orange-300';
+			case 'removed':
+				return 'bg-rose-950/60 text-rose-300';
+			case 'pedagogical':
+				return 'bg-sky-950/60 text-sky-300';
+			default:
+				return 'bg-emerald-950/60 text-emerald-300';
+		}
+	}
 </script>
 
 {#if logic}
@@ -76,7 +98,7 @@
 								{/if}
 							</div>
 							{#if cell?.present}
-								<span class="rounded bg-emerald-950/60 px-2 py-0.5 text-xs text-emerald-300">
+								<span class="rounded px-2 py-0.5 text-xs {badgeClass(cell?.status)}">
 									{cell.status ?? 'present'} · {cell.grammars.length} core grammar link(s)
 								</span>
 							{:else if cell?.status === 'removed'}
