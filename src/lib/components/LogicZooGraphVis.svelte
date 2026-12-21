@@ -566,6 +566,40 @@
 		return node.kind === 'framework' || node.kind === 'tool' || node.kind === 'pedagogical';
 	}
 
+	// Middle-click drag pans the graph by scrolling its container.
+	let panning = $state(false);
+	let panStart: { x: number; y: number; left: number; top: number } | null = null;
+
+	function startPan(event: MouseEvent) {
+		if (event.button !== 1 || !graphContainer) return;
+		// Prevent the browser's middle-click autoscroll mode.
+		event.preventDefault();
+		panStart = {
+			x: event.clientX,
+			y: event.clientY,
+			left: graphContainer.scrollLeft,
+			top: graphContainer.scrollTop
+		};
+		panning = true;
+	}
+
+	function movePan(event: MouseEvent) {
+		if (!panStart || !graphContainer) return;
+		graphContainer.scrollLeft = panStart.left - (event.clientX - panStart.x);
+		graphContainer.scrollTop = panStart.top - (event.clientY - panStart.y);
+	}
+
+	function endPan() {
+		panStart = null;
+		panning = false;
+	}
+
+	$effect(() => {
+		if (!graphContainer) return;
+		graphContainer.addEventListener('mousedown', startPan);
+		return () => graphContainer.removeEventListener('mousedown', startPan);
+	});
+
 	function nodeAccent(node: LogicZooNode): string {
 		if (isMetaNode(node)) return '#71717a';
 		return node.repos[0] ? REPO_COLORS[node.repos[0]] : '#818cf8';
@@ -736,6 +770,8 @@
 		const target = event.target;
 		if (target instanceof Node && !repoMenuContainer.contains(target)) repoMenuOpen = false;
 	}}
+	onmousemove={movePan}
+	onmouseup={endPan}
 />
 
 <div
@@ -846,7 +882,7 @@
 				</label>
 			</div>
 
-			<span class="text-[10px] text-zinc-500">Top-down tree · weaker at top</span>
+			<span class="text-[10px] text-zinc-400">Top-down tree · weaker at top · middle-drag to pan</span>
 			<button
 				type="button"
 				onclick={centerGraph}
@@ -884,6 +920,9 @@
 	>
 		<div
 			bind:this={graphContainer}
+			role="application"
+			aria-label="Logic zoo graph canvas — middle-drag to pan"
+			class:cursor-grabbing={panning}
 			class={isGraphFullscreen
 				? 'min-h-0 min-w-0 flex-1 overflow-auto overscroll-contain rounded-xl border border-zinc-800 bg-zinc-950'
 				: 'max-h-[80vh] min-h-[500px] overflow-auto rounded-xl border border-zinc-800 bg-zinc-950'}
@@ -961,13 +1000,11 @@
 						aria-label={`Select ${node.label}`}
 						onclick={() => {
 							selectedNodeId = node.id;
-							onOpenNotes?.(node.label, node.subtitle);
 						}}
 						onkeydown={(event) => {
 							if (event.key === 'Enter' || event.key === ' ') {
 								event.preventDefault();
 								selectedNodeId = node.id;
-								onOpenNotes?.(node.label, node.subtitle);
 							}
 						}}
 						class="cursor-grab outline-none active:cursor-grabbing"
@@ -999,6 +1036,47 @@
 							{/each}
 						</text>
 					</g>
+					{#if selected}
+						<!-- Notes badge on the selected node: second click opens the modal. -->
+						<g
+							class="cursor-pointer"
+							role="button"
+							tabindex="0"
+							aria-label={`Open notes for ${node.label}`}
+							onclick={(event) => {
+								event.stopPropagation();
+								onOpenNotes?.(node.label, node.subtitle);
+							}}
+							onkeydown={(event) => {
+								if (event.key === 'Enter' || event.key === ' ') {
+									event.preventDefault();
+									event.stopPropagation();
+									onOpenNotes?.(node.label, node.subtitle);
+								}
+							}}
+						>
+							<title>Open notes</title>
+							<circle
+								cx={item.x + item.width / 2}
+								cy={item.y - item.height / 2}
+								r="10"
+								fill="#4f46e5"
+								stroke="#c7d2fe"
+								stroke-width="1.5"
+							/>
+							<text
+								x={item.x + item.width / 2}
+								y={item.y - item.height / 2}
+								text-anchor="middle"
+								dominant-baseline="central"
+								fill="#ffffff"
+								font-size="11"
+								pointer-events="none"
+							>
+								✎
+							</text>
+						</g>
+					{/if}
 				{/each}
 			</svg>
 		</div>
@@ -1028,6 +1106,13 @@
 				</div>
 
 				<div class="mt-3 flex flex-wrap gap-1">
+					<button
+						type="button"
+						onclick={() => onOpenNotes?.(selectedNode.label, selectedNode.subtitle)}
+						class="rounded-lg border border-indigo-600/50 bg-indigo-950/40 px-2 py-1 text-[10px] font-medium text-indigo-200 hover:border-indigo-500"
+					>
+						Notes
+					</button>
 					<button
 						type="button"
 						onclick={() => focusNode(selectedNode.id)}
