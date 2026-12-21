@@ -21,3 +21,8 @@ check: catalogue test check-types
 catalogue:
     lake build
     lake exe catalogue-creator
+
+# Build the static site and publish it to the gh-pages branch
+# (served at https://srghma.github.io/lean-logic-atlas)
+publish:
+    bash scripts/publish.sh

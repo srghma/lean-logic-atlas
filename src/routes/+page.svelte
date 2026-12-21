@@ -16,6 +16,7 @@
 	import { REPO_ORDER } from '#lib/utils/links';
 	import LogicMatrixTable from '#lib/components/LogicMatrixTable.svelte';
 	import LogicDetailDrawer from '#lib/components/LogicDetailDrawer.svelte';
+	import LogicNotesModal from '#lib/components/LogicNotesModal.svelte';
 	import RepoTreeExplorer from '#lib/components/RepoTreeExplorer.svelte';
 	import LogicZooGraphVis from '#lib/components/LogicZooGraphVis.svelte';
 
@@ -48,6 +49,13 @@
 	let linkMode = $state<LinkMode>('github');
 	let selectedLogic = $state<LogicFamilyInfo | null>(null);
 	let selectedRepo = $state<RepoId | undefined>(undefined);
+	let notesTarget = $state<{
+		label: string;
+		title: string;
+		subtitle?: string;
+		logic: LogicFamilyInfo | null;
+		focusRepo?: RepoId;
+	} | null>(null);
 
 	const totalLogicFiles = $derived(
 		REPO_ORDER.reduce((sum, id) => sum + (treeData.repos[id]?.logicFileCount ?? 0), 0)
@@ -62,6 +70,29 @@
 	function openLogic(logic: LogicFamilyInfo, focusRepo?: RepoId) {
 		selectedLogic = logic;
 		selectedRepo = focusRepo;
+	}
+
+	// Clicking a logic opens its markdown notes (data/logics-rules); the
+	// cross-repository drawer stays reachable from the notes modal.
+	function openNotes(logic: LogicFamilyInfo, focusRepo?: RepoId) {
+		notesTarget = {
+			label: logic.shortName,
+			title: logic.shortName,
+			subtitle: logic.fullName,
+			logic,
+			focusRepo
+		};
+	}
+
+	function openGraphNotes(label: string, subtitle?: string) {
+		notesTarget = { label, title: label, subtitle, logic: null };
+	}
+
+	function openDetailsFromNotes() {
+		if (!notesTarget?.logic) return;
+		selectedLogic = notesTarget.logic;
+		selectedRepo = notesTarget.focusRepo;
+		notesTarget = null;
 	}
 </script>
 
@@ -181,7 +212,7 @@
 				categories={infoData.categories}
 				{treeData}
 				{linkMode}
-				onSelectLogic={openLogic}
+				onSelectLogic={openNotes}
 			/>
 		{:else if activeTab === 'differences'}
 			<div class="grid gap-4 md:grid-cols-2">
@@ -218,9 +249,19 @@
 		{:else if activeTab === 'tree'}
 			<RepoTreeExplorer {treeData} {infoData} {linkMode} />
 		{:else}
-			<LogicZooGraphVis {zooData} {treeData} {linkMode} {catalog} />
+			<LogicZooGraphVis {zooData} {treeData} {linkMode} {catalog} onOpenNotes={openGraphNotes} />
 		{/if}
 	</main>
+
+	{#if notesTarget}
+		<LogicNotesModal
+			label={notesTarget.label}
+			title={notesTarget.title}
+			subtitle={notesTarget.subtitle}
+			onClose={() => (notesTarget = null)}
+			onOpenDetails={notesTarget.logic ? openDetailsFromNotes : undefined}
+		/>
+	{/if}
 
 	<LogicDetailDrawer
 		logic={selectedLogic}

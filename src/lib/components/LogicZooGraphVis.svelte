@@ -23,9 +23,11 @@
 		treeData: ScannedProjectsPayload;
 		linkMode: LinkMode;
 		catalog: LogicCatalog;
+		/** Called when a node is clicked, so the page can open its notes. */
+		onOpenNotes?: (label: string, subtitle?: string) => void;
 	}
 
-	let { zooData, treeData, linkMode, catalog }: Props = $props();
+	let { zooData, treeData, linkMode, catalog, onOpenNotes }: Props = $props();
 
 	let graphContainer: HTMLDivElement;
 	let repoMenuContainer: HTMLDivElement;
@@ -957,11 +959,15 @@
 						role="button"
 						tabindex="0"
 						aria-label={`Select ${node.label}`}
-						onclick={() => (selectedNodeId = node.id)}
+						onclick={() => {
+							selectedNodeId = node.id;
+							onOpenNotes?.(node.label, node.subtitle);
+						}}
 						onkeydown={(event) => {
 							if (event.key === 'Enter' || event.key === ' ') {
 								event.preventDefault();
 								selectedNodeId = node.id;
+								onOpenNotes?.(node.label, node.subtitle);
 							}
 						}}
 						class="cursor-grab outline-none active:cursor-grabbing"

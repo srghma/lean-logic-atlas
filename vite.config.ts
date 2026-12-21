@@ -1,8 +1,12 @@
 import { precompile } from '@ark/aot/unplugin';
 import tailwindcss from '@tailwindcss/vite';
-import adapter from '@sveltejs/adapter-auto';
+import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
+
+// SITE_BASE is set by `just publish` so the static build is served under
+// https://srghma.github.io/lean-logic-atlas/. Local dev/builds leave it empty.
+const siteBase = process.env.SITE_BASE ?? '';
 
 export default defineConfig({
 	plugins: [
@@ -16,10 +20,15 @@ export default defineConfig({
 				experimental: { async: true }
 			},
 
-			// adapter-auto only supports some environments, see https://svelte.dev/docs/kit/adapter-auto for a list.
-			// If your environment is not supported, or you settled on a specific environment, switch out the adapter.
-			// See https://svelte.dev/docs/kit/adapters for more information about adapters.
-			adapter: adapter(),
+			// Fully static output: every page is prerendered at build time with
+			// the SQLite catalogue payload embedded, so the site can be served
+			// from GitHub Pages (see `just publish`). The /open-local endpoint
+			// spawns a local IDE and only exists on the dev server, so it is
+			// intentionally left out of the static build.
+			adapter: adapter({ strict: false }),
+			paths: {
+				base: siteBase
+			},
 			experimental: { remoteFunctions: true, forkPreloads: true }
 		})
 	]

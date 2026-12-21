@@ -79,6 +79,14 @@ export function handleLocalLinkClick(event: MouseEvent, mode: LinkMode): void {
 	void fetch(anchor.href)
 		.then(async (response) => {
 			if (response.ok) return;
+			if (response.status === 404) {
+				// The /open-local endpoint only exists on the dev server; the
+				// published static site has no backend.
+				window.alert(
+					'Local IDE links need the dev server (bun run dev). On the published static site, switch "Links open" to GitHub instead.'
+				);
+				return;
+			}
 			const body = (await response.json().catch(() => null)) as { message?: string } | null;
 			throw new Error(body?.message ?? `Antigravity launch failed (${response.status}).`);
 		})

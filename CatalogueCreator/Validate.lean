@@ -275,39 +275,49 @@ def checkCitationStructure (db : SQLite) : IO (List ValidationIssue) := do
     | _ => pure ()
   return issues
 
+/-- Key for matching logic labels with logics-rules file names.
+    Files in data/logics-rules are named by replacing every character that is
+    not a Unicode letter/number or '-' with '_', so both sides are compared
+    after replacing every non-ASCII-alphanumeric character with '_'. -/
+def rulesFileKey (s : String) : String :=
+  s.toList.foldl (fun acc c =>
+    if Char.isAlpha c || Char.isDigit c then acc.push c else acc.push '_') ""
+
 /-- Check that logics-rules files match logic IDs bidirectionally. -/
 def checkLogicsRulesFiles (db : SQLite) (inputDirectory : System.FilePath) : IO (List ValidationIssue) := do
   -- Get all logic labels from the database
   let dbLabels ← queryRows db "SELECT label FROM logics ORDER BY label"
-  let dbLabelSet := dbLabels.foldl (fun acc row =>
+  let labels := dbLabels.filterMap fun row =>
     match row with
-    | [label] => acc.insert label
-    | _ => acc
-  ) ({} : Std.HashSet String)
+    | [label] => some label
+    | _ => none
 
-  -- Get all .md files in data/logics-rules/
+  -- Get all .md file names in data/logics-rules/
   let rulesDir := inputDirectory / "logics-rules"
-  let mut fileLabels := {} : Std.HashSet String
+  let mut fnames : List String := []
   if ← System.FilePath.isDir rulesDir then
-    let entries ← System.readDir rulesDir
+    let entries ← rulesDir.readDir
     for entry in entries do
-      let fname := entry.fileName.toString
+      let fname := entry.fileName
       if fname.endsWith ".md" then
-        -- Convert filename back to logic ID by replacing underscores
-        let idFromName := fname.dropRight 3 |>.replace "_" " "
-        fileLabels := fileLabels.insert idFromName
+        fnames := fname :: fnames
+
+  let labeled := labels.map fun label => (rulesFileKey (label ++ ".md"), label)
+  let filed := fnames.map fun fname => (rulesFileKey fname, fname)
+  let countKey (key : String) (pairs : List (String × String)) : Nat :=
+    (pairs.filter fun (k, _) => k == key).length
 
   let mut issues : List ValidationIssue := []
 
-  -- Check for files without matching logic IDs
-  for label in fileLabels do
-    if !dbLabelSet.contains label then
-      issues := { severity := "error", category := "logics-rules-mismatch", message := s!"File exists for non-existent logic: '{label}'" } :: issues
-
   -- Check for logic IDs without corresponding files
-  for label in dbLabelSet do
-    if !fileLabels.contains label then
+  for (key, label) in labeled do
+    if countKey key filed < countKey key labeled then
       issues := { severity := "error", category := "logics-rules-mismatch", message := s!"Missing logics-rules file for logic: '{label}'" } :: issues
+
+  -- Check for files without matching logic IDs
+  for (key, fname) in filed do
+    if countKey key labeled < countKey key filed then
+      issues := { severity := "error", category := "logics-rules-mismatch", message := s!"File exists for non-existent logic: '{fname}'" } :: issues
 
   return issues
 

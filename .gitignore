@@ -1,3 +1,4 @@
+# .gitignore
 node_modules/
 .svelte-kit/
 .env
@@ -5,3 +6,4 @@ node_modules/
 !.env.example
 /.lake
 /.catalogue/
+/build/
