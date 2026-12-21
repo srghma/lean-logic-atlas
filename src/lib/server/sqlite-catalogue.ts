@@ -79,14 +79,17 @@ export function readSqliteExport(db: Database): {
 
 	const implementationsByLogic = new Map<string, Implementation[]>();
 	for (const row of rows(
-		'SELECT * FROM implementations ORDER BY logic_label, repo_id, file, line'
+		`SELECT i.*, COALESCE(i.repo_id, d.repo_id) AS loc_repo_id,
+		        COALESCE(i.file, d.path) AS loc_file, COALESCE(i.line, d.line) AS loc_line
+		 FROM implementations i LEFT JOIN declarations d ON i.decl_id = d.id
+		 ORDER BY i.logic_label, i.repo_id, i.file, i.line`
 	)) {
 		const logicLabel = text(row, 'logic_label');
 		const note = optionalText(row, 'note');
 		const implementation: Implementation = {
-			repo: enumText<Implementation['repo']>(row, 'repo_id'),
-			file: text(row, 'file'),
-			line: natural(row, 'line'),
+			repo: enumText<Implementation['repo']>(row, 'loc_repo_id'),
+			file: text(row, 'loc_file'),
+			line: natural(row, 'loc_line'),
 			status: enumText<Implementation['status']>(row, 'status'),
 			...(note === undefined ? {} : { note })
 		};
@@ -126,16 +129,18 @@ export function readSqliteExport(db: Database): {
 
 	const evidenceByRelation = new Map<string, EvidenceRef[]>();
 	for (const row of rows(
-		`SELECT * FROM evidence
-	 ORDER BY relation_kind, relation_from_label, relation_to_label,
-	          repo_id, file, line, definition_only`
+		`SELECT e.*, COALESCE(e.repo_id, d.repo_id) AS loc_repo_id,
+		        COALESCE(e.file, d.path) AS loc_file, COALESCE(e.line, d.line) AS loc_line
+		 FROM evidence e LEFT JOIN declarations d ON e.decl_id = d.id
+		 ORDER BY e.relation_kind, e.relation_from_label, e.relation_to_label,
+	          e.repo_id, e.file, e.line, e.definition_only`
 	)) {
 		const key = rowRelationKey(row);
 		const definitionOnly = optionalBoolean(row, 'definition_only');
 		const evidence: EvidenceRef = {
-			repo: enumText<EvidenceRef['repo']>(row, 'repo_id'),
-			file: text(row, 'file'),
-			line: natural(row, 'line'),
+			repo: enumText<EvidenceRef['repo']>(row, 'loc_repo_id'),
+			file: text(row, 'loc_file'),
+			line: natural(row, 'loc_line'),
 			...(definitionOnly === undefined ? {} : { definitionOnly })
 		};
 		evidenceByRelation.set(key, [...(evidenceByRelation.get(key) ?? []), evidence]);

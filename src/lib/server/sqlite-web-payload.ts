@@ -223,8 +223,8 @@ function grammarFromRow(row: DbRow): GrammarLink {
 		label: text(row, 'label'),
 		symbol: text(row, 'symbol'),
 		kind: enumText<GrammarLink['kind']>(row, 'kind'),
-		file: text(row, 'file'),
-		line: natural(row, 'line'),
+		file: text(row, 'loc_file'),
+		line: natural(row, 'loc_line'),
 		gist: text(row, 'gist'),
 		...(status === undefined ? {} : { status: status as ImplStatus })
 	};
@@ -243,11 +243,17 @@ function buildInfoData(db: Database, updatedAt: string): LogicInfoPayload {
 	);
 	const grammarRows = rows(
 		db,
-		'SELECT * FROM grammars ORDER BY logic_label, repo_id, file, line, label, symbol'
+		`SELECT g.*, COALESCE(g.repo_id, d.repo_id) AS loc_repo_id,
+		        COALESCE(g.file, d.path) AS loc_file, COALESCE(g.line, d.line) AS loc_line
+		 FROM grammars g LEFT JOIN declarations d ON g.decl_id = d.id
+		 ORDER BY g.logic_label, g.repo_id, g.file, g.line, g.label, g.symbol`
 	);
 	const implementationRows = rows(
 		db,
-		'SELECT * FROM implementations ORDER BY logic_label, repo_id, file, line'
+		`SELECT i.*, COALESCE(i.repo_id, d.repo_id) AS loc_repo_id,
+		        COALESCE(i.file, d.path) AS loc_file, COALESCE(i.line, d.line) AS loc_line
+		 FROM implementations i LEFT JOIN declarations d ON i.decl_id = d.id
+		 ORDER BY i.logic_label, i.repo_id, i.file, i.line`
 	);
 	const cellSemantics = new Map<string, DbRow>();
 	const grammars = new Map<string, GrammarLink[]>();
@@ -257,11 +263,11 @@ function buildInfoData(db: Database, updatedAt: string): LogicInfoPayload {
 		cellSemantics.set(key, row);
 	}
 	for (const row of grammarRows) {
-		const key = rowKey(text(row, 'logic_label'), enumText<RepoId>(row, 'repo_id'));
+		const key = rowKey(text(row, 'logic_label'), enumText<RepoId>(row, 'loc_repo_id'));
 		grammars.set(key, [...(grammars.get(key) ?? []), grammarFromRow(row)]);
 	}
 	for (const row of implementationRows) {
-		const key = rowKey(text(row, 'logic_label'), enumText<RepoId>(row, 'repo_id'));
+		const key = rowKey(text(row, 'logic_label'), enumText<RepoId>(row, 'loc_repo_id'));
 		implementationsByLabelRepo.set(key, [...(implementationsByLabelRepo.get(key) ?? []), row]);
 	}
 
@@ -303,7 +309,7 @@ function buildInfoData(db: Database, updatedAt: string): LogicInfoPayload {
 		const seen = new Set<string>();
 		const files: FileEntry[] = [];
 		for (const impl of impls) {
-			const path = text(impl, 'file');
+			const path = text(impl, 'loc_file');
 			if (seen.has(path)) continue;
 			seen.add(path);
 			const key = fileKey(repoId, path);

@@ -287,13 +287,15 @@ describe('human CSV/JSONL generated projections', () => {
 					: undefined;
 				return {
 					logic_label: row.logic_label,
-					repo_id: row.repo_id,
+					// Automatic rows carry no location of their own: repo_id/file/line
+					// are NULL in the table and sourced from the declaration via decl_id.
+					repo_id: auto ? null : row.repo_id,
 					label: row.label,
 					symbol: row.symbol,
 					declaration_symbol: auto ? row.declaration_symbol : null,
 					kind: auto ? declaration!.kind : row.kind,
-					file: auto ? declaration!.path : row.file,
-					line: auto ? declaration!.line : Number(row.line),
+					file: auto ? null : row.file,
+					line: auto ? null : Number(row.line),
 					gist: row.gist,
 					status: row.status || null,
 					resolution: row.resolution,
@@ -360,10 +362,10 @@ describe('human CSV/JSONL generated projections', () => {
 					: undefined;
 				return {
 					logic_label: row.logic_label,
-					repo_id: row.repo_id,
+					repo_id: auto ? null : row.repo_id,
 					symbol: auto ? row.symbol : null,
-					file: auto ? declaration!.path : row.file,
-					line: auto ? declaration!.line : Number(row.line),
+					file: auto ? null : row.file,
+					line: auto ? null : Number(row.line),
 					status: row.status,
 					note: row.note || null,
 					resolution: row.resolution,
@@ -430,10 +432,17 @@ describe('human CSV/JSONL generated projections', () => {
 				).toBe(0);
 				expect(
 					count(
-						`SELECT COUNT(*) AS n FROM ${table} t JOIN declarations d ON t.decl_id = d.id
-						 WHERE t.repo_id <> d.repo_id OR t.file <> d.path OR t.line <> d.line`
+						`SELECT COUNT(*) AS n FROM ${table} WHERE resolution = 'auto'
+						 AND (repo_id IS NOT NULL OR file IS NOT NULL OR line IS NOT NULL)`
 					),
-					`${table}: decl_id must agree with the stored location`
+					`${table}: auto rows carry no location of their own`
+				).toBe(0);
+				expect(
+					count(
+						`SELECT COUNT(*) AS n FROM ${table} WHERE resolution <> 'auto'
+						 AND (repo_id IS NULL OR file IS NULL OR line IS NULL)`
+					),
+					`${table}: override rows must retain their source location`
 				).toBe(0);
 			}
 			expect(db.query('PRAGMA foreign_key_check').all()).toEqual([]);

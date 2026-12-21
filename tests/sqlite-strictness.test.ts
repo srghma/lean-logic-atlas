@@ -15,9 +15,10 @@ describe('SQLite strictness', () => {
 				)
 				.all() as SchemaTable[];
 			expect(tables.length).toBeGreaterThan(0);
+			const rowidTables = new Set(['works', 'implementations', 'grammars', 'evidence']);
 			for (const table of tables) {
 				expect(table.sql).toMatch(/\bSTRICT\b/i);
-				if (table.name === 'works') expect(table.sql).not.toMatch(/\bWITHOUT\s+ROWID\b/i);
+				if (rowidTables.has(table.name)) expect(table.sql).not.toMatch(/\bWITHOUT\s+ROWID\b/i);
 				else expect(table.sql).toMatch(/\bWITHOUT\s+ROWID\b/i);
 			}
 

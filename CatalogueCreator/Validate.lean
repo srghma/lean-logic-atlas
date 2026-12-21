@@ -170,8 +170,10 @@ def readFileLine (repoId file lineNum : String) : IO (Option String) := do
 
 /-- Check evidence strength: declaration kind vs definitionOnly flag. -/
 def checkEvidenceStrength (db : SQLite) : IO (List ValidationIssue) := do
+  -- Automatic evidence rows carry no location of their own; the location
+  -- comes from the referenced declaration via decl_id.
   let rows ← queryRows db
-    "SELECT e.relation_kind, e.relation_from_label, e.relation_to_label, e.repo_id, e.file, e.line, e.definition_only FROM evidence e WHERE e.resolution = 'auto'"
+    "SELECT e.relation_kind, e.relation_from_label, e.relation_to_label, d.repo_id, d.path, d.line, e.definition_only FROM evidence e JOIN declarations d ON e.decl_id = d.id WHERE e.resolution = 'auto'"
   let mut issues : List ValidationIssue := []
   for row in rows do
     match row with

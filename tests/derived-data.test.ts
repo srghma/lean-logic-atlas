@@ -46,7 +46,9 @@ describe('config- and directory-derived data', () => {
 			}
 			const implFiles = new Map<string, Set<string>>();
 			for (const row of db
-				.query('SELECT logic_label, repo_id, file FROM implementations')
+				.query(`SELECT i.logic_label, COALESCE(i.repo_id, d.repo_id) AS repo_id,
+				               COALESCE(i.file, d.path) AS file
+				        FROM implementations i LEFT JOIN declarations d ON i.decl_id = d.id`)
 				.all() as ImplementationRow[]) {
 				const key = JSON.stringify([row.logic_label, row.repo_id]);
 				implFiles.set(key, new Set([...(implFiles.get(key) ?? []), row.file]));

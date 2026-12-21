@@ -163,77 +163,81 @@ def optionNatOrError (value : Option Nat) (message : String) : Except String Nat
 def resolvedGrammarRow (scans : Array RepoScan) (idDecls : Array (Nat × DeclRow))
     (row : GrammarSemanticsRow) : Except String (Array String) := do
   let mut kind := row.kind
-  let mut file := row.file
-  let mut line := row.line
   let mut declId : Option Nat := none
+  let mut repoIdSql := sqlQuote row.repoId
+  let mut fileSql := "NULL"
+  let mut lineSql := "NULL"
   if row.resolution == "auto" then
     match resolveDeclarationId idDecls (grammarRequest row) with
     | none => throw s!"Could not resolve grammar declaration in {row.repoId}"
     | some (id, declaration) =>
         declId := some id
         kind := some declaration.kind
-        file := some declaration.path
-        line := some declaration.line
+        -- Automatic rows carry no location of their own: repo_id/file/line
+        -- stay NULL and are sourced from the declaration via decl_id.
+        repoIdSql := "NULL"
   else
-    let fileText ← optionTextOrError file "missing grammar file for override"
-    let lineNumber ← optionNatOrError line "missing grammar line for override"
+    let fileText ← optionTextOrError row.file "missing grammar file for override"
+    let lineNumber ← optionNatOrError row.line "missing grammar line for override"
     verifyOverrideReference scans row.repoId fileText lineNumber
       s!"grammar override {row.logicLabel}/{row.repoId}"
+    fileSql := sqlQuote fileText
+    lineSql := toString lineNumber
   let kindText ← optionTextOrError kind "missing grammar kind"
-  let fileText ← optionTextOrError file "missing grammar file"
-  let lineNumber ← optionNatOrError line "missing grammar line"
   let declIdSql := match declId with
     | some id => toString id
     | none => "NULL"
   return #[
-    sqlQuote row.logicLabel, sqlQuote row.repoId, sqlQuote row.label, sqlQuote row.symbol,
-    optionalTextSql row.declarationSymbol, sqlQuote kindText, sqlQuote fileText,
-    toString lineNumber, sqlQuote row.gist, optionalTextSql row.status, sqlQuote row.resolution,
+    sqlQuote row.logicLabel, repoIdSql, sqlQuote row.label, sqlQuote row.symbol,
+    optionalTextSql row.declarationSymbol, sqlQuote kindText, fileSql,
+    lineSql, sqlQuote row.gist, optionalTextSql row.status, sqlQuote row.resolution,
     declIdSql
   ]
 
 def resolvedImplementationRow (scans : Array RepoScan) (idDecls : Array (Nat × DeclRow))
     (row : ImplementationSemanticsRow) : Except String (Array String) := do
-  let mut file := row.file
-  let mut line := row.line
   let mut declId : Option Nat := none
+  let mut repoIdSql := sqlQuote row.repoId
+  let mut fileSql := "NULL"
+  let mut lineSql := "NULL"
   if row.resolution == "auto" then
     match resolveDeclarationId idDecls (implementationRequest row) with
     | none => throw s!"Could not resolve implementation declaration in {row.repoId}"
-    | some (id, declaration) =>
+    | some (id, _) =>
         declId := some id
-        file := some declaration.path
-        line := some declaration.line
+        -- Automatic rows carry no location of their own (see resolvedGrammarRow).
+        repoIdSql := "NULL"
   else
-    let fileText ← optionTextOrError file "missing implementation file for override"
-    let lineNumber ← optionNatOrError line "missing implementation line for override"
+    let fileText ← optionTextOrError row.file "missing implementation file for override"
+    let lineNumber ← optionNatOrError row.line "missing implementation line for override"
     verifyOverrideReference scans row.repoId fileText lineNumber
       s!"implementation override {row.logicLabel}/{row.repoId}"
-  let fileText ← optionTextOrError file "missing implementation file"
-  let lineNumber ← optionNatOrError line "missing implementation line"
+    fileSql := sqlQuote fileText
+    lineSql := toString lineNumber
   let declIdSql := match declId with
     | some id => toString id
     | none => "NULL"
   return #[
-    sqlQuote row.logicLabel, sqlQuote row.repoId, optionalTextSql row.symbol,
-    sqlQuote fileText, toString lineNumber, sqlQuote row.status, optionalTextSql row.note,
+    sqlQuote row.logicLabel, repoIdSql, optionalTextSql row.symbol,
+    fileSql, lineSql, sqlQuote row.status, optionalTextSql row.note,
     sqlQuote row.resolution, declIdSql
   ]
 
 def resolvedEvidenceRow (scans : Array RepoScan) (idDecls : Array (Nat × DeclRow))
     (row : EvidenceSemanticsRow) : Except String (Array String) := do
-  let mut repoId := row.repoId
-  let mut file := row.file
-  let mut line := row.line
   let mut declId : Option Nat := none
+  let mut repoIdSql := sqlQuote row.repoId
+  let mut fileSql := sqlQuote row.file
+  let mut lineSql := toString row.line
   if row.resolution == "auto" then
     match resolveDeclarationId idDecls (evidenceRequest row) with
     | none => throw s!"Could not resolve evidence declaration in {row.repoId}"
-    | some (id, declaration) =>
+    | some (id, _) =>
         declId := some id
-        repoId := declaration.repo
-        file := declaration.path
-        line := declaration.line
+        -- Automatic rows carry no location of their own (see resolvedGrammarRow).
+        repoIdSql := "NULL"
+        fileSql := "NULL"
+        lineSql := "NULL"
   else
     verifyOverrideReference scans row.repoId row.file row.line
       s!"evidence override {row.relationKind} {row.fromLabel}→{row.toLabel}"
@@ -242,7 +246,7 @@ def resolvedEvidenceRow (scans : Array RepoScan) (idDecls : Array (Nat × DeclRo
     | none => "NULL"
   return #[
     sqlQuote row.relationKind, sqlQuote row.fromLabel, sqlQuote row.toLabel,
-    sqlQuote repoId, sqlQuote file, toString line, optionalNatSql row.definitionOnly,
+    repoIdSql, fileSql, lineSql, optionalNatSql row.definitionOnly,
     optionalTextSql row.symbol, sqlQuote row.resolution, declIdSql
   ]
 

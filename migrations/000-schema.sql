@@ -157,14 +157,16 @@ SELECT
   END AS declaration_symbol
 FROM declarations;
 
--- Human implementation metadata. Lean resolves automatic declaration rows;
--- explicit overrides retain their source location and resolution kind.
+-- Human implementation metadata. Automatic rows reference a scanned declaration
+-- via decl_id and carry no location of their own (repo_id/file/line are NULL);
+-- explicit overrides (comment blocks, anonymous instances) retain their source
+-- location and have decl_id NULL.
 CREATE TABLE implementations (
   logic_label TEXT NOT NULL,
-  repo_id TEXT NOT NULL,
+  repo_id TEXT,
   symbol TEXT,
-  file TEXT NOT NULL CHECK (length(file) > 0),
-  line INTEGER NOT NULL CHECK (line > 0),
+  file TEXT CHECK (file IS NULL OR length(file) > 0),
+  line INTEGER CHECK (line IS NULL OR line > 0),
   status TEXT NOT NULL CHECK (status IN (
     'verified', 'partial', 'unverified', 'todo', 'removed', 'pedagogical'
   )),
@@ -172,14 +174,13 @@ CREATE TABLE implementations (
   resolution TEXT NOT NULL DEFAULT 'auto' CHECK (resolution IN (
     'auto', 'comment-block', 'anonymous-instance'
   )),
-  -- Automatic rows reference a scanned declaration; overrides (comment blocks,
-  -- anonymous instances) legitimately point at non-declaration lines.
   decl_id INTEGER,
   CHECK (
-    (resolution = 'auto' AND decl_id IS NOT NULL AND symbol IS NOT NULL AND length(symbol) > 0)
-    OR (resolution <> 'auto' AND decl_id IS NULL AND symbol IS NULL)
+    (resolution = 'auto' AND decl_id IS NOT NULL AND symbol IS NOT NULL AND length(symbol) > 0
+      AND repo_id IS NULL AND file IS NULL AND line IS NULL)
+    OR (resolution <> 'auto' AND decl_id IS NULL AND symbol IS NULL
+      AND repo_id IS NOT NULL AND file IS NOT NULL AND line IS NOT NULL)
   ),
-  PRIMARY KEY (logic_label, repo_id, file, line),
   FOREIGN KEY (logic_label) REFERENCES logics(label)
     ON UPDATE CASCADE ON DELETE CASCADE,
   FOREIGN KEY (repo_id, file) REFERENCES repo_files(repo_id, path) ON DELETE CASCADE,
@@ -191,7 +192,7 @@ CREATE TABLE implementations (
   ),
   CHECK (file = trim(file, char(9,10,11,12,13,32))),
   CHECK (note IS NULL OR note = trim(note, char(9,10,11,12,13,32)))
-) STRICT, WITHOUT ROWID;
+) STRICT;
 
 -- Human status/note overrides. Presence is deliberately not stored here.
 CREATE TABLE matrix_repo_cell_semantics (
@@ -216,7 +217,7 @@ CREATE TABLE matrix_repo_cell_semantics (
 CREATE TABLE grammars (
   logic_label TEXT NOT NULL REFERENCES logics(label)
     ON UPDATE CASCADE ON DELETE CASCADE,
-  repo_id TEXT NOT NULL,
+  repo_id TEXT,
   label TEXT NOT NULL CHECK (length(label) > 0),
   symbol TEXT NOT NULL CHECK (length(symbol) > 0),
   declaration_symbol TEXT,
@@ -224,8 +225,8 @@ CREATE TABLE grammars (
     'inductive', 'structure', 'class', 'abbrev', 'def', 'theorem',
     'lemma', 'instance', 'opaque', 'axiom', 'doc'
   )),
-  file TEXT NOT NULL CHECK (length(file) > 0),
-  line INTEGER NOT NULL CHECK (line > 0),
+  file TEXT CHECK (file IS NULL OR length(file) > 0),
+  line INTEGER CHECK (line IS NULL OR line > 0),
   gist TEXT NOT NULL,
   status TEXT CHECK (status IS NULL OR status IN (
     'verified', 'partial', 'unverified', 'todo', 'removed', 'pedagogical'
@@ -233,15 +234,17 @@ CREATE TABLE grammars (
   resolution TEXT NOT NULL DEFAULT 'auto' CHECK (resolution IN (
     'auto', 'doc', 'comment-block', 'kind-drift'
   )),
-  -- Automatic rows reference a scanned declaration; doc/comment-block/
-  -- kind-drift overrides legitimately point at non-declaration lines.
+  -- Automatic rows reference a scanned declaration via decl_id and carry no
+  -- location of their own; doc/comment-block/kind-drift overrides retain their
+  -- explicit source location and have decl_id NULL.
   decl_id INTEGER,
   CHECK (
     (resolution = 'auto' AND decl_id IS NOT NULL AND declaration_symbol IS NOT NULL
-      AND length(declaration_symbol) > 0)
-    OR (resolution <> 'auto' AND decl_id IS NULL AND declaration_symbol IS NULL)
+      AND length(declaration_symbol) > 0
+      AND repo_id IS NULL AND file IS NULL AND line IS NULL)
+    OR (resolution <> 'auto' AND decl_id IS NULL AND declaration_symbol IS NULL
+      AND repo_id IS NOT NULL AND file IS NOT NULL AND line IS NOT NULL)
   ),
-  PRIMARY KEY (logic_label, repo_id, file, line, label, symbol),
   FOREIGN KEY (repo_id) REFERENCES repos(id) ON DELETE CASCADE,
   FOREIGN KEY (repo_id, file) REFERENCES repo_files(repo_id, path) ON DELETE CASCADE,
   FOREIGN KEY (decl_id) REFERENCES declarations(id),
@@ -256,7 +259,7 @@ CREATE TABLE grammars (
     AND gist = trim(gist, char(9,10,11,12,13,32))
     AND file = trim(file, char(9,10,11,12,13,32))
   )
-) STRICT, WITHOUT ROWID;
+) STRICT;
 
 -- Relations use natural logic labels as endpoints. For weaker-than,
 -- from_label is the weaker logic and to_label is the stronger logic.
@@ -342,27 +345,23 @@ CREATE TABLE relation_reference_parts (
   )
 ) STRICT, WITHOUT ROWID;
 
--- Human evidence metadata. Lean resolves automatic declaration rows;
--- complex references retain their source location and explicit resolution.
+-- Human evidence metadata. Automatic rows reference a scanned declaration via
+-- decl_id and carry no location of their own; complex references (override
+-- resolutions) retain their source location and have decl_id NULL.
 CREATE TABLE evidence (
   relation_kind TEXT NOT NULL,
   relation_from_label TEXT NOT NULL,
   relation_to_label TEXT NOT NULL,
-  repo_id TEXT NOT NULL,
-  file TEXT NOT NULL CHECK (length(file) > 0),
-  line INTEGER NOT NULL CHECK (line > 0),
+  repo_id TEXT,
+  file TEXT CHECK (file IS NULL OR length(file) > 0),
+  line INTEGER CHECK (line IS NULL OR line > 0),
   definition_only INTEGER CHECK (definition_only IS NULL OR definition_only IN (0, 1)),
   symbol TEXT,
   resolution TEXT NOT NULL DEFAULT 'auto' CHECK (resolution IN (
     'auto', 'anonymous-instance', 'anonymous-instance-infer', 'block-comment',
     'line-comment', 'doc-comment', 'proof-step', 'command', 'other'
   )),
-  -- Automatic rows reference a scanned declaration; override resolutions
-  -- legitimately point at non-declaration lines.
   decl_id INTEGER,
-  PRIMARY KEY (
-    relation_kind, relation_from_label, relation_to_label, repo_id, file, line
-  ),
   FOREIGN KEY (relation_kind, relation_from_label, relation_to_label)
     REFERENCES relations(kind, from_label, to_label)
     ON UPDATE CASCADE ON DELETE CASCADE,
@@ -379,10 +378,12 @@ CREATE TABLE evidence (
   CHECK (file = trim(file, char(9,10,11,12,13,32))),
   CHECK (symbol IS NULL OR symbol = trim(symbol, char(9,10,11,12,13,32))),
   CHECK (
-    (resolution = 'auto' AND decl_id IS NOT NULL AND symbol IS NOT NULL AND length(symbol) > 0)
-    OR (resolution <> 'auto' AND decl_id IS NULL AND symbol IS NULL)
+    (resolution = 'auto' AND decl_id IS NOT NULL AND symbol IS NOT NULL AND length(symbol) > 0
+      AND repo_id IS NULL AND file IS NULL AND line IS NULL)
+    OR (resolution <> 'auto' AND decl_id IS NULL AND symbol IS NULL
+      AND repo_id IS NOT NULL AND file IS NOT NULL AND line IS NOT NULL)
   )
-) STRICT, WITHOUT ROWID;
+) STRICT;
 
 CREATE INDEX idx_repo_files_logic ON repo_files(repo_id, is_logic);
 CREATE INDEX idx_declarations_name ON declarations(repo_id, name);
@@ -394,6 +395,21 @@ CREATE INDEX idx_evidence_repo ON evidence(repo_id, file, line);
 CREATE INDEX idx_grammars_decl ON grammars(decl_id);
 CREATE INDEX idx_implementations_decl ON implementations(decl_id);
 CREATE INDEX idx_evidence_decl ON evidence(decl_id);
+
+-- Uniqueness replaces the dropped WITHOUT ROWID primary keys: automatic rows
+-- are unique per referenced declaration, overrides per source location.
+CREATE UNIQUE INDEX idx_implementations_auto ON implementations(logic_label, decl_id)
+  WHERE decl_id IS NOT NULL;
+CREATE UNIQUE INDEX idx_implementations_override ON implementations(logic_label, repo_id, file, line)
+  WHERE decl_id IS NULL;
+CREATE UNIQUE INDEX idx_grammars_auto ON grammars(logic_label, decl_id, label, symbol)
+  WHERE decl_id IS NOT NULL;
+CREATE UNIQUE INDEX idx_grammars_override ON grammars(logic_label, repo_id, file, line, label, symbol)
+  WHERE decl_id IS NULL;
+CREATE UNIQUE INDEX idx_evidence_auto ON evidence(relation_kind, relation_from_label, relation_to_label, decl_id)
+  WHERE decl_id IS NOT NULL;
+CREATE UNIQUE INDEX idx_evidence_override ON evidence(relation_kind, relation_from_label, relation_to_label, repo_id, file, line)
+  WHERE decl_id IS NULL;
 
 -- Equivalence is symmetric. Preserve the stored orientation while preventing
 -- both directions of the same semantic edge from being inserted.
