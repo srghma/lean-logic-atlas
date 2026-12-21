@@ -1,0 +1,35 @@
+id,author,work,year
+1,Barr,*-autonomous categories,1979
+2,Beame et al.,Stabbing Planes,2018
+3,Blackburn–de Rijke–Venema,Modal Logic,2001
+4,Boolos,The Logic of Provability,1993
+5,Chellas,Modal Logic: An Introduction,1980
+6,Cook–Reckhow,The relative efficiency of propositional proof systems,1979
+7,Ebbinghaus–Flum,Finite Model Theory,1995
+8,Enderton,A Mathematical Introduction to Logic,2001
+9,Enderton,Elements of Set Theory,1977
+10,Fagin,Generalized first-order spectra and polynomial-time recognizable sets,1974
+11,Gabbay–Hodkinson–Reynolds,Temporal Logic,1994
+12,Gabbay–Pnueli–Shelah–Stavi,On the temporal analysis of fairness,1980
+13,Girard,Linear Logic,1987
+14,Gödel,Über eine bisher noch nicht benützte Erweiterung des finiten Standpunktes,1958
+15,Halmos,Lectures on Boolean Algebras,1963
+16,Hodges,Model Theory,1993
+17,Immerman,Descriptive Complexity,1999
+18,Immerman,Relational queries computable in polynomial time,1986
+19,Jech,Set Theory,2003
+20,Johansson,"Der Minimalkalkül, ein reduzierter intuitionistischer Formalismus",1937
+21,Jónsson–Tarski,"Boolean Algebras with Operators, Part I",1951
+22,Kamp,Tense Logic and the Theory of Linear Order,1968
+23,Kripke,Semantical analysis of intuitionistic logic,1965
+24,Lambek–Scott,Introduction to Higher Order Categorical Logic,1986
+25,Marker,Model Theory: An Introduction,2002
+26,Okada,Phase semantic cut-elimination and normalization proofs of first- and higher-order linear logic,1999
+27,Priest,Introduction to Non-Classical Logic,2008
+28,Robinson,A Machine-Oriented Logic based on the Resolution Principle,1965
+29,Simpson,Subsystems of Second Order Arithmetic,1999
+30,Troelstra–van Dalen,Constructivism in Mathematics,1988
+31,Vardi,The complexity of relational query languages,1982
+32,van Benthem,Modal Correspondence Theory,1976
+33,Seely,Linear logic and *-autonomous categories,1989
+34,Tarski–Mostowski–Robinson,Undecidable theories,1953

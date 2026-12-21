@@ -1,0 +1,21 @@
+name = "catalogue-creator"
+version = "0.1.0"
+defaultTargets = ["catalogue-creator"]
+
+[[lean_lib]]
+name = "CatalogueCreator"
+
+[[lean_exe]]
+name = "catalogue-creator"
+root = "Main"
+
+[[require]]
+name = "leansqlite"
+git = "https://github.com/leanprover/leansqlite"
+rev = "main"
+
+[[require]]
+name = "Regex"
+git = "https://github.com/pandaman64/lean-regex"
+rev = "main"
+subDir = "regex"

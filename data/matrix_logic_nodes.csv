@@ -1,0 +1,40 @@
+matrix_id,logic_label
+alc,ALC
+arith-isigma0-ea,IΣ₀
+arith-isigma1-2,IΣ₁
+arith-pa-minus-iopen,PA⁻
+arith-pa-ta,PA
+arith-r0-q,Q
+boolean-clones,Boolean Clones
+bounded-arith-vpv,VPV
+btl,BTL (Tense)
+cll,CLL (cslib)
+cll-neg,CLL⁻ (CLC)
+cpc,CPC / LK
+fo-finite-var,FOᵏ
+fo-lfp-tc,FO(LFP)
+fol-classical,FOL (Classical)
+hml,HML
+hoare-wp,Hoare logic
+hol,HOL (CSwL STT)
+ifol,IFOL / LJ
+ile,ILᵉ (INC)
+ill,ILL / LLJ
+ille,ILLᵉ (ρ / ι)
+ipc,IPC / LJ
+k3,K3 (algebra)
+lp-fde,FDE
+ltl,LTL
+mell,MELL
+mll,MLL (cslib)
+modal,K
+mpc,MPC / ML
+polymorphism,Polymorphisms
+prop-proof-complexity,Resolution
+provability,GL
+qbf,QBF
+real-arithmetic,Polynomial Terms over ℝ
+s2s,S2S
+sol,SOL (Foundation)
+tree-mso,TreeMSO
+word-mso,WordMSO

@@ -1,0 +1,176 @@
+logic_id,repo_id,label,symbol,declaration_symbol,kind,file,line,gist,status,resolution
+alc,alc,Concept,Concept,Cslib.Logic.DL.Concept,,,,ALC concept expressions encoded as Modal.Proposition,,auto
+alc,alc,Interpretation,Interpretation,Cslib.Logic.DL.Interpretation,,,,"Domain, concept extensions, and role relations",,auto
+alc,alc,TAxiom / TBox,TAxiom,Cslib.Logic.DL.TAxiom,,,,Terminological subsumption & equivalence axioms,,auto
+arith-isigma0-ea,Foundation,ElementaryArithmetic (EA),ElementaryArithmetic,FFL.FirstOrder.Arithmetic.ElementaryArithmetic,,,,EA (IΣ₀ plus totality of exponentiation),,auto
+arith-isigma0-ea,Foundation,Omega1 (Ω₁),_root_.FFL.Omega1,_root_.FFL.Omega1,,,,Ω₁ smash-totality axioms (forming IΣ₀ ∪ Ω₁),,auto
+arith-isigma0-ea,Foundation,IDelta (IΔ₀),IDelta,FFL.FirstOrder.Arithmetic.IDelta,,,,IΔₙ delta-induction scheme (n=0 gives IΔ₀),,auto
+arith-isigma0-ea,Foundation,ISigma (IΣ₀),ISigma,FFL.FirstOrder.Arithmetic.ISigma,,,,IΣₙ induction on prenex Σₙ formulas (n=0 gives IΣ₀),,auto
+arith-isigma0-ea,Foundation,IBroadSigma (IΣ⁺₀),IBroadSigma,FFL.FirstOrder.Arithmetic.IBroadSigma,,,,IΣ⁺ₙ broad-hierarchy induction (n=0 gives IΣ⁺₀),,auto
+arith-isigma0-ea,Foundation,BSigma (BΣ₀),BSigma,FFL.FirstOrder.Arithmetic.BSigma,,,,BΣₙ collection scheme (n=0 gives BΣ₀),,auto
+arith-isigma0-ea,Foundation,BPi (BΠ₀),BPi,FFL.FirstOrder.Arithmetic.BPi,,,,BΠₙ collection scheme (n=0 gives BΠ₀),,auto
+arith-isigma0-ea,Foundation-pre-855,Omega1 (Ω₁),_root_.LO.Omega1,_root_.LO.Omega1,,,,Ω₁ in Foundation-pre-855,,auto
+arith-isigma0-ea,Foundation-pre-855,ISigma (IΣ₀),ISigma,LO.FirstOrder.Arithmetic.ISigma,,,,IΣ₀ in Foundation-pre-855,,auto
+arith-isigma1-2,Foundation,"IDelta (IΔ₁, IΔ₂)",IDelta,FFL.FirstOrder.Arithmetic.IDelta,,,,IΔ₁ and IΔ₂ delta-induction fragments,,auto
+arith-isigma1-2,Foundation,"ISigma (IΣ₁, IΣ₂)",ISigma,FFL.FirstOrder.Arithmetic.ISigma,,,,IΣ₁ and IΣ₂ induction fragments,,auto
+arith-isigma1-2,Foundation,"IPi (IΠ₁, IΠ₂)",IPi,FFL.FirstOrder.Arithmetic.IPi,,,,IΠ₁ and IΠ₂ induction fragments,,auto
+arith-isigma1-2,Foundation,IBroadSigma (IΣ⁺₁),IBroadSigma,FFL.FirstOrder.Arithmetic.IBroadSigma,,,,IΣ⁺₁ broad-hierarchy induction,,auto
+arith-isigma1-2,Foundation,"LSigma (LΣ₁, LΣ₂)",LSigma,FFL.FirstOrder.Arithmetic.LSigma,,,,LΣ₁ and LΣ₂ least-number principle fragments,,auto
+arith-isigma1-2,Foundation,LPi (LΠ₁),LPi,FFL.FirstOrder.Arithmetic.LPi,,,,LΠ₁ least-number principle fragment,,auto
+arith-isigma1-2,Foundation,"BSigma (BΣ₁, BΣ₂)",BSigma,FFL.FirstOrder.Arithmetic.BSigma,,,,BΣ₁ and BΣ₂ collection fragments,,auto
+arith-isigma1-2,Foundation,BPi (BΠ₁),BPi,FFL.FirstOrder.Arithmetic.BPi,,,,BΠ₁ collection fragment,,auto
+arith-isigma1-2,Foundation-pre-855,"ISigma (IΣ₁, IΣ₂)",ISigma,LO.FirstOrder.Arithmetic.ISigma,,,,"IΣ₁, IΣ₂ in Foundation-pre-855",,auto
+arith-isigma1-2,Foundation-pre-855,"IPi (IΠ₁, IΠ₂)",IPi,LO.FirstOrder.Arithmetic.IPi,,,,"IΠ₁, IΠ₂ in Foundation-pre-855",,auto
+arith-pa-minus-iopen,Foundation,PeanoMinus,PeanoMinus,FFL.FirstOrder.Arithmetic.PeanoMinus,,,,PA⁻ (discretely ordered commutative semiring axioms),,auto
+arith-pa-minus-iopen,Foundation,IOpen,IOpen,FFL.FirstOrder.Arithmetic.IOpen,,,,IOpen (PA⁻ plus induction for quantifier-free formulas),,auto
+arith-pa-minus-iopen,Foundation-pre-855,PeanoMinus,PeanoMinus,,abbrev,Foundation/FirstOrder/Arithmetic/PeanoMinus/Basic.lean,35,PA⁻ in Foundation-pre-855,,kind-drift
+arith-pa-minus-iopen,Foundation-pre-855,IOpen,IOpen,LO.FirstOrder.Arithmetic.IOpen,,,,IOpen in Foundation-pre-855,,auto
+arith-pa-ta,Foundation,Peano (PA),Peano,FFL.FirstOrder.Arithmetic.Peano,,,,Full first-order Peano Arithmetic PA,,auto
+arith-pa-ta,Foundation,FirstOrderTrueArith (TA),FirstOrderTrueArith,FFL.FirstOrder.Arithmetic.FirstOrderTrueArith,,,,True Arithmetic TA = Th(ℕ),,auto
+arith-pa-ta,Foundation-pre-855,Peano (PA),Peano,LO.FirstOrder.Arithmetic.Peano,,,,PA in Foundation-pre-855,,auto
+arith-pa-ta,Foundation-pre-855,FirstOrderTrueArith (TA),FirstOrderTrueArith,LO.FirstOrder.Arithmetic.FirstOrderTrueArith,,,,TA in Foundation-pre-855,,auto
+arith-r0-q,Foundation,RobinsonQ,RobinsonQ,FFL.FirstOrder.Arithmetic.RobinsonQ,,,,Robinson arithmetic Q,,auto
+arith-r0-q,Foundation,R,R,FFL.FirstOrder.Arithmetic.R,,,,Theory R (strengthening R₀ with order trichotomy/bounds),,auto
+arith-r0-q,Foundation,R0,R0,FFL.FirstOrder.Arithmetic.R0,,,,R₀ (Tarski–Mostowski–Robinson weak arithmetic),,auto
+arith-r0-q,Foundation-pre-855,RobinsonQ,RobinsonQ,,abbrev,Foundation/FirstOrder/Arithmetic/Q/Basic.lean,15,Robinson arithmetic Q in Foundation-pre-855,,kind-drift
+arith-r0-q,Foundation-pre-855,R0,R0,,abbrev,Foundation/FirstOrder/Arithmetic/R0/Basic.lean,15,R₀ in Foundation-pre-855,,kind-drift
+boolean-clones,cslib-frontier,BooleanClone,BooleanClone,Cslib.Logic.BooleanClone,,,,Boolean clone closed under projection and composition (Post's lattice),,auto
+bounded-arith-vpv,Foundation,FOL Arithmetic,Semiformula,FFL.FirstOrder.Semiformula,,,,First-order arithmetic theories built over classical FOL,,auto
+bounded-arith-vpv,Foundation-pre-855,Arithmetic.Basic,Basic,,doc,Foundation/FirstOrder/Arithmetic/Basic.lean,1,First-order arithmetic in Foundation (pre-#855),,doc
+bounded-arith-vpv,cslib-frontier,VPV Theory,VPV,,doc,CslibFrontier/Logics/BoundedArithmetic/VPV.lean,1,Cook–Nguyen two-sorted bounded arithmetic theory VPV,,doc
+btl,cslib,Direction,Direction,Cslib.Logic.Modal.BTL.Direction,,,,Future (F) and past (P) temporal modality index,,auto
+btl,cslib,BTL Proposition,Proposition,Cslib.Logic.Modal.BTL.Proposition,,,,Tense logic formulas embedded into Modal.Proposition,,auto
+btl,cslib,BTL Model,Model,Cslib.Logic.Modal.BTL.Model,,,,Bidirectional temporal frame & Kripke translation,,auto
+cll,Foundation-pre-855,LL.FirstOrder.Calculus,Sequent,LO.FirstOrder.LinearLogic.Sequent,,,,First-order linear logic sequent calculus,,auto
+cll,Foundation-pre-855,LL.FirstOrder.Formula,Semiformula,LO.FirstOrder.LinearLogic.Semiformula,,,,First-order linear logic formulas,,auto
+cll,cslib,CLL Proposition,Proposition,Cslib.Logic.CLL.Proposition,,,,"Propositional CLL syntax (⊗, ⅋, &, ⊕, !, ?, 1, 0, ⊤, ⊥, duals)",,auto
+cll,cslib,Sequent,Sequent,Cslib.Logic.CLL.Sequent,,,,One-sided multiset/list sequents & proof-relevant derivations,,auto
+cll,cslib,CutFreeProof,CutFreeProof,Cslib.Logic.CLL.CutFreeProof,,,,Cut-free proof subtype (cut_elim theorem is TODO on main),todo,auto
+cll,cslib,PhaseSpace,PhaseSpace,Cslib.Logic.CLL.PhaseSpace,,,,Phase space monoid semantics & biorthogonal facts,,auto
+cll,unity-of-logic,CLL.LLK,LLK,CLL.LLK,,,,Classical linear sequent calculus LLK,,auto
+cll,unity-of-logic,CLL.Formula,CLL.Formula,CLL.Formula,,,,Classical linear logic formulas with polarities,,auto
+cll-neg,unity-of-logic,CLLneg.CLC,CLC,CLLneg.CLC,,,,Unpolarized classical linear calculus CLC,,auto
+cll-neg,unity-of-logic,CLLneg.Formula,CLLneg.Formula,CLLneg.Formula,,,,Unpolarized classical linear formulas,,auto
+cpc,CSwL,PL Formula,Formula,PL.Formula,,,,Pedagogical propositional formula syntax & truth-table evaluation,,auto
+cpc,CSwL,Proof Rules,double,Proof.double,,,,Introductory propositional derivation exercises & rules,,auto
+cpc,Foundation,Tait Calculus,consistentTheory,,def,Foundation/Propositional/Boolean/Tait.lean,64,Tait-style classical calculus & completeness,,comment-block
+cpc,Foundation,Cl Entailment,DNE,FFL.Axioms.DNE,,,,"Classical axioms (DNE, LEM, Peirce) extending Intuitionistic entailment",,auto
+cpc,Foundation,Formula,Formula,FFL.Propositional.Formula,,,,Propositional syntax parameterized by atom type,,auto
+cpc,Foundation,Hilbert Proof,Hilbert.Proof,FFL.Propositional.Hilbert.Proof,,,,"Axiomatic Hilbert calculus instantiated for Min, Int, and Cl",,auto
+cpc,Foundation,LK Sequent,LK.Derivation,FFL.Propositional.LK.Derivation,,,,One-sided classical propositional sequent calculus,,auto
+cpc,Foundation-pre-855,Tait Calculus,consistentTheory,,def,Foundation/Propositional/Boolean/Tait.lean,64,Tait-style classical calculus & completeness,,comment-block
+cpc,Foundation-pre-855,Cl Entailment,DNE,LO.Axioms.DNE,,,,"Classical axioms (DNE, LEM, Peirce) extending Intuitionistic entailment",,auto
+cpc,Foundation-pre-855,Formula,Formula,LO.Propositional.Formula,,,,Propositional syntax parameterized by atom type,,auto
+cpc,Foundation-pre-855,Hilbert Proof,HilbertProof,LO.Propositional.HilbertProof,,,,"Axiomatic Hilbert calculus instantiated for Min, Int, and Cl",,auto
+cpc,cslib,Proposition,Proposition,Cslib.Logic.PL.Proposition,,,,"Propositional syntax (atom, falsum, and, or, imp)",,auto
+cpc,cslib,ND Derivation,Derivation,Cslib.Logic.PL.NaturalDeduction.Derivation,,,,Natural deduction trees parameterized by an axiom set (supports classical),,auto
+cpc,cslib-frontier,CNF,CNF,Cslib.Logic.PL.CNF,,,,Clause / CNF representation & SAT evaluation,,auto
+cpc,cslib-frontier,DNF,DNF,Cslib.Logic.PL.DNF,,,,Disjunctive normal form terms & negation,,auto
+cpc,cslib-frontier,eval,eval,Cslib.Logic.PL.Proposition.eval,,,,Algebraic evaluation over Heyting/Boolean algebras,,auto
+cpc,unity-of-logic,CL.LK,LK,CL.LK,,,,Classical sequent calculus LK,,auto
+cpc,unity-of-logic,CL.Formula,CL.Formula,CL.Formula,,,,Classical propositional formulas,,auto
+fo-finite-var,cslib-frontier,FO^k / C^k,GenFormula,Cslib.Logic.FO.FiniteVariable.GenFormula,,,,Generalized finite-variable & counting quantifier formulas,,auto
+fo-lfp-tc,cslib-frontier,FO(LFP),Formula,Cslib.Logic.FO.LFP.Formula,,,,Positive least fixed-point operator extension FO(LFP),,auto
+fo-lfp-tc,cslib-frontier,FO(TC),shape,Cslib.Logic.FO.TC.shape,,,,Transitive closure operator extension FO(TC),,auto
+fol-classical,CSwL,FOL Vars,Variable,FOL.Variable,,,,Pedagogical first-order syntax & quantifiers,,auto
+fol-classical,CSwL,Model Checking,DET,ModelChecking.DET,,,,Controlled natural-language grammar compiled to FOL model checking,,auto
+fol-classical,Foundation,Kripke Forcing,WeaklyForces,FFL.FirstOrder.Kripke.Model.WeaklyForces,,,,Classical Kripke / forcing semantics,,auto
+fol-classical,Foundation,LK.Derivation,LK.Derivation,FFL.FirstOrder.LK.Derivation,,,,Classical FOL sequent calculus with Hauptsatz & completeness,,auto
+fol-classical,Foundation,Semiformula,Semiformula,FFL.FirstOrder.Semiformula,,,,Locally-nameless bounded first-order classical formula syntax,,auto
+fol-classical,Foundation,Tarski.Model,Model,FFL.FirstOrder.Tarski.Structure.Model,,,,First-order model-theoretic structures & satisfaction,,auto
+fol-classical,Foundation-pre-855,LK.Derivation,Derivation,LO.FirstOrder.Derivation,,,,One-sided classical LK derivation in the pre-855 snapshot,,auto
+fol-classical,Foundation-pre-855,Tarski.Model,Model,LO.FirstOrder.Structure.Model,,,,First-order model structure in the pre-855 snapshot,,auto
+fol-classical,Foundation-pre-855,Semiformula,Semiformula,LO.FirstOrder.Semiformula,,,,Classical first-order formula syntax in the pre-855 snapshot,,auto
+fol-classical,Foundation-pre-855,Kripke Forcing,WeaklyForces,LO.FirstOrder.KripkeModel.WeaklyForces,,,,Classical weak forcing via double-negation translation,,auto
+fol-classical,cslib-frontier,FOL Combinators,atVar,Cslib.Logic.FO.atVar,,,,First-order formula combinators over Mathlib FirstOrder.Language,,auto
+fol-classical,cslib-frontier,EF Game,PartialIso,Cslib.Logic.FO.PartialIso,,,,Ehrenfeucht–Fraïssé back-and-forth games & partial isomorphisms,,auto
+fol-classical,cslib-frontier,Gaifman Locality,gaifmanGraph,Cslib.Logic.FO.Locality.gaifmanGraph,,,,Gaifman graph & local neighborhood isomorphism theorem,,auto
+fol-classical,cslib-frontier,Trakhtenbrot,singleRel,FirstOrder.Language.Sentence.singleRel,,,,Undecidability of finite satisfiability (Trakhtenbrot's theorem),,auto
+hml,cslib,HML Proposition,Proposition,Cslib.Logic.Modal.HML.Proposition,,,,Action-indexed modal formulas over LTS labels,,auto
+hml,cslib,HML Model,Model,Cslib.Logic.Modal.HML.Model,,,,LTS-backed model & bisimilarity characterization,,auto
+hoare-wp,cslib-frontier,WP (Structured),WP,Cslib.Program.WP,,,,Step-indexed weakest preconditions for structured programs,,auto
+hoare-wp,cslib-frontier,CostHoare,StateTransitionSpec.CostHoare,Cslib.DataStructure.StateTransitionSpec.CostHoare,,,,Amortized / cost-tracking Hoare triples,,auto
+hoare-wp,cslib-frontier,Semantic Hoare,Hoare,Cslib.DataStructure.StateTransitionSpec.Hoare,,,,Compositional demonic Hoare rules for stateful clients,,auto
+hoare-wp,cslib-frontier,WP (Cost),wp,Cslib.DataStructure.StateTransitionSpec.wp,,,,Weakest preconditions with state & total cost,,auto
+hol,CSwL,HOL.Ty,Ty,HOL.Ty,,,,"Simple types: individuals (ι), propositions (o), and function types (α → β)",,auto
+hol,CSwL,HOL.Term,Term,HOL.Term,,,,"Extrinsic STT terms with λ-abstraction, application, equality, connectives, and ∀",,auto
+hol,CSwL,HOL.Term.typeOf,Term.typeOf,HOL.Term.typeOf,,,,Simple-type inference/checking for HOL terms,,auto
+hol,CSwL,HOL.Term.denote,Term.denote,Term.denote,,,,Standard Prop-valued semantics over an arbitrary domain D,,auto
+hol,CSwL,HOL.Term.Valid,Term.Valid,Term.Valid,,,,Universal validity across all domains D and environments,,auto
+ifol,Foundation,Kripke.Mod,Kripke.Mod,FFL.FirstOrder.Kripke.Mod,,,,Intuitionistic first-order Kripke models & monotonicity,,auto
+ifol,Foundation,LJ.Derivation,Derivation,FFL.FirstOrder.LJ.Derivation,,,,Intuitionistic first-order sequent calculus LJ,,auto
+ifol,Foundation,Int Semiformula,Semiformulaᵢ,FFL.FirstOrder.Semiformulaᵢ,,,,"Intuitionistic FOL formula syntax (→, ∧, ∨, ⊥, ∀, ∃)",,auto
+ifol,Foundation-pre-855,Kripke.Mod,IntKripke,LO.FirstOrder.IntKripke,,,,Intuitionistic first-order Kripke models & monotonicity,,auto
+ile,unity-of-logic,ILe.INC,INC,ILe.INC,,,,Extended intuitionistic calculus INC,,auto
+ile,unity-of-logic,ILe.Formula,ILe.Formula,ILe.Formula,,,,Extended intuitionistic formulas,,auto
+ill,unity-of-logic,ILL.LLJ,LLJ,ILL.LLJ,,,,Intuitionistic linear sequent calculus LLJ,,auto
+ill,unity-of-logic,ILL.Formula,ILL.Formula,ILL.Formula,,,,Intuitionistic linear logic formulas,,auto
+ille,unity-of-logic,ILLe.ILC,ILC,ILLe.ILC,,,,"Extended intuitionistic linear calculus ILC (false=ρ, true=ι)",,auto
+ille,unity-of-logic,ILLe.Formula,ILLe.Formula,ILLe.Formula,,,,Extended intuitionistic linear formulas,,auto
+ipc,Foundation,Dialectica,Realizable,FFL.Propositional.Dialectica.Realizable,,,,Gödel's Dialectica functional interpretation,,auto
+ipc,Foundation,Int Entailment,Int,FFL.Entailment.Int,,,,Minimal logic + EFQ axiom class,,auto
+ipc,Foundation,Heyting Model,Heyting.Model,FFL.Propositional.Heyting.Model,,,,Algebraic Heyting semantics & Lindenbaum completeness,,auto
+ipc,Foundation-pre-855,Dialectica,Realizable,LO.Propositional.Dialectica.Realizable,,,,Gödel's Dialectica functional interpretation,,auto
+ipc,Foundation-pre-855,Int Entailment,Int,LO.Entailment.Int,,,,Minimal logic + EFQ axiom class,,auto
+ipc,Foundation-pre-855,Heyting Model,HeytingSemantics,LO.Propositional.HeytingSemantics,,,,Algebraic Heyting semantics & Lindenbaum completeness,,auto
+ipc,cslib,IPL,IPL,Cslib.Logic.PL.IPL,,,,Intuitionistic propositional logic inference-system predicate,,auto
+ipc,cslib,ND Derivation,Derivation,Cslib.Logic.PL.NaturalDeduction.Derivation,,,,Proof-relevant natural deduction trees for intuitionistic logic,,auto
+ipc,cslib-frontier,IPCProvable,IPCProvable,Cslib.Logic.IntuitionisticHeytingAndKripke.IPCProvable,,,,"Constructive IPC calculus, Heyting completeness, Glivenko, Kripke FMP",,auto
+ipc,cslib-frontier,Heyting eval,eval,Cslib.Logic.PL.Proposition.eval,,,,Evaluation in arbitrary Heyting algebras,,auto
+ipc,unity-of-logic,IL.LJ,LJ,IL.LJ,,,,Intuitionistic sequent calculus LJ,,auto
+ipc,unity-of-logic,IL.Formula,IL.Formula,IL.Formula,,,,Intuitionistic propositional formulas,,auto
+k3,cslib,Kleene.Value,Value,Cslib.Logic.Kleene.Value,,,,Three-valued lattice (false < unknown < true) + InfoLE order,,auto
+k3,cslib-frontier,TruthValue Unit,TruthValue,Cslib.Logic.Paraconsistent.TruthValue,,,,Parameterized truth lattice yielding K3 at ι = Unit,,auto
+k3,manyvalued,Natural Deduction,Derivation,Cslib.Logic.Kleene.NaturalDeduction.Derivation,,,,Signed natural deduction calculus + soundness & completeness,,auto
+k3,manyvalued,K3 Formula,Formula,Cslib.Logic.Kleene.Formula,,,,Strong Kleene propositional formula & valuation semantics,,auto
+k3,manyvalued,3-Sided Sequent,Derivation,Cslib.Logic.Kleene.Derivation,,,,"Three-sided sequent calculus + completeness, compactness, decidability",,auto
+k3,manyvalued,SignedFormula,SignedFormula,Cslib.Logic.Kleene.SignedFormula,,,,"Three-valued signed formulas (F, U, T)",,auto
+lp-fde,cslib-frontier,Formula & Matrices,Formula,Cslib.Logic.Paraconsistent.Formula,,,,"Paracomplete & paraconsistent logical matrices (LP, FDE, ∞-valued)",,auto
+lp-fde,cslib-frontier,TruthValue ι,TruthValue,Cslib.Logic.Paraconsistent.TruthValue,,,,Bounded modular lattice with De Morgan negation over arbitrary ι,,auto
+ltl,cslib-frontier,LTL Formula,Formula,Cslib.Logic.LTL.Formula,,,,"LTL syntax, trace semantics, Büchi compilation & satisfiability",,auto
+mell,Foundation-pre-855,MELL.Propositional,Formula,LO.Propositional.LinearLogic.MultiplicativeExponential.Formula,,,,Propositional MELL formulas and calculus,,auto
+mell,cslib,"CLL Proposition (!, ?, ⊗, ⅋)",Proposition,Cslib.Logic.CLL.Proposition,,,,Multiplicatives & exponentials included directly in CLL,,auto
+mll,Foundation-pre-855,MLL.GoI,Project,LO.Propositional.LinearLogic.Multiplicative.GoI.Project,,,,Geometry of Interaction for MLL,,auto
+mll,Foundation-pre-855,MLL.Propositional,Formula,LO.Propositional.LinearLogic.Multiplicative.Formula,,,,Propositional MLL formulas and calculus,,auto
+mll,cslib,Proposition.IsMLL,Proposition.IsMLL,Cslib.Logic.CLL.Proposition.IsMLL,,,,Predicate restricting CLL formulas to multiplicatives & units,,auto
+mll,cslib,Proof.IsMLL,Proof.IsMLL,Cslib.Logic.CLL.Proof.IsMLL,,,,Bundled MLL proof subtype over CLL derivations,,auto
+modal,Foundation,Modal Formula,Formula,FFL.ProvabilityLogic.Formula,,,,Propositional modal formula syntax with □,,auto
+modal,alc,toModal,Interpretation.toModal,Cslib.Logic.DL.Interpretation.toModal,,,,Translates ALC interpretations directly into cslib Modal.Model,,auto
+modal,cslib,Multimodal Prop,Proposition,Cslib.Logic.Modal.Proposition,,,,"Indexed multimodal proposition AST (◇_ι, atom, neg, implies)",,auto
+modal,cslib,Kripke Model,Model,Cslib.Logic.Modal.Model,,,,Multimodal Kripke frame & valuation semantics,,auto
+modal,cslib,Unimodal,Proposition,Cslib.Logic.Modal.Unimodal.Proposition,,,,Single-modality Kripke specialization,,auto
+modal,cslib,Modal Cube,K,Cslib.Logic.Modal.Unimodal.K,,,,"All 15 foundational normal modal logics (K, T, B, D, S4, S5, ...)",,auto
+modal,cslib-frontier,Modal S4 / HilbertProv,HilbertProv,Cslib.Logic.IntuitionisticHeytingAndKripke.HilbertProv,,,,Hilbert calculus for Modal S4 & faithful translation from IPC,,auto
+mpc,Foundation,Minimal Axioms,NegEquiv,FFL.Axioms.NegEquiv,,,,Minimal propositional entailment axioms without EFQ,,auto
+mpc,Foundation,Hilbert.Min,Hilbert,FFL.Propositional.Hilbert,,,,Hilbert system instantiated for minimal logic,,auto
+mpc,Foundation-pre-855,Minimal Axioms,NegEquiv,LO.Axioms.NegEquiv,,,,Minimal propositional entailment axioms without EFQ,,auto
+mpc,Foundation-pre-855,Hilbert.Min,Hilbert,LO.Propositional.Hilbert,,,,Hilbert system instantiated for minimal logic,,auto
+polymorphism,cslib-frontier,IsPolymorphism,IsPolymorphism,Cslib.Logic.IsPolymorphism,,,,Operation preserving a relation R (CSP polymorphism),,auto
+prop-proof-complexity,cslib-frontier,IPS,IsLinearProof,Cslib.Logic.PL.IPS.IsLinearProof,,,,Ideal Proof System (algebraic circuit proofs),,auto
+prop-proof-complexity,cslib-frontier,Nullstellensatz,IsProof,Cslib.Logic.PL.NS.IsProof,,,,Nullstellensatz algebraic certificates,,auto
+prop-proof-complexity,cslib-frontier,Polynomial Calculus,IsProof,Cslib.Logic.PL.PC.IsProof,,,,Algebraic PC/PCR derivations over polynomial ideals,,auto
+prop-proof-complexity,cslib-frontier,Sum of Squares,Refutation,Cslib.Logic.PL.SOS.Refutation,,,,SOS / Positivstellensatz refutations & pseudo-expectations,,auto
+prop-proof-complexity,cslib-frontier,Cutting Planes,Ineq,Cslib.Logic.PL.Ineq,,,,Integer linear inequality calculus (addition & Chvátal division),,auto
+prop-proof-complexity,cslib-frontier,Extended Frege,IsProof,Cslib.Logic.PL.EF.IsProof,,,,Extended Frege with Tseitin extension variables,,auto
+prop-proof-complexity,cslib-frontier,Frege,IsAxiom,Cslib.Logic.PL.Frege.IsAxiom,,,,Frege Hilbert-style propositional proof system,,auto
+prop-proof-complexity,cslib-frontier,Pseudo-Boolean,PBConstr.termIneq,PBConstr.termIneq,,,,Pseudo-Boolean constraint & VeriPB-style reasoning,,auto
+prop-proof-complexity,cslib-frontier,Resolution,CNF.Derives,Cslib.Logic.PL.CNF.Derives,,,,Resolution refutation/derivation over clauses,,auto
+prop-proof-complexity,cslib-frontier,Stabbing Planes,Tree,Cslib.Logic.PL.StabbingPlanes.Tree,,,,Semantic/Farkas branching proof trees,,auto
+provability,Foundation,Formula,Formula,FFL.ProvabilityLogic.Formula,,,,Provability modal formula syntax,,auto
+provability,Foundation,Logic.GL,Logic.GL,FFL.ProvabilityLogic.Logic.GL,,,,Gödel–Löb logic GL with Solovay arithmetic interpretation,,auto
+provability,Foundation,GL Gentzen,Gentzen,FFL.ProvabilityLogic.GL.Gentzen,,,,Gentzen sequent calculus for GL (Maehara / CIP),,auto
+provability,Foundation,Logic.Grz,Logic.Grz,FFL.ProvabilityLogic.Logic.Grz,,,,Grzegorczyk logic Grz,,auto
+provability,Foundation,Logic.S / D / A,Logic.S,FFL.ProvabilityLogic.Logic.S,,,,Solovay's logic S (and companion logics D and A),,auto
+qbf,cslib-frontier,QBF,QBF,Cslib.Logic.PL.QBF,,,,Quantified Boolean formula AST & Boolean semantics,,auto
+real-arithmetic,cslib-frontier,RealArith Term,Term,Cslib.Logic.RealArithmetic.Term,,,,Polynomial/arithmetic terms over the reals,,auto
+real-arithmetic,cslib-frontier,RealArith Formula,Formula,Cslib.Logic.RealArithmetic.Formula,,,,First-order real arithmetic formulas & solution sets,,auto
+s2s,cslib-frontier,S2S Formula,Formula,Cslib.Logic.S2S.Formula,,,,Monadic SO over infinite binary trees + Rabin's decidability theorem,,auto
+sea-battle,CSwL,Turn / Attack,Turn,Battleship.Turn,,,,Educational game-turn / Sea Battle model,,auto
+sol,Foundation,SO LK.Derivation,LK.Derivation,FFL.SecondOrder.LK.Derivation,,,,Second-order classical sequent calculus,,auto
+sol,Foundation,SO Semiformula,Semiformula,FFL.SecondOrder.Semiformula,,,,Second-order formula syntax with predicate variables,,auto
+sol,Foundation,Tarski.Struc,Tarski.Struc,FFL.SecondOrder.Tarski.Struc,,,,Second-order Tarski semantics,,auto
+sol,Foundation-pre-855,SO Semiformula,Semiformula,LO.SecondOrder.Semiformula,,,,Second-order formula syntax with predicate variables,,auto
+sol,cslib-frontier,BoundedFormula,BoundedFormula,Cslib.Logic.SO.BoundedFormula,,,,Relational second-order formulas & satisfaction (Realize),,auto
+tree-mso,cslib-frontier,TreeMSO Formula,Formula,Cslib.Logic.TreeMSO.Formula,,,,MSO over finite trees & tree-automata compilation,,auto
+word-mso,cslib-frontier,IsMonadic,IsMonadic,Cslib.Logic.ESO.Sentence.IsMonadic,,,,Monadic restriction of relational second-order logic,,auto
+word-mso,cslib-frontier,WordMSO Formula,Formula,Cslib.Logic.WordMSO.Formula,,,,MSO over finite words (automata equivalence & star-free FO),,auto

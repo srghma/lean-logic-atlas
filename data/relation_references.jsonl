@@ -1,0 +1,134 @@
+{"relation":["axiomatic-extension","K4","GL"],"parts":[{"work_id":4}],"reference_work_id":4}
+{"relation":["axiomatic-extension","S4","Grz"],"parts":[{"work_id":4}],"reference_work_id":4}
+{"relation":["captures","ESO","NP"],"parts":[{"work_id":10}],"reference_work_id":10}
+{"relation":["captures","FO(DTC)","L"],"parts":[{"work_id":17}],"reference_work_id":17}
+{"relation":["captures","FO(LFP)","P"],"parts":[{"work_id":18},{"text":"; "},{"work_id":31}],"reference_work_id":18}
+{"relation":["captures","FO(PFP)","PSPACE"],"parts":[{"work_id":17}],"reference_work_id":17}
+{"relation":["captures","FO(TC)","NL"],"parts":[{"work_id":17}],"reference_work_id":17}
+{"relation":["captures","SOL (cslib-frontier)","PH"],"parts":[{"work_id":17},{"text":" (SO = PH on finite structures)"}],"reference_work_id":17}
+{"relation":["equivalent","K3 (semantics)","K3 (matrix)"],"parts":[{"text":"cslib-frontier: Paraconsistent/TruthValue.lean"}]}
+{"relation":["equivalent","Program WP","WP (state transition)"],"parts":[{"text":"cslib-frontier: Program/WP.lean + DataStructure/StateTransition"}]}
+{"relation":["formulated-in","ACA₀","SOL (Foundation)"],"parts":[{"work_id":29}],"reference_work_id":29}
+{"relation":["formulated-in","BST","FOL (Classical)"],"parts":[{"work_id":9}],"reference_work_id":9}
+{"relation":["formulated-in","EQ ℒₒᵣ","FOL (Classical)"],"parts":[{"work_id":16}],"reference_work_id":16}
+{"relation":["formulated-in","Full FO Theory of ℝ","FOL (Classical)"],"parts":[{"work_id":25}],"reference_work_id":25}
+{"relation":["formulated-in","Hoare logic","IMP"],"parts":[{"text":"cslib-frontier: Languages/Imp + DataStructure/StateTransition/Hoare"}]}
+{"relation":["formulated-in","Sazonov","FOL (Classical)"],"parts":[{"text":"cslib-frontier: Sazonov.lean"}]}
+{"relation":["formulated-in","WP (state transition)","IMP"],"parts":[{"text":"cslib-frontier: Languages/Imp + Computability/Program/WP"}]}
+{"relation":["formulated-in","Z","FOL (Classical)"],"parts":[{"work_id":19}],"reference_work_id":19}
+{"relation":["formulated-in","Z₂","SOL (Foundation)"],"parts":[{"work_id":29}],"reference_work_id":29}
+{"relation":["formulated-in","ZF","FOL (Classical)"],"parts":[{"work_id":19}],"reference_work_id":19}
+{"relation":["formulated-in","ZFC","FOL (Classical)"],"parts":[{"work_id":19}],"reference_work_id":19}
+{"relation":["fragment-of","ESO","Σ¹ₖ"],"parts":[{"work_id":10}],"reference_work_id":10}
+{"relation":["fragment-of","FO(LFP)","SOL (cslib-frontier)"],"parts":[{"work_id":7},{"text":"; "},{"work_id":17},{"text":" (finite structures)"}],"reference_work_id":7}
+{"relation":["fragment-of","FO[<]","WordMSO"],"parts":[{"work_id":7}],"reference_work_id":7}
+{"relation":["fragment-of","FOL (Classical)","FO(DTC)"],"parts":[{"work_id":7}],"reference_work_id":7}
+{"relation":["fragment-of","FOL (Classical)","FO(LFP)"],"parts":[{"work_id":7}],"reference_work_id":7}
+{"relation":["fragment-of","FOL (Classical)","FO(PFP)"],"parts":[{"work_id":7}],"reference_work_id":7}
+{"relation":["fragment-of","FOL (Classical)","FO(TC)"],"parts":[{"work_id":7}],"reference_work_id":7}
+{"relation":["fragment-of","MLL (pre-855)","LL-FO (pre-855)"],"parts":[{"work_id":13}],"reference_work_id":13}
+{"relation":["fragment-of","S2S","SOL (cslib-frontier)"],"parts":[{"work_id":7}],"reference_work_id":7}
+{"relation":["fragment-of","Separation & Replacement","ZF"],"parts":[{"work_id":19}],"reference_work_id":19}
+{"relation":["fragment-of","TreeMSO","SOL (cslib-frontier)"],"parts":[{"work_id":7}],"reference_work_id":7}
+{"relation":["fragment-of","WordMSO","SOL (cslib-frontier)"],"parts":[{"work_id":7}],"reference_work_id":7}
+{"relation":["interpretation","*-Autonomous","CLL (cslib)"],"parts":[{"work_id":1},{"text":", "},{"work_id":33}],"reference_work_id":33}
+{"relation":["interpretation","Bicartesian Closed","IPC / LJ"],"parts":[{"work_id":24}],"reference_work_id":24}
+{"relation":["interpretation","Boolean Semantics","CPC / LK"],"parts":[{"work_id":15}],"reference_work_id":15}
+{"relation":["equivalent","CCS","Choreography"],"parts":[{"text":"cslib: Languages/Mech/Choreography + Languages/CCS"}]}
+{"relation":["interpretation","CCS","HML"],"parts":[{"text":"cslib: Languages/CCS + Logics/HML"}]}
+{"relation":["interpretation","CLL Phase Semantics","CLL (cslib)"],"parts":[{"text":"cslib: PhaseSemantics/Basic.lean"}]}
+{"relation":["interpretation","Coherence Spaces","CLL (cslib)"],"parts":[{"work_id":13}],"reference_work_id":13}
+{"relation":["interpretation","Coherence Spaces","MLL (pre-855)"],"parts":[{"work_id":13}],"reference_work_id":13}
+{"relation":["interpretation","Dialectica","IPC / LJ"],"parts":[{"work_id":14}],"reference_work_id":14}
+{"relation":["interpretation","Girard Quantale","CLL (cslib)"],"parts":[{"work_id":13}],"reference_work_id":13}
+{"relation":["interpretation","K3 (matrix)","K3 (algebra)"],"parts":[{"text":"cslib: Kleene/Basic.lean"}]}
+{"relation":["interpretation","K3 (matrix)","K3 (signed)"],"parts":[{"text":"manyvalued: SignedFormula.lean"}]}
+{"relation":["interpretation","K3 (matrix)","SQL"],"parts":[{"text":"Wikipedia: SQL (three-valued logic, UNKNOWN)"}]}
+{"relation":["interpretation","Kripke Semantics","IPC / LJ"],"parts":[{"work_id":23}],"reference_work_id":23}
+{"relation":["interpretation","Okada Algebras","ILL / LLJ"],"parts":[{"work_id":26}],"reference_work_id":26}
+{"relation":["interpretation","PCA","SKI"],"parts":[{"text":"cslib-frontier: PartialCombinatoryAlgebra.lean"}]}
+{"relation":["interpretation","Stateful Processes","HML"],"parts":[{"text":"cslib: Languages/StatefulProcesses"}]}
+{"relation":["interpretation","Thin Polycategories","ILL / LLJ"],"parts":[{"text":"Unity repo: Semantics/Polycategory.lean"}]}
+{"relation":["equivalent","WP (state transition)","Hoare logic"],"parts":[{"text":"Wikipedia: Weakest preconditions (Dijkstra)"}]}
+{"relation":["proof-calculus-for","Extended Frege","CPC / LK"],"parts":[{"work_id":6}],"reference_work_id":6}
+{"relation":["proof-calculus-for","LR→","R→"],"parts":[{"text":"Unity repo: Relevance/Sequent.lean"}]}
+{"relation":["proof-calculus-for","Parity System","CPC / LK"],"parts":[{"text":"cslib-frontier: ParitySystem.lean"}]}
+{"relation":["proof-calculus-for","Resolution","CPC / LK"],"parts":[{"work_id":28}],"reference_work_id":28}
+{"relation":["proof-calculus-for","Stabbing Planes","CPC / LK"],"parts":[{"work_id":2}],"reference_work_id":2}
+{"relation":["specialization","Hoare logic","Cost Hoare"],"parts":[{"text":"cslib-frontier: CostHoare.lean"}]}
+{"relation":["specialization","FDE","Infinite-valued"],"parts":[{"text":"cslib-frontier: InfiniteValued.lean"}]}
+{"relation":["translation","BTL (Tense)","FOL (Classical)"],"parts":[{"work_id":3},{"text":"; "},{"work_id":11}],"reference_work_id":3}
+{"relation":["translation","ILL / LLJ","CLL (unity LLK)"],"parts":[{"text":"Unity repo: Logics/Calculi.lean (LLK and ILL)"}]}
+{"relation":["translation","K","FOᵏ"],"parts":[{"work_id":32}],"reference_work_id":32}
+{"relation":["translation","K","FOL (Classical)"],"parts":[{"work_id":32}],"reference_work_id":32}
+{"relation":["translation","LTL","FO[<]"],"parts":[{"work_id":22},{"text":"; "},{"work_id":12}],"reference_work_id":22}
+{"relation":["translation","LTL","S1S"],"parts":[{"work_id":22}],"reference_work_id":22}
+{"relation":["translation","TreeMSO","S2S"],"parts":[{"text":"Finite binary trees interpret inside the infinite binary tree — standard construction"}]}
+{"relation":["translation","WordMSO","TreeMSO"],"parts":[{"text":"Finite words embed into finite trees as unary chains — standard construction"}]}
+{"relation":["weaker-than","ACA₀","Z₂"],"parts":[{"work_id":29}],"reference_work_id":29}
+{"relation":["weaker-than","B","KB5"],"parts":[{"work_id":3}],"reference_work_id":3}
+{"relation":["weaker-than","B","S5"],"parts":[{"work_id":3}],"reference_work_id":3}
+{"relation":["weaker-than","B","TB"],"parts":[{"work_id":3}],"reference_work_id":3}
+{"relation":["weaker-than","B","DB"],"parts":[{"work_id":3}],"reference_work_id":3}
+{"relation":["weaker-than","BST","ZF"],"parts":[{"work_id":9}],"reference_work_id":9}
+{"relation":["weaker-than","BTL (Tense)","FOL (Classical)"],"parts":[{"work_id":3},{"text":"; "},{"work_id":11}],"reference_work_id":3}
+{"relation":["weaker-than","CPC / LK","FOL (Classical)"],"parts":[{"work_id":8}],"reference_work_id":8}
+{"relation":["weaker-than","CPC / LK","K"],"parts":[{"work_id":5}],"reference_work_id":5}
+{"relation":["weaker-than","D (modal)","D4"],"parts":[{"work_id":3}],"reference_work_id":3}
+{"relation":["weaker-than","D (modal)","D5"],"parts":[{"work_id":3}],"reference_work_id":3}
+{"relation":["weaker-than","D (modal)","DB"],"parts":[{"work_id":3}],"reference_work_id":3}
+{"relation":["weaker-than","D (modal)","S4"],"parts":[{"work_id":3}],"reference_work_id":3}
+{"relation":["weaker-than","D (modal)","T"],"parts":[],"strictness_work_id":3}
+{"relation":["weaker-than","D4","D45"],"parts":[{"work_id":3}],"reference_work_id":3}
+{"relation":["weaker-than","D4","S4"],"parts":[{"work_id":3}],"reference_work_id":3}
+{"relation":["weaker-than","D5","D45"],"parts":[{"work_id":3}],"reference_work_id":3}
+{"relation":["weaker-than","D45","S5"],"parts":[{"work_id":3}],"reference_work_id":3}
+{"relation":["weaker-than","DB","TB"],"parts":[{"work_id":3}],"reference_work_id":3}
+{"relation":["weaker-than","FDE","CPC / LK"],"parts":[{"work_id":27}],"reference_work_id":27}
+{"relation":["weaker-than","FDE","K3 (matrix)"],"parts":[{"work_id":27}],"reference_work_id":27}
+{"relation":["weaker-than","FO(DTC)","FO(TC)"],"parts":[{"work_id":7}],"reference_work_id":7}
+{"relation":["weaker-than","FO(LFP)","FO(PFP)"],"parts":[{"work_id":7}],"reference_work_id":7}
+{"relation":["weaker-than","FO(TC)","FO(LFP)"],"parts":[{"work_id":7}],"reference_work_id":7}
+{"relation":["weaker-than","FOL (Classical)","FO(LFP)"],"parts":[{"work_id":17}],"reference_work_id":17}
+{"relation":["weaker-than","GL","GLβ"],"parts":[{"text":"Foundation: GLBeta/Trace.lean (GLα X ⪯ GLβ X for cofinite X)"}]}
+{"relation":["weaker-than","IFOL / LJ","FOL (Classical)"],"parts":[{"work_id":30}],"reference_work_id":30}
+{"relation":["weaker-than","IPC / LJ","CPC / LK"],"parts":[{"work_id":30}],"reference_work_id":30}
+{"relation":["weaker-than","IPC / LJ","IFOL / LJ"],"parts":[{"work_id":30}],"reference_work_id":30}
+{"relation":["weaker-than","K","B"],"parts":[],"strictness_work_id":3}
+{"relation":["weaker-than","K","D (modal)"],"parts":[],"strictness_work_id":3}
+{"relation":["weaker-than","K","FOL (Classical)"],"parts":[{"work_id":32}],"reference_work_id":32}
+{"relation":["weaker-than","K","K4"],"parts":[],"strictness_work_id":3}
+{"relation":["weaker-than","K","K5"],"parts":[],"strictness_work_id":3}
+{"relation":["weaker-than","K","S5"],"parts":[{"work_id":3}],"reference_work_id":3}
+{"relation":["weaker-than","K","T"],"parts":[],"strictness_work_id":3}
+{"relation":["weaker-than","K3 (matrix)","CPC / LK"],"parts":[{"work_id":27}],"reference_work_id":27}
+{"relation":["weaker-than","K4","K45"],"parts":[{"work_id":3}],"reference_work_id":3}
+{"relation":["weaker-than","K4","S4"],"parts":[{"work_id":3}],"reference_work_id":3}
+{"relation":["weaker-than","K4","D4"],"parts":[{"work_id":3}],"reference_work_id":3}
+{"relation":["weaker-than","K5","KB5"],"parts":[{"work_id":3}],"reference_work_id":3}
+{"relation":["weaker-than","K5","D5"],"parts":[{"work_id":3}],"reference_work_id":3}
+{"relation":["weaker-than","K5","K45"],"parts":[{"work_id":3}],"reference_work_id":3}
+{"relation":["weaker-than","K45","D45"],"parts":[{"work_id":3}],"reference_work_id":3}
+{"relation":["weaker-than","K45","KB5"],"parts":[{"work_id":3}],"reference_work_id":3}
+{"relation":["weaker-than","KB5","S5"],"parts":[{"work_id":3}],"reference_work_id":3}
+{"relation":["weaker-than","MELL","CLL (cslib)"],"parts":[{"work_id":13}],"reference_work_id":13}
+{"relation":["weaker-than","MLL (pre-855)","MELL"],"parts":[{"work_id":13}],"reference_work_id":13}
+{"relation":["weaker-than","MPC / ML","IPC / LJ"],"parts":[{"work_id":20}],"reference_work_id":20}
+{"relation":["weaker-than","S4","Grz"],"parts":[{"work_id":4}],"reference_work_id":4}
+{"relation":["weaker-than","S4","S5"],"parts":[{"work_id":3}],"reference_work_id":3}
+{"relation":["weaker-than","T","S4"],"parts":[{"work_id":3}],"reference_work_id":3}
+{"relation":["weaker-than","T","TB"],"parts":[{"work_id":3}],"reference_work_id":3}
+{"relation":["weaker-than","TB","S5"],"parts":[{"work_id":3}],"reference_work_id":3}
+{"relation":["weaker-than","ZF","ZFC"],"parts":[{"work_id":19}],"reference_work_id":19}
+{"relation":["weaker-than","FDE","LP"],"parts":[{"work_id":27}],"reference_work_id":27}
+{"relation":["weaker-than","Z","ZF"],"parts":[{"work_id":9}],"reference_work_id":9}
+{"relation":["weaker-than","ILL / LLJ","CLL (cslib)"],"parts":[{"work_id":13}],"reference_work_id":13}
+{"relation":["specialization","K","Kₘ"],"parts":[{"work_id":3}],"reference_work_id":3}
+{"relation":["proof-calculus-for","Frege","CPC / LK"],"parts":[{"work_id":6}],"reference_work_id":6}
+{"relation":["proof-calculus-for","IPS","CPC / LK"],"parts":[{"work_id":6}],"reference_work_id":6}
+{"relation":["proof-calculus-for","CDCL","CPC / LK"],"parts":[{"work_id":6}],"reference_work_id":6}
+{"relation":["proof-calculus-for","PCR","CPC / LK"],"parts":[{"work_id":6}],"reference_work_id":6}
+{"relation":["proof-calculus-for","Lovász–Schrijver","CPC / LK"],"parts":[{"work_id":6}],"reference_work_id":6}
+{"relation":["captures","ESO-Horn","P"],"parts":[{"work_id":17}],"reference_work_id":17}
+{"relation":["captures","ESO-Krom","NL"],"parts":[{"work_id":17}],"reference_work_id":17}
+{"relation":["weaker-than","IΣ₁ + Con(IΣ₁)","PA"],"parts":[{"work_id":4}],"reference_work_id":4}

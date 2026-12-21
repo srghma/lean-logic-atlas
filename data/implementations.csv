@@ -1,0 +1,262 @@
+logic_label,repo_id,symbol,file,line,status,note,resolution
+*-Autonomous,unity-of-logic,CategoryTheory.StarAutonomous,,,verified,,auto
+A (Artemov),Foundation,FFL.ProvabilityLogic.Logic.A,,,verified,,auto
+ACA₀,Foundation,FFL.SecondOrder.TheoryRestrictedComprehension.ArithmeticalComprehensionAxiom,,,verified,,auto
+ALC,alc,Cslib.Logic.DL.Concept,,,verified,ALC concept expressions encoded as Modal.Proposition,auto
+ALC,alc,Cslib.Logic.DL.Interpretation,,,verified,"Domain, concept extensions, and role relations",auto
+ALC,alc,Cslib.Logic.DL.TAxiom,,,verified,Terminological subsumption & equivalence axioms,auto
+B,cslib,Cslib.Logic.Modal.Unimodal.B,,,verified,,auto
+BST,Foundation,FFL.FirstOrder.SetTheory.BasicSetTheory,,,verified,,auto
+BTL (Tense),cslib,Cslib.Logic.Modal.BTL.Direction,,,verified,Future (F) and past (P) temporal modality index,auto
+BTL (Tense),cslib,Cslib.Logic.Modal.BTL.Proposition,,,verified,Tense logic formulas embedded into Modal.Proposition,auto
+BTL (Tense),cslib,Cslib.Logic.Modal.BTL.Model,,,verified,Bidirectional temporal frame & Kripke translation,auto
+Bicartesian Closed,unity-of-logic,CategoryTheory.PosetReflection,,,verified,LJ.sound_bicartesianClosed,auto
+Boolean Clones,cslib-frontier,Cslib.Logic.BooleanClone,,,verified,Boolean clone closed under projection and composition (Post's lattice),auto
+Boolean Semantics,unity-of-logic,CL.Formula.eval,,,verified,"LK.sound, LK.complete",auto
+BΠ₀,Foundation,FFL.FirstOrder.Arithmetic.BPi,,,verified,,auto
+BΠ₁,Foundation,FFL.FirstOrder.Arithmetic.BPi,,,verified,,auto
+BΣ₀,Foundation,FFL.FirstOrder.Arithmetic.BSigma,,,verified,,auto
+BΣ₁,Foundation,FFL.FirstOrder.Arithmetic.BSigma,,,verified,,auto
+BΣ₂,Foundation,FFL.FirstOrder.Arithmetic.BSigma,,,verified,,auto
+CCS,cslib,Cslib.CCS.Process,,,verified,,auto
+CDCL,cslib-frontier,Cslib.Algorithms.Lean.CDCL.Trail.IsReason,,,verified,,auto
+CLL (cslib),cslib,Cslib.Logic.CLL.Proposition,,,verified,,auto
+CLL (cslib),cslib,Cslib.Logic.CLL.Sequent,,,verified,,auto
+CLL (cslib),cslib,Cslib.Logic.CLL.CutFreeProof,,,verified,,auto
+CLL (unity LLK),unity-of-logic,CLL.LLK,,,verified,,auto
+CLL (unity LLK),unity-of-logic,CLL.Formula,,,verified,,auto
+CLL Phase Semantics,cslib,Cslib.Logic.CLL.PhaseSpace,,,verified,,auto
+CLL⁻ (CLC),unity-of-logic,CLLneg.CLC,,,verified,Unpolarized classical linear calculus CLC,auto
+CLL⁻ (CLC),unity-of-logic,CLLneg.Formula,,,verified,Unpolarized classical linear formulas,auto
+CPC / LK,CSwL,PL.Formula,,,pedagogical,,auto
+CPC / LK,CSwL,Proof.double,,,pedagogical,,auto
+CPC / LK,Foundation,FFL.Axioms.DNE,,,verified,,auto
+CPC / LK,Foundation,FFL.Propositional.Formula,,,verified,,auto
+CPC / LK,Foundation,FFL.Propositional.Hilbert.Proof,,,verified,,auto
+CPC / LK,Foundation,FFL.Propositional.LK.Derivation,,,verified,,auto
+CPC / LK,Foundation-pre-855,LO.Axioms.DNE,,,verified,,auto
+CPC / LK,Foundation-pre-855,LO.Propositional.Formula,,,verified,,auto
+CPC / LK,Foundation-pre-855,LO.Propositional.HilbertProof,,,verified,,auto
+CPC / LK,cslib,Cslib.Logic.PL.Proposition,,,verified,,auto
+CPC / LK,cslib,Cslib.Logic.PL.NaturalDeduction.Derivation,,,verified,,auto
+CPC / LK,cslib-frontier,Cslib.Logic.PL.CNF,,,verified,,auto
+CPC / LK,cslib-frontier,Cslib.Logic.PL.DNF,,,verified,,auto
+CPC / LK,cslib-frontier,Cslib.Logic.PL.Proposition.eval,,,verified,,auto
+CPC / LK,unity-of-logic,CL.LK,,,verified,,auto
+CPC / LK,unity-of-logic,CL.Formula,,,verified,,auto
+Choreography,cslib,Cslib.Languages.Mech.Choreography,,,verified,,auto
+Coherence Spaces,Foundation-pre-855,LO.CoherenceSpace,,,verified,,auto
+Cost Hoare,cslib-frontier,Cslib.DataStructure.StateTransitionSpec.CostHoare,,,verified,,auto
+Cutting Planes,cslib-frontier,Cslib.Logic.PL.Ineq,,,verified,,auto
+Cᵏ,cslib-frontier,Cslib.Logic.FO.FiniteVariable.CountingFormula,,,verified,,auto
+D (modal),cslib,Cslib.Logic.Modal.Unimodal.D,,,verified,,auto
+D (provability),Foundation,FFL.ProvabilityLogic.Logic.D,,,verified,,auto
+D4,cslib,Cslib.Logic.Modal.Unimodal.D4,,,verified,,auto
+D45,cslib,Cslib.Logic.Modal.Unimodal.D45,,,verified,,auto
+D5,cslib,Cslib.Logic.Modal.Unimodal.D5,,,verified,,auto
+DB,cslib,Cslib.Logic.Modal.Unimodal.DB,,,verified,,auto
+Dialectica,Foundation,FFL.Propositional.Dialectica.Player,,,verified,,auto
+EA,Foundation,FFL.FirstOrder.Arithmetic.ElementaryArithmetic,,,verified,,auto
+EQ ℒₒᵣ,Foundation,FFL.FirstOrder.Theory.Eq,,,verified,,auto
+EQ ℒₒᵣ,Foundation-pre-855,LO.FirstOrder.Theory.eqAxiom,,,verified,,auto
+ESO,cslib-frontier,Cslib.Logic.ESO.Sentence,,,verified,,auto
+ESO-Horn,cslib-frontier,Cslib.Logic.ESO.Horn.Sentence,,,verified,,auto
+ESO-Krom,cslib-frontier,Cslib.Logic.ESO.Krom.Sentence,,,verified,,auto
+ETR (Existential Theory of Reals),cslib-frontier,Cslib.Logic.RealArithmetic.Formula,,,verified,Existential formulas & solution sets over ℝ,auto
+Extended Frege,cslib-frontier,Cslib.Logic.PL.EF.IsProof,,,verified,,auto
+FDE,cslib-frontier,Cslib.Logic.Paraconsistent.TruthValue,,,verified,,auto
+FO Interpretation,Foundation,FFL.FirstOrder.DirectTranslation,,,verified,,auto
+FO(DTC),cslib-frontier,Cslib.Logic.FO.DTC.toTC,,,verified,FO(DTC) reuses FO(TC) syntax with DTC.interpretation,auto
+FO(IFP),cslib-frontier,Cslib.Logic.FO.IFP.Formula,,,verified,,auto
+FO(LFP),cslib-frontier,Cslib.Logic.FO.LFP.Formula,,,verified,,auto
+FO(PFP),cslib-frontier,Cslib.Logic.FO.PFP.Formula,,,verified,,auto
+FO(TC),cslib-frontier,Cslib.Logic.FO.TC.shape,,,verified,,auto
+FOL (Classical),CSwL,FOL.Variable,,,pedagogical,,auto
+FOL (Classical),CSwL,ModelChecking.DET,,,pedagogical,,auto
+FOL (Classical),Foundation,FFL.FirstOrder.Kripke.Model.WeaklyForces,,,verified,,auto
+FOL (Classical),Foundation,FFL.FirstOrder.LK.Derivation,,,verified,,auto
+FOL (Classical),Foundation,FFL.FirstOrder.Semiformula,,,verified,,auto
+FOL (Classical),Foundation,FFL.FirstOrder.Tarski.Structure.Model,,,verified,,auto
+FOL (Classical),Foundation-pre-855,LO.FirstOrder.Derivation,,,verified,,auto
+FOL (Classical),Foundation-pre-855,LO.FirstOrder.Structure.Model,,,verified,,auto
+FOL (Classical),Foundation-pre-855,LO.FirstOrder.Semiformula,,,verified,,auto
+FOL (Classical),Foundation-pre-855,LO.FirstOrder.KripkeModel.WeaklyForces,,,verified,,auto
+FOL (Classical),cslib-frontier,Cslib.Logic.FO.atVar,,,verified,,auto
+FOL (Classical),cslib-frontier,Cslib.Logic.FO.PartialIso,,,verified,,auto
+FOL (Classical),cslib-frontier,Cslib.Logic.FO.Locality.gaifmanGraph,,,verified,,auto
+FOL (Classical),cslib-frontier,FirstOrder.Language.Sentence.singleRel,,,verified,,auto
+FO[<],cslib-frontier,Cslib.Logic.WordMSO.WordRel,,,verified,,auto
+FOᵏ,cslib-frontier,Cslib.Logic.FO.FiniteVariable.GenFormula,,,verified,,auto
+Frege,cslib-frontier,Cslib.Logic.PL.Frege.Formula,,,verified,,auto
+Full FO Theory of ℝ,cslib-frontier,Cslib.Logic.RealArithmetic.Formula,,,verified,Full first-order real arithmetic formulas,auto
+GL,Foundation,FFL.ProvabilityLogic.Logic.GL,,,verified,,auto
+GL + □⊥,Foundation,FFL.ProvabilityLogic.Logic.GLPlusBoxBot,,,verified,,auto
+GLα {0},Foundation,FFL.ProvabilityLogic.Logic.GLAlpha,,,verified,,auto
+GLβ,Foundation,FFL.ProvabilityLogic.Logic.GLBeta,,,verified,,auto
+Girard Quantale,unity-of-logic,CommQuantale,,,verified,,auto
+Grz,Foundation,FFL.ProvabilityLogic.Logic.Grz,,,verified,,auto
+HML,cslib,Cslib.Logic.Modal.HML.Proposition,,,verified,Action-indexed modal formulas over LTS labels,auto
+HML,cslib,Cslib.Logic.Modal.HML.Model,,,verified,LTS-backed model & bisimilarity characterization,auto
+HOL (CSwL STT),CSwL,HOL.Ty,,,pedagogical,Verso pedagogical STT snippet; not a compiled cross-library HOL bridge,auto
+Hoare logic,cslib-frontier,Cslib.DataStructure.StateTransitionSpec.Hoare,,,verified,,auto
+IFOL / LJ,Foundation,FFL.FirstOrder.Kripke.Mod,,,verified,,auto
+IFOL / LJ,Foundation,FFL.FirstOrder.LJ.Derivation,,,verified,,auto
+IFOL / LJ,Foundation,FFL.FirstOrder.Semiformulaᵢ,,,verified,,auto
+IFOL / LJ,Foundation-pre-855,LO.FirstOrder.Hilbertᵢ.Intuitionistic,,,verified,,auto
+IFOL / LJ,Foundation-pre-855,LO.FirstOrder.Semiformulaᵢ,,,verified,,auto
+IFOL / LJ,Foundation-pre-855,LO.FirstOrder.IntKripke,,,verified,,auto
+ILL / LLJ,unity-of-logic,ILL.LLJ,,,verified,Intuitionistic linear sequent calculus LLJ,auto
+ILL / LLJ,unity-of-logic,ILL.Formula,,,verified,Intuitionistic linear logic formulas,auto
+ILLᵉ (ρ / ι),unity-of-logic,ILLe.ILC,,,verified,"Extended intuitionistic linear calculus ILC (false=ρ, true=ι)",auto
+ILLᵉ (ρ / ι),unity-of-logic,ILLe.Formula,,,verified,Extended intuitionistic linear formulas,auto
+ILᵉ (INC),unity-of-logic,ILe.INC,,,verified,Extended intuitionistic calculus INC,auto
+ILᵉ (INC),unity-of-logic,ILe.Formula,,,verified,Extended intuitionistic formulas,auto
+IMP,cslib-frontier,Cslib.Languages.Imp.Stmt,,,verified,,auto
+INC,unity-of-logic,ILe.INC,,,verified,INC sequent calculus for ILᵉ,auto
+IOpen,Foundation,FFL.FirstOrder.Arithmetic.IOpen,,,verified,,auto
+IOpen,Foundation-pre-855,LO.FirstOrder.Arithmetic.IOpen,,,verified,,auto
+IPC / LJ,Foundation,FFL.Propositional.Dialectica.Realizable,,,verified,,auto
+IPC / LJ,Foundation,FFL.Entailment.Int,,,verified,,auto
+IPC / LJ,Foundation,FFL.Propositional.Heyting.Model,,,verified,,auto
+IPC / LJ,Foundation-pre-855,LO.Propositional.Dialectica.Realizable,,,verified,,auto
+IPC / LJ,Foundation-pre-855,LO.Entailment.Int,,,verified,,auto
+IPC / LJ,Foundation-pre-855,LO.Propositional.HeytingSemantics,,,verified,,auto
+IPC / LJ,cslib,Cslib.Logic.PL.IPL,,,verified,,auto
+IPC / LJ,cslib,Cslib.Logic.PL.NaturalDeduction.Derivation,,,verified,,auto
+IPC / LJ,cslib-frontier,Cslib.Logic.IntuitionisticHeytingAndKripke.IPCProvable,,,verified,,auto
+IPC / LJ,cslib-frontier,Cslib.Logic.PL.Proposition.eval,,,verified,,auto
+IPC / LJ,unity-of-logic,IL.LJ,,,verified,,auto
+IPC / LJ,unity-of-logic,IL.Formula,,,verified,,auto
+IPS,cslib-frontier,Cslib.Logic.PL.IPS.Certificate,,,verified,,auto
+Inference Systems,cslib,Cslib.Logic.InferenceSystem,,,verified,,auto
+Infinite-valued,cslib-frontier,Cslib.Logic.Paraconsistent.Formula,,,verified,,auto
+IΔ₀,Foundation,FFL.FirstOrder.Arithmetic.IDelta,,,verified,,auto
+IΔ₁,Foundation,FFL.FirstOrder.Arithmetic.IDelta,,,verified,,auto
+IΔ₂,Foundation,FFL.FirstOrder.Arithmetic.IDelta,,,verified,,auto
+IΠ₁,Foundation,FFL.FirstOrder.Arithmetic.IPi,,,verified,,auto
+IΠ₁,Foundation-pre-855,LO.FirstOrder.Arithmetic.IPi,,,verified,,auto
+IΠ₂,Foundation,FFL.FirstOrder.Arithmetic.IPi,,,verified,,auto
+IΠ₂,Foundation-pre-855,LO.FirstOrder.Arithmetic.IPi,,,verified,,auto
+IΣ⁺₀,Foundation,FFL.FirstOrder.Arithmetic.IBroadSigma,,,verified,,auto
+IΣ⁺₁,Foundation,FFL.FirstOrder.Arithmetic.IBroadSigma,,,verified,,auto
+IΣ₀,Foundation,FFL.FirstOrder.Arithmetic.ISigma,,,verified,,auto
+IΣ₀,Foundation-pre-855,LO.FirstOrder.Arithmetic.ISigma,,,verified,,auto
+IΣ₀ + Ω₁,Foundation,,Foundation/FirstOrder/Arithmetic/Omega1/Basic.lean,42,verified,,anonymous-instance
+IΣ₀ + Ω₁,Foundation-pre-855,,Foundation/FirstOrder/Arithmetic/Omega1/Basic.lean,33,verified,,anonymous-instance
+IΣ₁,Foundation,FFL.FirstOrder.Arithmetic.ISigma,,,verified,,auto
+IΣ₁,Foundation-pre-855,LO.FirstOrder.Arithmetic.ISigma,,,verified,,auto
+IΣ₁ + Con(IΣ₁),Foundation,_root_.FFL.FirstOrder.Theory.Con,Foundation/FirstOrder/Incompleteness/Consistency.lean,,verified,,auto
+IΣ₁ + ¬Con(IΣ₁),Foundation,_root_.FFL.FirstOrder.Theory.Incon,,,verified,,auto
+IΣ₂,Foundation,FFL.FirstOrder.Arithmetic.ISigma,,,verified,,auto
+IΣ₂,Foundation-pre-855,LO.FirstOrder.Arithmetic.ISigma,,,verified,,auto
+K,cslib,Cslib.Logic.Modal.Unimodal.K,,,verified,,auto
+K3 (ND),manyvalued,Cslib.Logic.Kleene.NaturalDeduction.Derivation,,,verified,,auto
+K3 (algebra),cslib,Cslib.Logic.Kleene.Value,,,verified,,auto
+K3 (matrix),cslib-frontier,Cslib.Logic.Paraconsistent.TruthValue,,,verified,,auto
+K3 (semantics),manyvalued,Cslib.Logic.Kleene.Formula,,,verified,,auto
+K3 (sequent),manyvalued,Cslib.Logic.Kleene.Derivation,,,verified,,auto
+K3 (signed),manyvalued,Cslib.Logic.Kleene.SignedFormula,,,verified,,auto
+K4,cslib,Cslib.Logic.Modal.Unimodal.Four,,,verified,,auto
+K45,cslib,Cslib.Logic.Modal.Unimodal.K45,,,verified,,auto
+K5,cslib,Cslib.Logic.Modal.Unimodal.Five,,,verified,,auto
+KB5,cslib,Cslib.Logic.Modal.Unimodal.KB5,,,verified,,auto
+KPT Witnessing,cslib-frontier,Cslib.Logic.FO.mvKptSubst,,,verified,,auto
+Kripke Semantics,Foundation,FFL.FirstOrder.Kripke.Model,,,verified,,auto
+LJᵐ (IL.LJm),unity-of-logic,IL.LJm,,,verified,Minimal logic LJᵐ — LJ without right weakening,auto
+LL-FO (pre-855),Foundation-pre-855,LO.FirstOrder.LinearLogic.Sequent,,,verified,,auto
+LL-FO (pre-855),Foundation-pre-855,LO.FirstOrder.LinearLogic.Semiformula,,,verified,,auto
+LR→,unity-of-logic,Relevance.LR,,,verified,,auto
+LTL,cslib-frontier,Cslib.Logic.LTL.Formula,,,verified,"LTL syntax, trace semantics, Büchi compilation & satisfiability",auto
+Line Proofs,cslib-frontier,Cslib.Logic.PL.LineProof,,,verified,,auto
+Linear Equational,cslib-frontier,Cslib.Logic.PL.LinearEquation,,,verified,,auto
+Lovász–Schrijver,cslib-frontier,Cslib.Logic.PL.LS.Variant,,,verified,,auto
+LΠ₁,Foundation,FFL.FirstOrder.Arithmetic.LPi,,,verified,,auto
+LΣ₁,Foundation,FFL.FirstOrder.Arithmetic.LSigma,,,verified,,auto
+LΣ₂,Foundation,FFL.FirstOrder.Arithmetic.LSigma,,,verified,,auto
+MELL,Foundation-pre-855,LO.Propositional.LinearLogic.MultiplicativeExponential.Formula,,,verified,,auto
+MLL (cslib),cslib,Cslib.Logic.CLL.Proposition.IsMLL,,,verified,,auto
+MLL (cslib),cslib,Cslib.Logic.CLL.Proof.IsMLL,,,verified,,auto
+MLL (pre-855),Foundation-pre-855,LO.Propositional.LinearLogic.Multiplicative.Formula,,,verified,,auto
+MLL GoI,Foundation-pre-855,LO.Propositional.LinearLogic.Multiplicative.GoI.Project,,,verified,,auto
+MPC / ML,Foundation,FFL.Axioms.NegEquiv,,,verified,Minimal propositional entailment axioms without EFQ,auto
+MPC / ML,Foundation,FFL.Propositional.Hilbert,,,verified,Hilbert system instantiated for minimal logic,auto
+MPC / ML,Foundation-pre-855,LO.Axioms.NegEquiv,,,verified,Minimal propositional entailment axioms without EFQ,auto
+MPC / ML,Foundation-pre-855,LO.Propositional.Hilbert,,,verified,Hilbert system instantiated for minimal logic,auto
+Nullstellensatz,cslib-frontier,Cslib.Logic.PL.NS.IsProof,,,verified,,auto
+Okada Algebras,unity-of-logic,Okada.Sys,,,verified,,auto
+Oracle Comp,cslib-frontier,Cslib.OracleComp,,,verified,,auto
+PA,Foundation,FFL.FirstOrder.Arithmetic.Peano,,,verified,,auto
+PA,Foundation-pre-855,LO.FirstOrder.Arithmetic.Peano,,,verified,,auto
+PA + Con(PA),Foundation,_root_.FFL.FirstOrder.Theory.Con,Foundation/FirstOrder/Incompleteness/Consistency.lean,,verified,,auto
+PA + Con(PA) + ¬Con(PA+Con),Foundation,_root_.FFL.FirstOrder.Theory.Con,Foundation/FirstOrder/Incompleteness/Consistency.lean,,verified,"Iterated Con/Incon extension, built from Con and Incon abbreviations",auto
+PA + ¬Con(PA),Foundation,_root_.FFL.FirstOrder.Theory.Incon,,,verified,,auto
+PA⁻,Foundation,FFL.FirstOrder.Arithmetic.PeanoMinus,,,verified,,auto
+PA⁻,Foundation-pre-855,LO.FirstOrder.Arithmetic.PeanoMinus,,,verified,,auto
+PCA,cslib-frontier,Cslib.PartialCombinatoryAlgebra,,,verified,,auto
+PCR,cslib-frontier,Cslib.Logic.PL.PCR.axioms,,,verified,,auto
+"PL(IΣ₁, IΣ₁+Conω)",Foundation,FFL.ProvabilityLogic.provabilityLogic_turingOmega_equiv_A_ISigma1,,,verified,"PL(IΣ₁, IΣ₁+Conω) ≊ A",auto
+"PL(IΣ₁, IΣ₁+RfnΣ₁)",Foundation,FFL.ProvabilityLogic.provabilityLogic_add_localReflectionOn_Sigma1_equiv_D_ISigma1,,,verified,"PL(IΣ₁, IΣ₁+RfnΣ₁) ≊ D",auto
+"PL(PA, PA+Con)",Foundation,FFL.ProvabilityLogic.provabilityLogic_add_con_equiv_GLAlpha_zero_peano,,,verified,"PL(PA,PA+Con) ≊ GLα{0}",auto
+"PL(PA, PA+Incon)",Foundation,FFL.ProvabilityLogic.provabilityLogic_add_incon_equiv_GLPlusBoxBot_one_peano,,,verified,PL(PA∪Incon PA) ≊ GL+□⊥1,auto
+"PL(PA, TA)",Foundation,FFL.ProvabilityLogic.provabilityLogic_TA_equiv_S_peano,,,verified,"PL(PA,TA) ≊ S",auto
+PTS,cslib-frontier,Cslib.LambdaCalculus.PureTypeSystem.Term,,,verified,,auto
+Parity System,cslib-frontier,Cslib.Logic.PL.ParitySystem,,,verified,,auto
+Plaisted–Greenbaum,cslib-frontier,Cslib.Logic.PL.Proposition.plaistedGreenbaumDefs,,,verified,,auto
+Polymorphisms,cslib-frontier,Cslib.Logic.IsPolymorphism,,,verified,Operation preserving a relation R (CSP polymorphism),auto
+Polynomial Calculus,cslib-frontier,Cslib.Logic.PL.PC.IsProof,,,verified,,auto
+Polynomial Terms over ℝ,cslib-frontier,Cslib.Logic.RealArithmetic.Term,,,verified,Polynomial/arithmetic terms over the reals,auto
+Program WP,cslib-frontier,Cslib.Program.WP,,,verified,,auto
+Pseudo-Boolean,cslib-frontier,Cslib.Logic.PL.PBConstr,,,verified,,auto
+Q,Foundation,FFL.FirstOrder.Arithmetic.RobinsonQ,,,verified,,auto
+Q,Foundation-pre-855,LO.FirstOrder.Arithmetic.RobinsonQ,,,verified,,auto
+QBF,cslib-frontier,Cslib.Logic.PL.QBF,,,verified,Quantified Boolean formula AST & Boolean semantics,auto
+R,Foundation,FFL.FirstOrder.Arithmetic.R,,,verified,,auto
+Redundancy,cslib-frontier,Cslib.Logic.PL.Redundancy.IsTautology,,,verified,,auto
+Relation Algebra,cslib,Cslib.RelationAlgebra,,,verified,,auto
+Resolution,cslib-frontier,Cslib.Logic.PL.Clause.resolvent,,,verified,,auto
+R₀,Foundation,FFL.FirstOrder.Arithmetic.R0,,,verified,,auto
+R₀,Foundation-pre-855,LO.FirstOrder.Arithmetic.R0,,,verified,,auto
+R→,unity-of-logic,Relevance.Formula,,,verified,,auto
+S (Solovay),Foundation,FFL.ProvabilityLogic.Logic.S,,,verified,,auto
+S1S,cslib-frontier,Cslib.Logic.WordMSO.OmegaDefinable,,,verified,,auto
+S2S,cslib-frontier,Cslib.Logic.S2S.Formula,,,verified,Monadic SO over infinite binary trees + Rabin's decidability theorem,auto
+S4,cslib,Cslib.Logic.Modal.Unimodal.S4,,,verified,,auto
+S5,cslib,Cslib.Logic.Modal.Unimodal.S5,,,verified,,auto
+SKI,cslib,Cslib.SKI,,,verified,,auto
+SO(LFP),cslib-frontier,Cslib.Logic.SO.LFP.BoundedFormula,,,verified,,auto
+SOL (Foundation),Foundation,FFL.SecondOrder.LK.Derivation,,,verified,,auto
+SOL (Foundation),Foundation,FFL.SecondOrder.Semiformula,,,verified,,auto
+SOL (Foundation),Foundation,FFL.SecondOrder.Tarski.Struc,,,verified,,auto
+SOL (Foundation),Foundation-pre-855,LO.SecondOrder.Semiformula,,,verified,,auto
+SOL (cslib-frontier),cslib-frontier,Cslib.Logic.SO.BoundedFormula,,,verified,,auto
+SQL,cslib-frontier,Cslib.SQL.Expr,,,verified,,auto
+STLC,cslib,Cslib.LambdaCalculus.LocallyNameless.Stlc.Typing,,,verified,,auto
+Sazonov,cslib-frontier,Cslib.Logic.BoundedArithmetic.Sazonov.language,,,verified,,auto
+Separation & Replacement,Foundation,FFL.FirstOrder.SetTheory.Separation,,,verified,,auto
+Stabbing Planes,cslib-frontier,Cslib.Logic.PL.StabbingPlanes.Tree,,,verified,,auto
+Star-free,cslib-frontier,Cslib.Language.StarFreeExpression,,,verified,,auto
+Stateful Processes,cslib,Cslib.StatefulProcesses.Process,,,verified,,auto
+Sugihara Matrix,unity-of-logic,Relevance.sugiharaImp,,,verified,,auto
+Sum of Squares,cslib-frontier,Cslib.Logic.PL.SOS.Refutation,,,verified,,auto
+T,cslib,Cslib.Logic.Modal.Unimodal.T,,,verified,,auto
+TA,Foundation,FFL.FirstOrder.Arithmetic.FirstOrderTrueArith,,,verified,,auto
+TA,Foundation-pre-855,LO.FirstOrder.Arithmetic.FirstOrderTrueArith,,,verified,,auto
+TB,cslib,Cslib.Logic.Modal.Unimodal.TB,,,verified,,auto
+Term Rewriting,cslib-frontier,Cslib.TermRewriting.Rule,,,verified,,auto
+Thin Polycategories,unity-of-logic,ThinPolycategory,,,verified,,auto
+TreeMSO,cslib-frontier,Cslib.Logic.TreeMSO.Formula,,,verified,MSO over finite trees & tree-automata compilation,auto
+Untyped λ,cslib,Cslib.LambdaCalculus.LocallyNameless.Untyped.Term,,,verified,,auto
+VPV,cslib-frontier,VPVModel,,,verified,VPVModel encodes Cook–Nguyen’s two-sorted universal bounded arithmetic theory,auto
+WP (state transition),cslib-frontier,Cslib.DataStructure.StateTransitionSpec.wp,,,verified,,auto
+WordMSO,cslib-frontier,Cslib.Logic.WordMSO.Formula,,,verified,,auto
+Z,Foundation,FFL.FirstOrder.SetTheory.Zermelo,,,verified,,auto
+Z (pre-855),Foundation-pre-855,LO.FirstOrder.SetTheory.Zermelo,,,verified,,auto
+ZF,Foundation,FFL.FirstOrder.SetTheory.ZermeloFraenkel,,,verified,,auto
+ZF (pre-855),Foundation-pre-855,LO.FirstOrder.SetTheory.ZermeloFraenkel,,,verified,,auto
+ZFC,Foundation,FFL.FirstOrder.SetTheory.ZermeloFraenkelChoice,,,verified,,auto
+Zoo Tooling,Foundation,Zoo.EdgeType,,,verified,,auto
+Z₂,Foundation,FFL.SecondOrder.Theory.Arithmetic,,,verified,,auto
+Σ¹ₖ,cslib-frontier,Cslib.Logic.SO.PrefixSentence,,,verified,,auto
+Σ₃ Normal Forms,cslib-frontier,Cslib.Logic.PL.IsSigmaThree,,,verified,,auto
+Ω₁,Foundation,_root_.FFL.Omega1,,,verified,,auto
+Ω₁,Foundation-pre-855,_root_.LO.Omega1,,,verified,,auto

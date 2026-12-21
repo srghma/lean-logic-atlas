@@ -1,0 +1,77 @@
+logic_id,repo_id,status,note
+alc,alc,complete,
+arith-isigma0-ea,Foundation,complete,"IΣ₀, IΔ₀, IΣ⁺₀, BΣ₀, BΠ₀, IΣ₀ ∪ Ω₁, and EA in Foundation/FirstOrder/Arithmetic"
+arith-isigma0-ea,Foundation-pre-855,complete,"IΣ₀, IΣ⁺₀, BΣ₀, BΠ₀, IΣ₀ ∪ Ω₁ in Foundation-pre-855 (IDelta and EA added post-#855)."
+arith-isigma1-2,Foundation,complete,"IΔ₁, BΣ₁, BΠ₁, IΣ₁, IΠ₁, IΣ⁺₁, LΣ₁, LΠ₁, IΔ₂, BΣ₂, IΣ₂, IΠ₂, LΣ₂, IΣ₁ ∪ Con(IΣ₁), IΣ₁ ∪ Incon(IΣ₁) in Foundation/FirstOrder/Arithmetic"
+arith-isigma1-2,Foundation-pre-855,complete,"IΣ₁, IΠ₁, IΣ⁺₁, BΣ₁, BΠ₁, LΣ₁, LΠ₁, BΣ₂, IΣ₂, IΠ₂, LΣ₂ in Foundation-pre-855 (IDelta added post-#855)."
+arith-pa-minus-iopen,Foundation,complete,PA⁻ and IOpen in Foundation/FirstOrder/Arithmetic
+arith-pa-minus-iopen,Foundation-pre-855,complete,PA⁻ and IOpen in Foundation/FirstOrder/Arithmetic (also in pre-#855).
+arith-pa-ta,Foundation,complete,"PA, PA ∪ Con(PA), PA ∪ Incon(PA), PA ∪ Con(PA) ∪ Incon(PA ∪ Con(PA)), and TA in Foundation/FirstOrder/Arithmetic"
+arith-pa-ta,Foundation-pre-855,complete,PA and TA in Foundation/FirstOrder/Arithmetic (also in pre-#855).
+arith-r0-q,Foundation,complete,"EQ ℒₒᵣ, R₀, R, Q in Foundation/FirstOrder/Arithmetic"
+arith-r0-q,Foundation-pre-855,complete,"EQ ℒₒᵣ, R₀, Q in Foundation/FirstOrder/Arithmetic (R was added post-#855)."
+boolean-clones,cslib-frontier,complete,Post's lattice in CslibFrontier/Logics/BooleanClone
+bounded-arith-vpv,Foundation,complete,"Theories in FOL (Q, PA, IΣ₁, R₀, Cobham) rather than a separate logic"
+bounded-arith-vpv,Foundation-pre-855,complete,"Theories in FOL (Q, PA, IΣ₁, R₀, Cobham) rather than a separate logic"
+bounded-arith-vpv,cslib-frontier,complete,
+btl,cslib,complete,
+cll,Foundation,removed,"Removed in PR #855 (July 2026): first-order LL, GoI, coherence spaces"
+cll,Foundation-pre-855,complete,First-order classical linear logic (removed in PR #855).
+cll,cslib,partial,CutElimination.lean has TODOs; FOL quantifiers are TODO
+cll,unity-of-logic,complete,CLL.Formula and polarized sequent calculus CLL.LLK.
+cll-neg,unity-of-logic,complete,CLLneg.Formula and calculus CLLneg.CLC.
+cpc,CSwL,pedagogical,Educational Portuguese Verso chapter
+cpc,Foundation,complete,
+cpc,Foundation-pre-855,complete,
+cpc,cslib,complete,Via classical axioms over intuitionistic ND
+cpc,cslib-frontier,complete,
+cpc,unity-of-logic,complete,CL.Formula and sequent calculus CL.LK.
+fo-finite-var,cslib-frontier,complete,
+fo-lfp-tc,cslib-frontier,complete,
+fol-classical,CSwL,pedagogical,
+fol-classical,Foundation,complete,
+fol-classical,Foundation-pre-855,complete,
+fol-classical,cslib-frontier,complete,
+hml,cslib,complete,
+hoare-wp,cslib-frontier,complete,
+hol,CSwL,pedagogical,"Church's Simple Type Theory in CSwL/Logic/HOL.lean (with Prop-level HOL, type-checking, finite evaluation, and Prop semantics)"
+ifol,Foundation,complete,
+ifol,Foundation-pre-855,complete,
+ile,unity-of-logic,complete,ILe.Formula and calculus ILe.INC.
+ill,cslib,,Operators.lean has generic operator classes only; no ILL calculus
+ill,unity-of-logic,complete,ILL.Formula and sequent calculus ILL.LLJ.
+ille,unity-of-logic,complete,ILLe.Formula with ILLe.ILC false (ILLᵉ_ρ) and ILLe.ILC true (ILLᵉ_ι).
+ipc,Foundation,complete,
+ipc,Foundation-pre-855,complete,
+ipc,cslib,complete,
+ipc,cslib-frontier,complete,
+ipc,unity-of-logic,complete,IL.Formula and sequent calculi IL.LJ / IL.LJm.
+k3,cslib,complete,Truth algebra & information order (no proof calculus in cslib main yet)
+k3,cslib-frontier,complete,Recovered as ι = Unit with single designated value det true
+k3,manyvalued,complete,
+lp-fde,cslib-frontier,complete,
+ltl,cslib-frontier,complete,
+mell,Foundation,removed,Removed in PR #855
+mell,Foundation-pre-855,complete,Multiplicative exponential linear logic (removed in PR #855).
+mell,cslib,partial,Subsumed inside CLL (no dedicated MELL fragment predicate)
+mll,Foundation,removed,Unit-free MLL & GoI removed in PR #855
+mll,Foundation-pre-855,complete,Multiplicative linear logic and Geometry of Interaction (removed in PR #855).
+mll,cslib,complete,
+modal,Foundation,partial,Kripke semantics & bisimulation infrastructure supporting provability logics
+modal,alc,complete,Reuses cslib's multimodal K_m via Interpretation.toModal
+modal,cslib,complete,
+modal,cslib-frontier,partial,Modal S4 & Gödel–McKinsey–Tarski embedding from IPC
+mpc,Foundation,complete,
+mpc,Foundation-pre-855,complete,
+polymorphism,cslib-frontier,complete,Relational polymorphisms and symmetric CSP algebras in CslibFrontier/Logics/Polymorphism(.lean)
+prop-proof-complexity,cslib-frontier,complete,
+provability,Foundation,complete,
+qbf,cslib-frontier,complete,
+real-arithmetic,cslib-frontier,complete,
+s2s,cslib-frontier,complete,
+sea-battle,CSwL,pedagogical,
+sol,Foundation,complete,
+sol,Foundation-pre-855,complete,
+sol,cslib-frontier,complete,
+tree-mso,cslib-frontier,complete,
+word-mso,cslib-frontier,complete,

@@ -1,0 +1,8 @@
+id,label,description,cluster_id
+first-second-order,First-Order & Second-Order,"Classical/intuitionistic FOL, finite-model theory, fixed-point extensions, SOL, and MSO/S2S.",fol-sol-hol
+linear,Linear & Substructural,"Resource-sensitive logics (CLL, MLL, MELL, ILL) and phase/denotational semantics.",propositional-linear
+many-valued,Many-Valued & Paraconsistent,"Strong Kleene K3, Logic of Paradox (LP), Belnap–Dunn 4-valued, and infinite-valued lattices.",temporal-manyvalued
+modal-provability,"Modal, Provability & Description","Multimodal K_m, the 15-system modal cube, Gödel–Löb provability logics, and ALC.",modal-provability
+program-arithmetic,Program & Arithmetic Logics,Hoare / weakest-precondition program logics and bounded/real arithmetic logical fragments.,arithmetic
+propositional,Propositional & Proof Complexity,"Classical, intuitionistic, minimal, QBF, and propositional proof complexity calculi.",propositional-linear
+temporal-process,Temporal & Process,"Hennessy–Milner logic, bidirectional BTL, linear-time LTL, and pedagogical temporal examples.",temporal-manyvalued

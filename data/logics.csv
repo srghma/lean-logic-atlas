@@ -1,0 +1,194 @@
+label,subtitle,kind,language,family_id,essentially_undecidable,g1_applicable,g1_status,g2_applicable,g2_status,no_lean_implementation,notes
+*-Autonomous,*-autonomous categories (unity),semantics,linear,linear,,,,,,,Added from audit T1.2 — unity-star-autonomous
+A (Artemov),"GL + {¬□ⁿ⊥} (≊ PL(PA, PA + Con_ω(PA)))",logic,modal,modal-provability,,,,,,,Foundation/Zoo/provability_logic.typ
+ACA₀,Arithmetical comprehension (Foundation),theory,second-order,first-second-order,,,,,,,Added from audit T1.2 — foundation-z2-aca0. Notation 𝗔𝗖𝗔₀
+ALC,Description Logic ALC (syntactic variant of K_m),logic,modal,modal-provability,,,,,,,
+B,Modal logic with symmetry (B axiom),logic,modal,modal-provability,,,,,,,Split from modal — audit T4.1
+BST,Basic set theory (Foundation),theory,set-theory,first-second-order,,,,,,,Added from audit T1.2 — foundation-bst
+BTL (Tense),Basic Temporal Logic with future & past modalities,logic,modal,temporal-process,,,,,,,
+Bicartesian Closed,Bicartesian closed categories (IPC semantics),semantics,propositional,propositional,,,,,,,Added from subagent scan — audit
+Boolean Clones,Post's Lattice of Boolean functional clones,framework,other,propositional,,,,,,,
+Boolean Semantics,Boolean algebra semantics for classical logic,semantics,propositional,propositional,,,,,,,Added from subagent scan — audit
+BΠ₀,Bounded Π₀ collection (≊ BΣ₁),theory,arithmetic,program-arithmetic,1,1,lean-verified,,,,Foundation/Zoo/arithmetic.json
+BΠ₁,Π₁ collection scheme (≊ BΣ₂),theory,arithmetic,program-arithmetic,1,1,lean-verified,,,,Foundation/Zoo/arithmetic.json
+BΣ₀,Bounded Σ₀ collection (≊ BΣ₁),theory,arithmetic,program-arithmetic,1,1,lean-verified,,,,Foundation/Zoo/arithmetic.json
+BΣ₁,Σ₁ collection scheme over IΣ₀,theory,arithmetic,program-arithmetic,1,1,lean-verified,,,,Foundation/Zoo/arithmetic.json
+BΣ₂,Σ₂ collection scheme,theory,arithmetic,program-arithmetic,1,1,lean-verified,,,,Foundation/Zoo/arithmetic.json
+CCS,Calculus of Communicating Systems (cslib),calculus,process,temporal-process,,,,,,,Added from audit T1.2 — cslib-ccs
+CDCL,Conflict-Driven Clause Learning,proof-system,propositional,propositional,,,,,,,Added from audit T4.1 — frontier proof systems
+CLL (cslib),Classical linear logic (cslib),logic,linear,linear,,,,,,,Split from cll — audit T4.1
+CLL (unity LLK),Classical linear logic with LLK calculus (unity of logic),logic,linear,linear,,,,,,,Split from cll — audit T4.1
+CLL Phase Semantics,Phase semantics for classical linear logic (cslib),semantics,linear,linear,,,,,,,Split from cll — audit T4.1
+CLL⁻ (CLC),Classical Linear Logic without Polarities,logic,linear,linear,,,,,,,Unity of Logic Diagram
+CPC / LK,Classical Propositional Logic,logic,propositional,propositional,,,,,,,
+Choreography,Choreography process model (cslib),semantics,process,temporal-process,,,,,,,Added from audit T1.2 — cslib-choreography
+Coherence Spaces,Coherence spaces and stable functions (pre-855),semantics,other,linear,,,,,,,Added from audit T1.2 — pre855-coherence-space
+Cost Hoare,Cost-annotated Hoare logic (cslib-frontier),calculus,program,program-arithmetic,,,,,,,Split from hoare-wp — audit T4.1
+Cutting Planes,Cutting Planes proof system,proof-system,propositional,propositional,,,,,,,Added from audit T4.1 — frontier proof systems
+Cᵏ,Counting logic with k variables,logic,first-order,first-second-order,,,,,,,Split from fo-finite-var — audit T4.1
+D (modal),Modal logic with seriality (D axiom),logic,modal,modal-provability,,,,,,,Split from modal — audit T4.1
+D (provability),"Dzhaparidze logic (≊ PL(PA, PA + Rfn_Σ₁(PA)))",logic,modal,modal-provability,,,,,,,Foundation/Zoo/provability_logic.typ
+D4,Modal logic with seriality and transitivity,logic,modal,modal-provability,,,,,,,Added from cslib Cube.lean — audit beam check
+D45,"Modal logic with seriality, transitivity, and euclidean relation",logic,modal,modal-provability,,,,,,,Added from cslib Cube.lean — audit beam check
+D5,Modal logic with seriality and euclidean relation,logic,modal,modal-provability,,,,,,,Added from cslib Cube.lean — audit beam check
+DB,Modal logic with seriality and symmetry,logic,modal,modal-provability,,,,,,,Added from cslib Cube.lean — audit beam check
+Dialectica,Dialectica witnesses/counters (Foundation),semantics,propositional,propositional,,,,,,,Added from audit T1.2 — foundation-dialectica
+EA,Elementary Arithmetic (IΣ₀ + exp totality),theory,arithmetic,program-arithmetic,1,1,lean-verified,,,,Foundation/Zoo/arithmetic.json
+EQ ℒₒᵣ,Pure equality theory in arithmetic language ℒₒᵣ,theory,arithmetic,program-arithmetic,,,,,,,Foundation/Zoo/arithmetic.json
+ESO,Existential second-order logic,logic,second-order,first-second-order,,,,,,,Split from sol — audit T4.1/T2.8
+ESO-Horn,Horn fragment of existential second-order logic,logic,second-order,first-second-order,,,,,,,Split from sol — audit T4.1/T2.8
+ESO-Krom,Krom fragment of existential second-order logic,logic,second-order,first-second-order,,,,,,,Split from sol — audit T4.1/T2.8
+ETR (Existential Theory of Reals),"Existential first-order theory of (ℝ, +, ·, <)",theory,arithmetic,program-arithmetic,,,,,,,
+Extended Frege,Extended Frege proof system,proof-system,propositional,propositional,,,,,,,Added from audit T1.2/T4.1 — frontier proof systems
+FDE,First-degree entailment / Belnap-Dunn four-valued logic,logic,many-valued,many-valued,,,,,,,Split from lp-fde — audit T4.1
+LP,Logic of Paradox (Priest),logic,many-valued,many-valued,,,,,,1,Split from lp-fde — ι = Unit specialization of TruthValue lattice
+FO Interpretation,Direct/mutual first-order interpretations (Foundation),framework,first-order,first-second-order,,,,,,,Added from audit T1.2 — foundation-fol-interpretation
+FO(DTC),First-order logic with deterministic transitive closure,logic,first-order,first-second-order,,,,,,,Split from fo-lfp-tc — audit T4.1
+FO(IFP),First-order logic with inflationary fixed point operator,logic,first-order,first-second-order,,,,,,,Split from fo-lfp-tc — audit T4.1
+FO(LFP),First-order logic with least fixed point operator,logic,first-order,first-second-order,,,,,,,Split from fo-lfp-tc — audit T4.1
+FO(PFP),First-order logic with partial fixed point operator,logic,first-order,first-second-order,,,,,,,Split from fo-lfp-tc — audit T4.1
+FO(TC),First-order logic with transitive closure operator,logic,first-order,first-second-order,,,,,,,Split from fo-lfp-tc — audit T4.1
+FOL (Classical),Classical First-Order Logic (complete; Q/PA extensions trigger G1/G2),logic,first-order,first-second-order,,,,,,,
+FO[<],First-order logic over finite words with order,logic,first-order,first-second-order,,,,,,,Split from word-mso — audit T4.1/T2.8
+FOᵏ,First-order logic with k variables,logic,first-order,first-second-order,,,,,,,Split from fo-finite-var — audit T4.1
+Frege,Frege proof system,proof-system,propositional,propositional,,,,,,,Added from audit T4.1 — frontier proof systems
+Full FO Theory of ℝ,"Full first-order theory of (ℝ, +, ·, <) (decidable)",theory,arithmetic,program-arithmetic,,,,,,,
+GL,Gödel–Löb provability logic (≊ PL(PA)),logic,modal,modal-provability,,,,,,,Foundation/Zoo/provability_logic.typ
+GL + □⊥,GL + inconsistency axiom (≊ PL(PA + ¬Con(PA))),logic,modal,modal-provability,,,,,,,Foundation/Zoo/provability_logic.typ
+GLα {0},"GL + ¬□⊥ (≊ PL(PA, PA + Con(PA)))",logic,modal,modal-provability,,,,,,,Foundation/Zoo/provability_logic.typ
+GLβ,GL with β-rule (cofinite X),logic,modal,modal-provability,,,,,,,Added in provability/modal batch — audit T1.1
+Girard Quantale,Girard quantales for linear logic (unity),semantics,linear,linear,,,,,,,Added from audit T1.2 — unity-girard-quantale
+GoI,Geometry of Interaction — general construction,semantics,linear,linear,,,,,,1,General GoI construction; mll-goi is the pre-855 MLL instance (audit T4.1 follow-up).
+Grz,Grzegorczyk reflexive provability logic (S4 + Grz),logic,modal,modal-provability,,,,,,,Foundation/Zoo/provability_logic.typ
+HML,Hennessy–Milner Logic (action-indexed modalities over LTS),logic,modal,temporal-process,,,,,,,
+HOL (CSwL STT),Higher-Order Logic / Simple Type Theory (pedagogical),pedagogical,higher-order,first-second-order,,,,,,,"Audit T4.1: pedagogical HOL node; Verso documentation snippet, not a compiled Lean implementation."
+Hoare logic,Hoare triples for state transitions (cslib-frontier),calculus,program,program-arithmetic,,,,,,,Split from hoare-wp — audit T4.1
+IFOL / LJ,Intuitionistic First-Order Logic (HA extensions trigger G1/G2),logic,first-order,first-second-order,,,,,,,
+ILL / LLJ,Intuitionistic Linear Logic,logic,linear,linear,,,,,,,
+ILLᵉ (ρ / ι),Extended Intuitionistic Linear Logic (ILC / ILC_ι),logic,linear,linear,,,,,,,Unity of Logic Diagram
+ILᵉ (INC),Extended Intuitionistic Logic (conservative over MPC),logic,propositional,propositional,,,,,,,Unity of Logic Diagram
+IMP,IMP imperative language semantics (cslib-frontier),semantics,program,program-arithmetic,,,,,,,Added from audit T1.2 — frontier-imp
+INC,Intuitionistic Linear Calculus for ILᵉ (unity),calculus,linear,linear,,,,,,,Added from audit — unity INC calculus
+IOpen,Open (quantifier-free) induction over PA⁻,theory,arithmetic,program-arithmetic,1,1,lean-verified,,,,Foundation/Zoo/arithmetic.json
+IPC / LJ,Intuitionistic Propositional Logic,logic,propositional,propositional,,,,,,,
+IPS,Ideal-Based Proof System (IPS),proof-system,propositional,propositional,,,,,,,Added from audit T4.1 — frontier proof systems
+Inference Systems,Generic inference systems framework (cslib),framework,other,propositional,,,,,,,Added from audit T1.2 — cslib-inference-framework
+Infinite-valued,Infinite-valued paraconsistent logic (cslib-frontier),logic,many-valued,many-valued,,,,,,,Split from lp-fde — audit T4.1
+IΔ₀,Bounded induction for Δ₀ formulas (≊ IΣ₀),theory,arithmetic,program-arithmetic,1,1,lean-verified,,,,Foundation/Zoo/arithmetic.json
+IΔ₁,Induction for Δ₁-provable predicates,theory,arithmetic,program-arithmetic,1,1,lean-verified,,,,Foundation/Zoo/arithmetic.json
+IΔ₂,Induction for Δ₂ predicates,theory,arithmetic,program-arithmetic,1,1,lean-verified,,,,Foundation/Zoo/arithmetic.json
+IΠ₁,Π₁ induction (≊ IΣ₁),theory,arithmetic,program-arithmetic,1,1,lean-verified,,,,Foundation/Zoo/arithmetic.json
+IΠ₂,Π₂ induction (≊ IΣ₂),theory,arithmetic,program-arithmetic,1,1,lean-verified,,,,Foundation/Zoo/arithmetic.json
+IΣ⁺₀,Broad Σ₀ induction (≊ IΣ₀),theory,arithmetic,program-arithmetic,1,1,lean-verified,,,,Foundation/Zoo/arithmetic.json
+IΣ⁺₁,Broad Σ₁ induction (≊ IΣ₁),theory,arithmetic,program-arithmetic,1,1,lean-verified,,,,Foundation/Zoo/arithmetic.json
+IΣ₀,Bounded induction for Σ₀ (Δ₀) formulas,theory,arithmetic,program-arithmetic,1,1,lean-verified,,,,Foundation/Zoo/arithmetic.json
+IΣ₀ + Ω₁,Bounded arithmetic with smash function ω₁ (polynomial in length of x),theory,arithmetic,program-arithmetic,1,1,lean-verified,,,,Foundation/Zoo/arithmetic.json
+IΣ₁,Σ₁ induction (base theory for Gödel G2 & Solovay),theory,arithmetic,program-arithmetic,1,1,lean-verified,,,,Foundation/Zoo/arithmetic.json
+IΣ₁ + Con(IΣ₁),IΣ₁ extended with its own consistency sentence,theory,arithmetic,program-arithmetic,1,1,lean-verified,,,,Foundation/Zoo/arithmetic.json
+IΣ₁ + ¬Con(IΣ₁),IΣ₁ extended with its own inconsistency sentence (ω-inconsistent),theory,arithmetic,program-arithmetic,1,,literature-only,,,,Foundation/Zoo/arithmetic.json
+IΣ₂,Σ₂ induction,theory,arithmetic,program-arithmetic,1,1,lean-verified,,,,Foundation/Zoo/arithmetic.json
+K,Minimal normal modal logic,logic,modal,modal-provability,,,,,,,Split from modal — audit T4.1
+K3 (ND),Natural deduction for strong Kleene (manyvalued),calculus,many-valued,many-valued,,,,,,,Split from k3 — audit T4.1
+K3 (algebra),Strong Kleene three-valued algebra (cslib),semantics,many-valued,many-valued,,,,,,,Split from k3 — audit T4.1
+K3 (matrix),Strong Kleene truth values / matrices (cslib-frontier),logic,many-valued,many-valued,,,,,,,Split from k3 — audit T4.1
+K3 (semantics),Strong Kleene formula semantics (manyvalued),semantics,many-valued,many-valued,,,,,,,Split from k3 — audit T4.1. Reuses cslib K3
+K3 (sequent),Sequent calculus for strong Kleene (manyvalued),calculus,many-valued,many-valued,,,,,,,Split from k3 — audit T4.1
+K3 (signed),Signed formulas for strong Kleene (manyvalued),semantics,many-valued,many-valued,,,,,,,Split from k3 — audit T4.1
+K4,Modal logic with transitivity (4 axiom: □A → □□A),logic,modal,modal-provability,,,,,,,Added for GL target — audit safety batch. K4 = K + transitivity
+K45,Modal logic with transitivity and euclidean relation,logic,modal,modal-provability,,,,,,,Added from cslib Cube.lean — audit beam check
+K5,Modal logic with euclidean relation (5 axiom: ◇A → □◇A),logic,modal,modal-provability,,,,,,,Added from cslib Cube.lean — audit beam check
+KB5,Modal logic with symmetry and euclidean relation,logic,modal,modal-provability,,,,,,,Added from cslib Cube.lean — audit beam check
+KPT Witnessing,KPT witnessing and conditional arithmetic (cslib-frontier),framework,arithmetic,program-arithmetic,,,,,,,Added from audit T1.2 — frontier KPT witnessing
+Kripke Semantics,Kripke models for intuitionistic and classical logic (Foundation),semantics,first-order,first-second-order,,,,,,,Added from audit T1.2 — foundation Kripke semantics
+Kₘ,Minimal multimodal normal modal logic (indexed modalities),logic,modal,modal-provability,,,,,,1,"cslib has multimodal Proposition/Model types (Cslib.Logic.Modal.Proposition); BTL Proposition is a type alias. Full multimodal K cube not formalized."
+L,Log-space complexity class,framework,description,first-second-order,,,,,,,Descriptive complexity class — FO(DTC) captures L
+LJᵐ (IL.LJm),Minimal logic LJ without right weakening (unity),calculus,propositional,propositional,,,,,,,Added from audit — unity minimal logic
+LL-FO (pre-855),First-order linear logic (Foundation-pre-855),logic,linear,linear,,,,,,,"Split from cll — audit T4.1. First-order LL₀/LK¹, distinct from propositional CLL"
+LR→,LR→ sequent calculus for relevance logic (unity),calculus,propositional,propositional,,,,,,,Added from audit T1.2 — unity-relevance-lr
+LTL,Linear Temporal Logic on ω-traces (≡ FO[<] on ω),logic,temporal,temporal-process,,,,,,,
+Line Proofs,Generic line proof framework (cslib-frontier),proof-system,propositional,propositional,,,,,,,Added from audit T1.2 — frontier-line-proof
+Linear Equational,Linear equational calculus (cslib-frontier),proof-system,propositional,propositional,,,,,,,Added from audit T1.2 — frontier linear equational calculus
+Lovász–Schrijver,Lovász–Schrijver proof system,proof-system,propositional,propositional,,,,,,,Added from audit T4.1 — frontier proof systems
+LΠ₁,Π₁ least-number principle (≊ IΣ₁),theory,arithmetic,program-arithmetic,1,1,lean-verified,,,,Foundation/Zoo/arithmetic.json
+LΣ₁,Σ₁ least-number principle (≊ IΣ₁),theory,arithmetic,program-arithmetic,1,1,lean-verified,,,,Foundation/Zoo/arithmetic.json
+LΣ₂,Σ₂ least-number principle (≊ IΣ₂),theory,arithmetic,program-arithmetic,1,1,lean-verified,,,,Foundation/Zoo/arithmetic.json
+MELL,"Multiplicative Exponential Linear Logic (+ !, ?)",logic,linear,linear,,,,,,,Only pre-855 has a dedicated MELL fragment. cslib has full CLL syntax only (audit T1.1).
+MLL (cslib),Multiplicative linear logic fragment of CLL (cslib),logic,linear,linear,,,,,,,Split from mll — audit T4.1. MLL as fragment of CLL
+MLL (pre-855),Multiplicative linear logic (Foundation-pre-855),logic,linear,linear,,,,,,,Split from mll — audit T4.1. Separate syntax/calculus
+MLL GoI,Geometry of interaction semantics for MLL (pre-855),semantics,linear,linear,,,,,,,"Split from mll — audit T4.1. GoI semantics, not a logic"
+MPC / ML,"Minimal Propositional Logic (LJᵐ, no ex falso)",logic,propositional,propositional,,,,,,,
+NL,Nondeterministic log-space complexity class,framework,description,first-second-order,,,,,,,Descriptive complexity class — FO(TC) captures NL
+NP,Nondeterministic polynomial-time complexity class,framework,description,first-second-order,,,,,,,Descriptive complexity class
+Nullstellensatz,Nullstellensatz proof system,proof-system,propositional,propositional,,,,,,,Added from audit T4.1 — frontier proof systems
+Okada Algebras,Okada closed-set algebras (unity),semantics,linear,linear,,,,,,,Added from audit T1.2 — unity-okada
+Oracle Comp,Typed oracle computations and semantics (cslib-frontier),semantics,program,program-arithmetic,,,,,,,Added from audit T1.2 — frontier-probabilistic-oracle
+P,Polynomial-time complexity class,framework,description,first-second-order,,,,,,,Descriptive complexity class
+PA,Full First-Order Peano Arithmetic,theory,arithmetic,program-arithmetic,1,1,lean-verified,,,,Foundation/Zoo/arithmetic.json
+PA + Con(PA),PA extended with Con(PA),theory,arithmetic,program-arithmetic,1,1,lean-verified,,,,Foundation/Zoo/arithmetic.json
+PA + Con(PA) + ¬Con(PA+Con),Iterated consistency + inconsistency extension of PA,theory,arithmetic,program-arithmetic,1,,literature-only,,,,Foundation/Zoo/arithmetic.json
+PA + ¬Con(PA),PA extended with ¬Con(PA) (consistent by Gödel G2),theory,arithmetic,program-arithmetic,1,,literature-only,,,,Foundation/Zoo/arithmetic.json
+PA⁻,Peano Minus (non-negative discrete ordered semiring),theory,arithmetic,program-arithmetic,1,1,lean-verified,,,,Foundation/Zoo/arithmetic.json
+PCA,Partial combinatory algebras and Kleene first models (cslib-frontier),semantics,type-theory,temporal-process,,,,,,,Added from audit T1.2 — frontier-combinatory-pca
+PCR,Polynomial Calculus with Resolution,proof-system,propositional,propositional,,,,,,,Added from audit T4.1 — frontier proof systems
+PH,Polynomial hierarchy,framework,description,first-second-order,,,,,,,Descriptive complexity class — Σ¹ₖ captures level k of PH
+"PL(IΣ₁, IΣ₁+Conω)",Relative provability logic of IΣ₁+Conω over IΣ₁,theory,arithmetic,program-arithmetic,,,,,,,Theory pair for relative provability logic
+"PL(IΣ₁, IΣ₁+RfnΣ₁)",Relative provability logic of IΣ₁+RfnΣ₁ over IΣ₁,theory,arithmetic,program-arithmetic,,,,,,,Theory pair for relative provability logic
+"PL(PA, PA+Con)",Relative provability logic of PA+Con over PA,theory,arithmetic,program-arithmetic,,,,,,,Theory pair for relative provability logic
+"PL(PA, PA+Incon)","Provability logic of PA + ¬Con(PA) (single theory, not a relative pair; ≊ GL + □⊥)",theory,arithmetic,program-arithmetic,,,,,,,"Formalized as single theory PA ∪ Incon(PA); the comma notation is misleading"
+"PL(PA, TA)",Relative provability logic of TA over PA,theory,arithmetic,program-arithmetic,,,,,,,Theory pair for relative provability logic
+PSPACE,Polynomial-space complexity class,framework,description,first-second-order,,,,,,,Descriptive complexity class — FO(PFP) captures PSPACE
+PTS,Pure type systems and lambda cube (cslib-frontier),calculus,type-theory,temporal-process,,,,,,,Added from audit T1.2 — frontier-pts
+Parity System,Parity equations and derivations (cslib-frontier),proof-system,propositional,propositional,,,,,,,Added from audit T1.2 — frontier-parity-system
+Plaisted–Greenbaum,Plaisted–Greenbaum CNF transformation,framework,propositional,propositional,,,,,,,Added from audit T4.1 — frontier proof systems
+Polymorphisms,Relational polymorphisms & symmetric CSP algebras,framework,other,propositional,,,,,,,
+Polynomial Calculus,Polynomial Calculus proof system,proof-system,propositional,propositional,,,,,,,Added from audit T4.1 — frontier proof systems
+Polynomial Terms over ℝ,Polynomial arithmetic terms over the reals,framework,arithmetic,program-arithmetic,,,,,,,
+Program WP,Weakest precondition for imperative programs (cslib-frontier),calculus,program,program-arithmetic,,,,,,,Split from hoare-wp — audit T4.1
+Pseudo-Boolean,Pseudo-Boolean proof system,proof-system,propositional,propositional,,,,,,,Added from audit T4.1 — frontier proof systems
+Q,"Robinson Arithmetic Q (finitely axiomatized, G1 holds)",theory,arithmetic,program-arithmetic,1,1,lean-verified,,,,Foundation/Zoo/arithmetic.json
+QBF,Quantified Boolean Formulas (PSPACE-complete),logic,propositional,propositional,,,,,,,
+R,Tarski–Mostowski–Robinson essentially undecidable arithmetic R,theory,arithmetic,program-arithmetic,1,1,lean-verified,,,,Foundation/Zoo/arithmetic.json
+Redundancy,Redundancy proof system (LRAT/RUP),proof-system,propositional,propositional,,,,,,,Added from audit T4.1 — frontier proof systems
+Relation Algebra,Relation algebras and residuals (cslib),framework,other,propositional,,,,,,,Added from audit T1.2 — cslib relation algebra
+Resolution,Resolution proof system for propositional logic,proof-system,propositional,propositional,,,,,,,Added from audit T1.2/T4.1 — frontier proof systems
+R₀,Weakest arithmetic theory R₀ (without full bounded-quantifier axiom),theory,arithmetic,program-arithmetic,1,,literature-only,,,,"Foundation/Zoo/arithmetic.json. essentiallyUndecidable proved (R0/Undecidability.lean:64). G1 applies via essential undecidability (R₀ is essentially undecidable; Tarski-Mostowski-Robinson 1953), but the Lean incomplete theorem additionally needs [T.Δ₁] and [SoundOnHierarchy 𝚺 1] instances not provided for R₀ — beam check found no instance, which is not evidence that G1 does not apply."
+R→,Church's implicational relevance logic (unity),logic,propositional,propositional,,,,,,,Added from audit T1.2 — unity-relevance-r
+S (Solovay),"GL + □A → A (≊ PL(PA, TA))",logic,modal,modal-provability,,,,,,,Foundation/Zoo/provability_logic.typ
+S1S,Monadic second-order theory of one successor (ω-words),logic,second-order,first-second-order,,,,,,,Split from word-mso — audit T4.1/T2.8. S1S ↔ ω-regular
+S2S,Monadic SO on infinite binary trees (Rabin's theorem),logic,second-order,first-second-order,,,,,,,
+S4,Modal logic with reflexivity and transitivity,logic,modal,modal-provability,,,,,,,Split from modal — audit T4.1. GMT target for IPC
+S5,Modal logic with equivalence relation,logic,modal,modal-provability,,,,,,,Split from modal — audit T4.1
+SKI,SKI combinatory logic (cslib),calculus,type-theory,temporal-process,,,,,,,Added from audit T1.2 — cslib-ski
+SO(LFP),Second-order logic with least fixed point,logic,second-order,first-second-order,,,,,,,Split from sol — audit T4.1/T2.8
+SOL (Foundation),Second-Order Logic (full semantics),logic,second-order,first-second-order,,,,,,,
+SOL (cslib-frontier),Second-Order Logic (cslib-frontier formalization),logic,second-order,first-second-order,,,,,,,
+SOL (pre-855),Second-Order Logic (Foundation pre-855 snapshot),logic,second-order,first-second-order,,,,,,1,
+SQL,SQL expression semantics (cslib-frontier),semantics,other,program-arithmetic,,,,,,,Added from audit T1.2 — frontier-sql
+STLC,Simply typed lambda calculus (cslib),calculus,type-theory,temporal-process,,,,,,,Added from audit T1.2 — cslib-lambda-calculi
+Sazonov,Sazonov universal theory of finite words (cslib-frontier),theory,arithmetic,program-arithmetic,,,,,,,Added from audit T1.2 — frontier-sazonov
+Separation & Replacement,Set theory axiom schemata (Foundation),theory,set-theory,first-second-order,,,,,,,Added from audit T1.2 — foundation-sep-repl
+Stabbing Planes,Stabbing planes proof system (cslib-frontier),proof-system,propositional,propositional,,,,,,,Added from audit T1.2 — frontier-stabbing-planes
+Star-free,Star-free regular expressions over finite words,logic,other,first-second-order,,,,,,,Split from word-mso — audit T4.1/T2.8. McNaughton-Papert: FO[<] ↔ star-free
+Stateful Processes,Stateful processes and LTS (cslib),semantics,process,temporal-process,,,,,,,Added from audit T1.2 — cslib-stateful-processes
+Sugihara Matrix,Three-element Sugihara matrix semantics (unity),semantics,many-valued,many-valued,,,,,,,Added from audit T1.2 — unity-sugihara
+Sum of Squares,Sum of Squares (SoS) proof system,proof-system,propositional,propositional,,,,,,,Added from audit T4.1 — frontier proof systems
+T,Modal logic with reflexivity (T axiom),logic,modal,modal-provability,,,,,,,Split from modal — audit T4.1
+TA,True Arithmetic Th(ℕ) (complete; not r.e.; G1 does not apply),theory,arithmetic,program-arithmetic,,,,,,,Foundation/Zoo/arithmetic.json
+TB,Modal logic with reflexivity and symmetry,logic,modal,modal-provability,,,,,,,Added from cslib Cube.lean — audit beam check
+Term Rewriting,Term rewriting and critical pairs (cslib-frontier),framework,other,first-second-order,,,,,,,Added from audit T1.2 — frontier-rewriting-model-theory
+Thin Polycategories,Thin polycategories and coloured operads (unity),framework,other,linear,,,,,,,Added from audit T1.2 — unity-thin-polycategory
+TreeMSO,Monadic Second-Order Logic on finite trees,logic,second-order,first-second-order,,,,,,,
+Untyped λ,Untyped lambda calculus (cslib),calculus,type-theory,temporal-process,,,,,,,Added from audit T1.2 — cslib-lambda-calculi
+VPV,Cook–Nguyen two-sorted bounded arithmetic (P-time reasoning),theory,arithmetic,program-arithmetic,,,,,,,,
+WP (state transition),Weakest precondition for state transitions (cslib-frontier),calculus,program,program-arithmetic,,,,,,,Split from hoare-wp — audit T4.1
+WordMSO,Monadic Second-Order Logic on finite words (Büchi–Elgot),logic,second-order,first-second-order,,,,,,,
+Z,Zermelo set theory (Foundation),theory,set-theory,first-second-order,,,,,,,Added from audit T1.2 — foundation-z-zc
+Z (pre-855),Zermelo set theory (Foundation-pre-855),theory,set-theory,first-second-order,,,,,,,Added from audit T1.2 — pre855-set-theories
+ZF,Zermelo–Fraenkel set theory (Foundation),theory,set-theory,first-second-order,,,,,,,Added from audit T1.2 — foundation-zf-zfc
+ZF (pre-855),Zermelo–Fraenkel set theory (Foundation-pre-855),theory,set-theory,first-second-order,,,,,,,Added from audit T1.2 — pre855-set-theories
+ZFC,Zermelo–Fraenkel with Choice (Foundation),theory,set-theory,first-second-order,,,,,,,Added from audit T1.2 — foundation-zf-zfc
+Zoo Tooling,Arithmetic/provability zoo generation (Foundation),tool,arithmetic,program-arithmetic,,,,,,,Added from audit T1.2 — foundation-zoo-tooling
+Z₂,Second-order arithmetic (Foundation),theory,second-order,first-second-order,,,,,,,Added from audit T1.2 — foundation-z2-aca0. Notation 𝗭₂
+Σ¹ₖ,Second-order alternation hierarchy,logic,second-order,first-second-order,,,,,,,Split from sol — audit T4.1/T2.8
+Σ₃ Normal Forms,Σ₃/Π₃ CNF/DNF normal forms (cslib-frontier),framework,propositional,propositional,,,,,,,Added from audit T1.2 — frontier Σ₃ normal forms
+Ω₁,Omega-1 axiom: ∀x ∃y (y = x^(log x)) — smash function,theory,arithmetic,program-arithmetic,,,,,,,Foundation/Zoo/arithmetic.json
