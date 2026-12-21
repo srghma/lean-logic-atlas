@@ -22,6 +22,9 @@ def buildDatabase (migrationsDir dbPath : System.FilePath) : IO Unit := do
   | some parent => IO.FS.createDirAll parent
   | none => pure ()
   let db ← SQLite.open dbPath
+  -- Enforce foreign keys during migration application so violations fail
+  -- at the offending INSERT rather than only at final validation.
+  db.exec "PRAGMA foreign_keys = ON;"
   let schemaPath := migrationsDir / "000-schema.sql"
   execSqlFile db schemaPath
   let migrations := [

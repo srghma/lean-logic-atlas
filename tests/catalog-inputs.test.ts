@@ -254,6 +254,7 @@ describe('human CSV/JSONL generated projections', () => {
 
 	it('round-trips grammar and implementation CSV semantics into single tables', () => {
 		type Declaration = {
+			id: number;
 			repo_id: string;
 			path: string;
 			line: number;
@@ -263,7 +264,7 @@ describe('human CSV/JSONL generated projections', () => {
 		const db = new Database(resolve('.catalogue/catalogue.db'), { readonly: true });
 		try {
 			const declarations = db
-				.query('SELECT repo_id, path, line, kind, declaration_symbol FROM declaration_names')
+				.query('SELECT id, repo_id, path, line, kind, declaration_symbol FROM declaration_names')
 				.all() as Declaration[];
 			const declarationMap = new Map<string, Declaration[]>();
 			for (const declaration of declarations) {
@@ -295,7 +296,8 @@ describe('human CSV/JSONL generated projections', () => {
 					line: auto ? declaration!.line : Number(row.line),
 					gist: row.gist,
 					status: row.status || null,
-					resolution: row.resolution
+					resolution: row.resolution,
+					decl_id: auto ? declaration!.id : null
 				};
 			});
 			const grammarSemanticKeys = [
@@ -309,11 +311,12 @@ describe('human CSV/JSONL generated projections', () => {
 				'line',
 				'gist',
 				'status',
-				'resolution'
+				'resolution',
+				'decl_id'
 			];
 			const actualGrammarSemantics = db
 				.query(
-					'SELECT logic_label, repo_id, label, symbol, declaration_symbol, kind, file, line, gist, status, resolution FROM grammars'
+					'SELECT logic_label, repo_id, label, symbol, declaration_symbol, kind, file, line, gist, status, resolution, decl_id FROM grammars'
 				)
 				.all() as Record<string, unknown>[];
 			expect(project(actualGrammarSemantics, grammarSemanticKeys)).toEqual(
@@ -363,7 +366,8 @@ describe('human CSV/JSONL generated projections', () => {
 					line: auto ? declaration!.line : Number(row.line),
 					status: row.status,
 					note: row.note || null,
-					resolution: row.resolution
+					resolution: row.resolution,
+					decl_id: auto ? declaration!.id : null
 				};
 			});
 			const implementationSemanticKeys = [
@@ -374,11 +378,12 @@ describe('human CSV/JSONL generated projections', () => {
 				'line',
 				'status',
 				'note',
-				'resolution'
+				'resolution',
+				'decl_id'
 			];
 			const actualImplementationSemantics = db
 				.query(
-					'SELECT logic_label, repo_id, symbol, file, line, status, note, resolution FROM implementations'
+					'SELECT logic_label, repo_id, symbol, file, line, status, note, resolution, decl_id FROM implementations'
 				)
 				.all() as Record<string, unknown>[];
 			expect(project(actualImplementationSemantics, implementationSemanticKeys)).toEqual(
@@ -400,6 +405,38 @@ describe('human CSV/JSONL generated projections', () => {
 			expect(project(actualImplementations, implementationKeys)).toEqual(
 				project(expectedImplementations, implementationKeys)
 			);
+		} finally {
+			db.close();
+		}
+	});
+
+	it('decl_id references are consistent across semantic tables', () => {
+		const db = new Database(resolve('.catalogue/catalogue.db'), { readonly: true });
+		const count = (sql: string): number =>
+			(db.query(sql).all() as { n: number }[])[0]!.n;
+		try {
+			for (const table of ['grammars', 'implementations', 'evidence']) {
+				expect(
+					count(
+						`SELECT COUNT(*) AS n FROM ${table} WHERE resolution = 'auto' AND decl_id IS NULL`
+					),
+					`${table}: auto rows must reference a declaration`
+				).toBe(0);
+				expect(
+					count(
+						`SELECT COUNT(*) AS n FROM ${table} WHERE resolution <> 'auto' AND decl_id IS NOT NULL`
+					),
+					`${table}: override rows must not reference a declaration`
+				).toBe(0);
+				expect(
+					count(
+						`SELECT COUNT(*) AS n FROM ${table} t JOIN declarations d ON t.decl_id = d.id
+						 WHERE t.repo_id <> d.repo_id OR t.file <> d.path OR t.line <> d.line`
+					),
+					`${table}: decl_id must agree with the stored location`
+				).toBe(0);
+			}
+			expect(db.query('PRAGMA foreign_key_check').all()).toEqual([]);
 		} finally {
 			db.close();
 		}

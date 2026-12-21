@@ -116,6 +116,9 @@ CREATE TABLE logics (
 
 -- One row per source declaration. The view derives both qualified and short names.
 CREATE TABLE declarations (
+  -- Surrogate identity: 1-based position in the deterministic global
+  -- declaration sort assigned by the catalogue generator.
+  id INTEGER NOT NULL CHECK (id > 0),
   repo_id TEXT NOT NULL,
   path TEXT NOT NULL,
   line INTEGER NOT NULL CHECK (line > 0),
@@ -125,7 +128,8 @@ CREATE TABLE declarations (
   )),
   name TEXT NOT NULL CHECK (length(name) > 0),
   namespace TEXT NOT NULL DEFAULT '',
-  PRIMARY KEY (repo_id, path, line, kind, name, namespace),
+  PRIMARY KEY (id),
+  UNIQUE (repo_id, path, line, kind, name, namespace),
   FOREIGN KEY (repo_id, path) REFERENCES repo_files(repo_id, path) ON DELETE CASCADE,
   CHECK (
     repo_id NOT GLOB '*[^ -~]*' AND instr(repo_id, ' ') = 0
@@ -144,7 +148,7 @@ CREATE TABLE declarations (
 
 CREATE VIEW declaration_names AS
 SELECT
-  repo_id, path, line, kind, namespace, name AS short_name,
+  id, repo_id, path, line, kind, namespace, name AS short_name,
   CASE WHEN namespace = '' THEN name ELSE namespace || '.' || name END AS qualified_name,
   CASE
     WHEN substr(name, 1, 7) = '_root_.' THEN name
@@ -168,14 +172,18 @@ CREATE TABLE implementations (
   resolution TEXT NOT NULL DEFAULT 'auto' CHECK (resolution IN (
     'auto', 'comment-block', 'anonymous-instance'
   )),
+  -- Automatic rows reference a scanned declaration; overrides (comment blocks,
+  -- anonymous instances) legitimately point at non-declaration lines.
+  decl_id INTEGER,
   CHECK (
-    (resolution = 'auto' AND symbol IS NOT NULL AND length(symbol) > 0)
-    OR (resolution <> 'auto' AND symbol IS NULL)
+    (resolution = 'auto' AND decl_id IS NOT NULL AND symbol IS NOT NULL AND length(symbol) > 0)
+    OR (resolution <> 'auto' AND decl_id IS NULL AND symbol IS NULL)
   ),
   PRIMARY KEY (logic_label, repo_id, file, line),
   FOREIGN KEY (logic_label) REFERENCES logics(label)
     ON UPDATE CASCADE ON DELETE CASCADE,
   FOREIGN KEY (repo_id, file) REFERENCES repo_files(repo_id, path) ON DELETE CASCADE,
+  FOREIGN KEY (decl_id) REFERENCES declarations(id),
   CHECK (logic_label = trim(logic_label, char(9,10,11,12,13,32))),
   CHECK (
     repo_id NOT GLOB '*[^ -~]*' AND instr(repo_id, ' ') = 0
@@ -225,13 +233,18 @@ CREATE TABLE grammars (
   resolution TEXT NOT NULL DEFAULT 'auto' CHECK (resolution IN (
     'auto', 'doc', 'comment-block', 'kind-drift'
   )),
+  -- Automatic rows reference a scanned declaration; doc/comment-block/
+  -- kind-drift overrides legitimately point at non-declaration lines.
+  decl_id INTEGER,
   CHECK (
-    (resolution = 'auto' AND declaration_symbol IS NOT NULL AND length(declaration_symbol) > 0)
-    OR (resolution <> 'auto' AND declaration_symbol IS NULL)
+    (resolution = 'auto' AND decl_id IS NOT NULL AND declaration_symbol IS NOT NULL
+      AND length(declaration_symbol) > 0)
+    OR (resolution <> 'auto' AND decl_id IS NULL AND declaration_symbol IS NULL)
   ),
   PRIMARY KEY (logic_label, repo_id, file, line, label, symbol),
   FOREIGN KEY (repo_id) REFERENCES repos(id) ON DELETE CASCADE,
   FOREIGN KEY (repo_id, file) REFERENCES repo_files(repo_id, path) ON DELETE CASCADE,
+  FOREIGN KEY (decl_id) REFERENCES declarations(id),
   CHECK (logic_label = trim(logic_label, char(9,10,11,12,13,32))),
   CHECK (
     repo_id NOT GLOB '*[^ -~]*' AND instr(repo_id, ' ') = 0
@@ -344,6 +357,9 @@ CREATE TABLE evidence (
     'auto', 'anonymous-instance', 'anonymous-instance-infer', 'block-comment',
     'line-comment', 'doc-comment', 'proof-step', 'command', 'other'
   )),
+  -- Automatic rows reference a scanned declaration; override resolutions
+  -- legitimately point at non-declaration lines.
+  decl_id INTEGER,
   PRIMARY KEY (
     relation_kind, relation_from_label, relation_to_label, repo_id, file, line
   ),
@@ -351,6 +367,7 @@ CREATE TABLE evidence (
     REFERENCES relations(kind, from_label, to_label)
     ON UPDATE CASCADE ON DELETE CASCADE,
   FOREIGN KEY (repo_id, file) REFERENCES repo_files(repo_id, path) ON DELETE CASCADE,
+  FOREIGN KEY (decl_id) REFERENCES declarations(id),
   CHECK (
     relation_from_label = trim(relation_from_label, char(9,10,11,12,13,32))
     AND relation_to_label = trim(relation_to_label, char(9,10,11,12,13,32))
@@ -362,8 +379,8 @@ CREATE TABLE evidence (
   CHECK (file = trim(file, char(9,10,11,12,13,32))),
   CHECK (symbol IS NULL OR symbol = trim(symbol, char(9,10,11,12,13,32))),
   CHECK (
-    (resolution = 'auto' AND symbol IS NOT NULL AND length(symbol) > 0)
-    OR (resolution <> 'auto' AND symbol IS NULL)
+    (resolution = 'auto' AND decl_id IS NOT NULL AND symbol IS NOT NULL AND length(symbol) > 0)
+    OR (resolution <> 'auto' AND decl_id IS NULL AND symbol IS NULL)
   )
 ) STRICT, WITHOUT ROWID;
 
@@ -374,6 +391,9 @@ CREATE INDEX idx_relations_endpoints ON relations(from_label, to_label);
 CREATE INDEX idx_relation_citations_work ON relation_citations(work_id);
 CREATE INDEX idx_reference_parts_work ON relation_reference_parts(work_id);
 CREATE INDEX idx_evidence_repo ON evidence(repo_id, file, line);
+CREATE INDEX idx_grammars_decl ON grammars(decl_id);
+CREATE INDEX idx_implementations_decl ON implementations(decl_id);
+CREATE INDEX idx_evidence_decl ON evidence(decl_id);
 
 -- Equivalence is symmetric. Preserve the stored orientation while preventing
 -- both directions of the same semantic edge from being inserted.

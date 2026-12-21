@@ -160,15 +160,17 @@ def optionNatOrError (value : Option Nat) (message : String) : Except String Nat
   | some contents => return contents
   | none => throw message
 
-def resolvedGrammarRow (scans : Array RepoScan) (row : GrammarSemanticsRow) :
-    Except String (Array String) := do
+def resolvedGrammarRow (scans : Array RepoScan) (idDecls : Array (Nat × DeclRow))
+    (row : GrammarSemanticsRow) : Except String (Array String) := do
   let mut kind := row.kind
   let mut file := row.file
   let mut line := row.line
+  let mut declId : Option Nat := none
   if row.resolution == "auto" then
-    match resolveDeclaration scans (grammarRequest row) with
+    match resolveDeclarationId idDecls (grammarRequest row) with
     | none => throw s!"Could not resolve grammar declaration in {row.repoId}"
-    | some declaration =>
+    | some (id, declaration) =>
+        declId := some id
         kind := some declaration.kind
         file := some declaration.path
         line := some declaration.line
@@ -180,20 +182,26 @@ def resolvedGrammarRow (scans : Array RepoScan) (row : GrammarSemanticsRow) :
   let kindText ← optionTextOrError kind "missing grammar kind"
   let fileText ← optionTextOrError file "missing grammar file"
   let lineNumber ← optionNatOrError line "missing grammar line"
+  let declIdSql := match declId with
+    | some id => toString id
+    | none => "NULL"
   return #[
     sqlQuote row.logicLabel, sqlQuote row.repoId, sqlQuote row.label, sqlQuote row.symbol,
     optionalTextSql row.declarationSymbol, sqlQuote kindText, sqlQuote fileText,
-    toString lineNumber, sqlQuote row.gist, optionalTextSql row.status, sqlQuote row.resolution
+    toString lineNumber, sqlQuote row.gist, optionalTextSql row.status, sqlQuote row.resolution,
+    declIdSql
   ]
 
-def resolvedImplementationRow (scans : Array RepoScan) (row : ImplementationSemanticsRow) :
-    Except String (Array String) := do
+def resolvedImplementationRow (scans : Array RepoScan) (idDecls : Array (Nat × DeclRow))
+    (row : ImplementationSemanticsRow) : Except String (Array String) := do
   let mut file := row.file
   let mut line := row.line
+  let mut declId : Option Nat := none
   if row.resolution == "auto" then
-    match resolveDeclaration scans (implementationRequest row) with
+    match resolveDeclarationId idDecls (implementationRequest row) with
     | none => throw s!"Could not resolve implementation declaration in {row.repoId}"
-    | some declaration =>
+    | some (id, declaration) =>
+        declId := some id
         file := some declaration.path
         line := some declaration.line
   else
@@ -203,31 +211,39 @@ def resolvedImplementationRow (scans : Array RepoScan) (row : ImplementationSema
       s!"implementation override {row.logicLabel}/{row.repoId}"
   let fileText ← optionTextOrError file "missing implementation file"
   let lineNumber ← optionNatOrError line "missing implementation line"
+  let declIdSql := match declId with
+    | some id => toString id
+    | none => "NULL"
   return #[
     sqlQuote row.logicLabel, sqlQuote row.repoId, optionalTextSql row.symbol,
     sqlQuote fileText, toString lineNumber, sqlQuote row.status, optionalTextSql row.note,
-    sqlQuote row.resolution
+    sqlQuote row.resolution, declIdSql
   ]
 
-def resolvedEvidenceRow (scans : Array RepoScan) (row : EvidenceSemanticsRow) :
-    Except String (Array String) := do
+def resolvedEvidenceRow (scans : Array RepoScan) (idDecls : Array (Nat × DeclRow))
+    (row : EvidenceSemanticsRow) : Except String (Array String) := do
   let mut repoId := row.repoId
   let mut file := row.file
   let mut line := row.line
+  let mut declId : Option Nat := none
   if row.resolution == "auto" then
-    match resolveDeclaration scans (evidenceRequest row) with
+    match resolveDeclarationId idDecls (evidenceRequest row) with
     | none => throw s!"Could not resolve evidence declaration in {row.repoId}"
-    | some declaration =>
+    | some (id, declaration) =>
+        declId := some id
         repoId := declaration.repo
         file := declaration.path
         line := declaration.line
   else
     verifyOverrideReference scans row.repoId row.file row.line
       s!"evidence override {row.relationKind} {row.fromLabel}→{row.toLabel}"
+  let declIdSql := match declId with
+    | some id => toString id
+    | none => "NULL"
   return #[
     sqlQuote row.relationKind, sqlQuote row.fromLabel, sqlQuote row.toLabel,
     sqlQuote repoId, sqlQuote file, toString line, optionalNatSql row.definitionOnly,
-    optionalTextSql row.symbol, sqlQuote row.resolution
+    optionalTextSql row.symbol, sqlQuote row.resolution, declIdSql
   ]
 
 def optionalStringKey (value : Option String) : String :=
@@ -268,34 +284,35 @@ def writeResolvedDeclarationMigrations (scans : Array RepoScan)
     (outputDirectory : System.FilePath) (grammarRows : Array GrammarSemanticsRow)
     (implementationRows : Array ImplementationSemanticsRow)
     (evidenceRows : Array EvidenceSemanticsRow) : IO Unit := do
+  let idDecls := declIdRows scans
   let mut grammarValues := #[]
   for row in sortByKey grammarRows grammarSortKey do
-    match resolvedGrammarRow scans row with
+    match resolvedGrammarRow scans idDecls row with
     | .error message => throw (.userError s!"Invalid grammar row: {message}")
     | .ok values => grammarValues := grammarValues.push values
   let mut implementationValues := #[]
   for row in sortByKey implementationRows implementationSortKey do
-    match resolvedImplementationRow scans row with
+    match resolvedImplementationRow scans idDecls row with
     | .error message => throw (.userError s!"Invalid implementation row: {message}")
     | .ok values => implementationValues := implementationValues.push values
   let mut evidenceValues := #[]
   for row in sortByKey evidenceRows evidenceSortKey do
-    match resolvedEvidenceRow scans row with
+    match resolvedEvidenceRow scans idDecls row with
     | .error message => throw (.userError s!"Invalid evidence row: {message}")
     | .ok values => evidenceValues := evidenceValues.push values
   let migrations := #[
     sqlMigration "041-generated-grammars.sql" enhancementHeader
       (resolvedInsertSql "grammars"
         ["logic_label", "repo_id", "label", "symbol", "declaration_symbol", "kind", "file",
-          "line", "gist", "status", "resolution"] grammarValues),
+          "line", "gist", "status", "resolution", "decl_id"] grammarValues),
     sqlMigration "042-generated-implementations.sql" enhancementHeader
       (resolvedInsertSql "implementations"
-        ["logic_label", "repo_id", "symbol", "file", "line", "status", "note", "resolution"]
-        implementationValues),
+        ["logic_label", "repo_id", "symbol", "file", "line", "status", "note", "resolution",
+          "decl_id"] implementationValues),
     sqlMigration "043-generated-evidence.sql" enhancementHeader
       (resolvedInsertSql "evidence"
         ["relation_kind", "relation_from_label", "relation_to_label", "repo_id", "file",
-          "line", "definition_only", "symbol", "resolution"] evidenceValues)
+          "line", "definition_only", "symbol", "resolution", "decl_id"] evidenceValues)
   ]
   writeSqlMigrations outputDirectory migrations declarationMigrationAllowlist
 
