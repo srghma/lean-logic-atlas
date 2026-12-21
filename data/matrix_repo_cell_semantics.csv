@@ -18,7 +18,7 @@ BTL (Tense),cslib,verified,
 CLL (cslib),Foundation,removed,"Removed in PR #855 (July 2026): first-order LL, GoI, coherence spaces"
 CLL (cslib),Foundation-pre-855,verified,First-order classical linear logic (removed in PR #855).
 CLL (cslib),cslib,partial,CutElimination.lean has TODOs; FOL quantifiers are TODO
-CLL (cslib),unity-of-logic,verified,CLL.Formula and polarized sequent calculus CLL.LLK.
+CLL (cslib),unity-of-logic,verified,CLL.Formula and sequent calculus CLL.LLK.
 CLL⁻ (CLC),unity-of-logic,verified,CLLneg.Formula and calculus CLLneg.CLC.
 CPC / LK,CSwL,pedagogical,Educational Portuguese Verso chapter
 CPC / LK,Foundation,verified,

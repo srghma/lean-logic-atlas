@@ -211,7 +211,7 @@ INSERT INTO matrix_repo_cell_semantics (logic_label, repo_id, status, note) VALU
 ('Sea Battle', 'CSwL', 'pedagogical', 'Pedagogical Verso chapter CSwL/SeaBattle.lean (Batalha Naval).'),
 ('BTL (Tense)', 'cslib', 'verified', NULL),
 ('CLL (cslib)', 'Foundation', 'removed', 'Removed in PR #855 (July 2026): first-order LL, GoI, coherence spaces'),
-('CLL (cslib)', 'unity-of-logic', 'verified', 'CLL.Formula and polarized sequent calculus CLL.LLK.'),
+('CLL (cslib)', 'unity-of-logic', 'verified', 'CLL.Formula and sequent calculus CLL.LLK.'),
 ('CLL (cslib)', 'Foundation-pre-855', 'verified', 'First-order classical linear logic (removed in PR #855).'),
 ('CLL (cslib)', 'cslib', 'partial', 'CutElimination.lean has TODOs; FOL quantifiers are TODO'),
 ('Hoare logic', 'cslib-frontier', 'verified', NULL),

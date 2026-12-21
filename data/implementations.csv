@@ -266,3 +266,12 @@ L,cslib-frontier,Cslib.Complexity.L,,,verified,,auto
 NL,cslib-frontier,Cslib.Complexity.NL,,,verified,,auto
 PH,cslib-frontier,Cslib.Complexity.PH,,,verified,,auto
 PSPACE,cslib-frontier,Cslib.Complexity.PSPACE,,,verified,,auto
+CLL (cslib),Foundation-pre-855,LO.FirstOrder.LinearLogic.Formula,,,verified,,auto
+CLL (cslib),unity-of-logic,CLL.LLK,,,verified,,auto
+K,Foundation,FFL.ProvabilityLogic.Logic.normalOf,,,partial,,auto
+K,alc,Cslib.Logic.DL.Interpretation.toModal,,,verified,,auto
+K,cslib-frontier,Cslib.Logic.IntuitionisticHeytingAndKripke.S4Provable,,,partial,,auto
+K3 (algebra),cslib-frontier,Cslib.Logic.Paraconsistent.LogicalMatrix.truthValue,,,verified,,auto
+K3 (algebra),manyvalued,Cslib.Logic.Kleene.Value.and,,,verified,,auto
+MLL (cslib),Foundation-pre-855,LO.Propositional.LinearLogic.Multiplicative.Formula,,,verified,,auto
+SOL (Foundation),cslib-frontier,Cslib.Logic.SO.BoundedFormula,,,verified,,auto
