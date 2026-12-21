@@ -103,6 +103,8 @@ CREATE TABLE logics (
     no_lean_implementation IS NULL OR no_lean_implementation IN (0, 1)
   ),
   notes TEXT,
+  description TEXT NOT NULL,
+  differences TEXT NOT NULL,
   CHECK (
     (g1_applicable IS NULL AND g1_status IS NULL)
     OR (g1_applicable IS NOT NULL AND g1_status = 'lean-verified')
@@ -116,44 +118,10 @@ CREATE TABLE logics (
   CHECK (
     label = trim(label, char(9,10,11,12,13,32))
     AND subtitle = trim(subtitle, char(9,10,11,12,13,32))
-  ),
-  CHECK (notes IS NULL OR notes = trim(notes, char(9,10,11,12,13,32)))
-) STRICT, WITHOUT ROWID;
-
-CREATE TABLE matrix_logics (
-  id TEXT NOT NULL PRIMARY KEY CHECK (length(id) > 0),
-  short_name TEXT NOT NULL CHECK (length(short_name) > 0),
-  full_name TEXT NOT NULL CHECK (length(full_name) > 0),
-  family_id TEXT NOT NULL REFERENCES categories(id),
-  description TEXT NOT NULL,
-  differences TEXT NOT NULL,
-  logic_mapping_status TEXT NOT NULL CHECK (logic_mapping_status IN ('mapped', 'excluded')),
-  UNIQUE (short_name),
-  CHECK (
-    id NOT GLOB '*[^ -~]*' AND id = lower(id) AND instr(id, ' ') = 0
-    AND id = trim(id, char(9,10,11,12,13,32))
-  ),
-  CHECK (
-    short_name = trim(short_name, char(9,10,11,12,13,32))
-    AND full_name = trim(full_name, char(9,10,11,12,13,32))
     AND description = trim(description, char(9,10,11,12,13,32))
     AND differences = trim(differences, char(9,10,11,12,13,32))
-  )
-) STRICT, WITHOUT ROWID;
-
--- Explicit many-to-many coverage between matrix rows and catalog logic nodes.
--- This replaces the legacy hardcoded ID mapping in the TypeScript UI validator.
-CREATE TABLE matrix_logic_nodes (
-  matrix_id TEXT NOT NULL REFERENCES matrix_logics(id) ON DELETE CASCADE,
-  logic_label TEXT NOT NULL REFERENCES logics(label)
-    ON UPDATE CASCADE ON DELETE CASCADE,
-  PRIMARY KEY (matrix_id, logic_label),
-  CHECK (
-    matrix_id NOT GLOB '*[^ -~]*' AND matrix_id = lower(matrix_id)
-    AND instr(matrix_id, ' ') = 0
-    AND matrix_id = trim(matrix_id, char(9,10,11,12,13,32))
   ),
-  CHECK (logic_label = trim(logic_label, char(9,10,11,12,13,32)))
+  CHECK (notes IS NULL OR notes = trim(notes, char(9,10,11,12,13,32)))
 ) STRICT, WITHOUT ROWID;
 
 -- One row per source declaration. The view derives both qualified and short names.
@@ -229,17 +197,15 @@ CREATE TABLE implementations (
 
 -- Human status/note overrides. Presence is deliberately not stored here.
 CREATE TABLE matrix_repo_cell_semantics (
-  logic_id TEXT NOT NULL REFERENCES matrix_logics(id) ON DELETE CASCADE,
+  logic_label TEXT NOT NULL REFERENCES logics(label)
+    ON UPDATE CASCADE ON DELETE CASCADE,
   repo_id TEXT NOT NULL REFERENCES repos(id) ON DELETE CASCADE,
   status TEXT CHECK (status IS NULL OR status IN (
     'complete', 'partial', 'todo', 'removed', 'pedagogical'
   )),
   note TEXT,
-  PRIMARY KEY (logic_id, repo_id),
-  CHECK (
-    logic_id NOT GLOB '*[^ -~]*' AND logic_id = lower(logic_id) AND instr(logic_id, ' ') = 0
-    AND logic_id = trim(logic_id, char(9,10,11,12,13,32))
-  ),
+  PRIMARY KEY (logic_label, repo_id),
+  CHECK (logic_label = trim(logic_label, char(9,10,11,12,13,32))),
   CHECK (
     repo_id NOT GLOB '*[^ -~]*' AND instr(repo_id, ' ') = 0
     AND repo_id = trim(repo_id, char(9,10,11,12,13,32))
@@ -247,30 +213,11 @@ CREATE TABLE matrix_repo_cell_semantics (
   CHECK (note IS NULL OR note = trim(note, char(9,10,11,12,13,32)))
 ) STRICT, WITHOUT ROWID;
 
--- Human repository directory paths. Matrix presence is derived by the server
--- from these rows and matrix_repo_cell_semantics.
-CREATE TABLE matrix_repo_dirs (
-  logic_id TEXT NOT NULL,
-  repo_id TEXT NOT NULL,
-  path TEXT NOT NULL CHECK (length(path) > 0),
-  PRIMARY KEY (logic_id, repo_id, path),
-  FOREIGN KEY (logic_id) REFERENCES matrix_logics(id) ON DELETE CASCADE,
-  FOREIGN KEY (repo_id) REFERENCES repos(id) ON DELETE CASCADE,
-  CHECK (
-    logic_id NOT GLOB '*[^ -~]*' AND logic_id = lower(logic_id) AND instr(logic_id, ' ') = 0
-    AND logic_id = trim(logic_id, char(9,10,11,12,13,32))
-  ),
-  CHECK (
-    repo_id NOT GLOB '*[^ -~]*' AND instr(repo_id, ' ') = 0
-    AND repo_id = trim(repo_id, char(9,10,11,12,13,32))
-  ),
-  CHECK (path = trim(path, char(9,10,11,12,13,32)))
-) STRICT, WITHOUT ROWID;
-
 -- Human grammar metadata. Lean resolves automatic declaration rows;
 -- doc, comment-block, and kind-drift rows retain explicit overrides.
 CREATE TABLE grammars (
-  logic_id TEXT NOT NULL,
+  logic_label TEXT NOT NULL REFERENCES logics(label)
+    ON UPDATE CASCADE ON DELETE CASCADE,
   repo_id TEXT NOT NULL,
   label TEXT NOT NULL CHECK (length(label) > 0),
   symbol TEXT NOT NULL CHECK (length(symbol) > 0),
@@ -292,14 +239,10 @@ CREATE TABLE grammars (
     (resolution = 'auto' AND declaration_symbol IS NOT NULL AND length(declaration_symbol) > 0)
     OR (resolution <> 'auto' AND declaration_symbol IS NULL)
   ),
-  PRIMARY KEY (logic_id, repo_id, file, line, label, symbol),
-  FOREIGN KEY (logic_id) REFERENCES matrix_logics(id) ON DELETE CASCADE,
+  PRIMARY KEY (logic_label, repo_id, file, line, label, symbol),
   FOREIGN KEY (repo_id) REFERENCES repos(id) ON DELETE CASCADE,
   FOREIGN KEY (repo_id, file) REFERENCES repo_files(repo_id, path) ON DELETE CASCADE,
-  CHECK (
-    logic_id NOT GLOB '*[^ -~]*' AND logic_id = lower(logic_id) AND instr(logic_id, ' ') = 0
-    AND logic_id = trim(logic_id, char(9,10,11,12,13,32))
-  ),
+  CHECK (logic_label = trim(logic_label, char(9,10,11,12,13,32))),
   CHECK (
     repo_id NOT GLOB '*[^ -~]*' AND instr(repo_id, ' ') = 0
     AND repo_id = trim(repo_id, char(9,10,11,12,13,32))

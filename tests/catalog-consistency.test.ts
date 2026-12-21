@@ -70,8 +70,8 @@ describe('catalog consistency', () => {
 		]);
 	});
 
-	test('pre-855 classical FOL is represented in both the matrix and catalog', () => {
-		const row = infoData.logics.find((logic) => logic.id === 'fol-classical');
+	test('pre-855 classical FOL is represented in both the info payload and catalog', () => {
+		const row = infoData.logics.find((logic) => logic.id === 'FOL (Classical)');
 		const node = catalog.nodes.find((candidate) => candidate.label === 'FOL (Classical)');
 		expect(row?.repos['Foundation-pre-855'].present).toBe(true);
 		expect(

@@ -194,7 +194,7 @@ def writeBibliographyMigrations (inputDirectory outputDirectory : System.FilePat
   return (works.size, references.size)
 
 structure GrammarSemanticsRow where
-  logicId : String
+  logicLabel : String
   repoId : String
   label : String
   symbol : String
@@ -228,7 +228,7 @@ def checkPositiveLine (line : Option Nat) : Except String Unit :=
   | _ => return ()
 
 def grammarSemanticsCsvRow (row : Array String) : Except String GrammarSemanticsRow := do
-  let logicId ← csvCell row 0 "logic_id"
+  let logicLabel ← csvCell row 0 "logic_label"
   let repoId ← csvCell row 1 "repo_id"
   let label ← csvCell row 2 "label"
   let symbol ← csvCell row 3 "symbol"
@@ -239,7 +239,7 @@ def grammarSemanticsCsvRow (row : Array String) : Except String GrammarSemantics
   let gist ← csvCell row 8 "gist"
   let status ← csvOptionalStringCell row 9 "status"
   let resolution ← csvCell row 10 "resolution"
-  if logicId.isEmpty || repoId.isEmpty || label.isEmpty || symbol.isEmpty then
+  if logicLabel.isEmpty || repoId.isEmpty || label.isEmpty || symbol.isEmpty then
     throw "grammar identity fields cannot be empty"
   if !grammarResolutions.contains resolution then throw s!"unknown grammar resolution: {resolution}"
   checkPositiveLine line
@@ -249,7 +249,7 @@ def grammarSemanticsCsvRow (row : Array String) : Except String GrammarSemantics
   else if declarationSymbol.isSome || kind.isNone || file.isNone || line.isNone then
     throw "grammar overrides require kind, file, and line and no declaration_symbol"
   return {
-    logicId := logicId
+    logicLabel := logicLabel
     repoId := repoId
     label := label
     symbol := symbol
@@ -295,7 +295,7 @@ def implementationSemanticsCsvRow (row : Array String) : Except String Implement
 def readGrammarSemantics (directory : System.FilePath) : IO (Array GrammarSemanticsRow) := do
   let path := directory / "grammars.csv"
   let values ← readCsvTable path
-    ["logic_id", "repo_id", "label", "symbol", "declaration_symbol", "kind", "file", "line", "gist", "status", "resolution"]
+    ["logic_label", "repo_id", "label", "symbol", "declaration_symbol", "kind", "file", "line", "gist", "status", "resolution"]
   let mut rows := #[]
   for value in values do
     match grammarSemanticsCsvRow value with

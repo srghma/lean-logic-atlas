@@ -12,7 +12,7 @@ import { buildZooPayloadFromCatalog } from '../src/lib/utils/zoo-payload';
 import { sqlitePayload } from './sqlite-fixture';
 
 const payload = sqlitePayload();
-const { catalog, treeData, infoData, zooData, matrixCoverage } = payload;
+const { catalog, treeData, infoData, zooData } = payload;
 
 describe('Logic Catalog', () => {
 	test('has unique natural node keys and relation ids', () => {
@@ -228,7 +228,7 @@ describe('Catalog content invariants', () => {
 describe('Cross-file validation', () => {
 	test('real SQLite data passes all cross-file checks', () => {
 		expect(() =>
-			validateAllCrossFile(treeData, infoData, zooData, matrixCoverage, true)
+			validateAllCrossFile(treeData, infoData, zooData, true)
 		).not.toThrow();
 	});
 

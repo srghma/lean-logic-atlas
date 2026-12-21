@@ -71,7 +71,7 @@
 				if (!cell) return [];
 				return [
 					cell.note ?? '',
-					...cell.dirs,
+					...cell.files.map((f) => f.relPath),
 					...cell.grammars.flatMap((g) => [g.label, g.symbol, g.file, g.gist])
 				];
 			}).join(' ')

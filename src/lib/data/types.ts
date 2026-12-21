@@ -97,7 +97,7 @@ export interface GrammarLink {
 
 export interface RepoLogicCell {
 	present: boolean;
-	dirs: string[];
+	files: FileEntry[];
 	status?: ImplStatus;
 	note?: string;
 	grammars: GrammarLink[];

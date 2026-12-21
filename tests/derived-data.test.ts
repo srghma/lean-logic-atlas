@@ -4,16 +4,24 @@ import { REPO_IDS } from '../src/lib/data/types';
 import { Database } from '../src/lib/server/sqlite-database';
 import { buildSqliteWebPayload } from '../src/lib/server/sqlite-web-payload';
 
-type DirRow = { logic_id: string; repo_id: string; path: string };
 type CellSemanticRow = {
-	logic_id: string;
+	logic_label: string;
 	repo_id: string;
 	status: string | null;
 	note: string | null;
 };
+type ImplementationRow = {
+	logic_label: string;
+	repo_id: string;
+	file: string;
+};
+type RepoFileRow = {
+	repo_id: string;
+	path: string;
+};
 
 describe('config- and directory-derived data', () => {
-	it('derives matrix presence in the server without losing overrides', () => {
+	it('derives cell presence, status, and files in the server without losing overrides', () => {
 		const db = new Database(resolve('.catalogue/catalogue.db'), { readonly: true });
 		try {
 			const families = db
@@ -30,28 +38,40 @@ describe('config- and directory-derived data', () => {
 			]);
 
 			const payload = buildSqliteWebPayload(db, 'test');
-			const dirs = new Map<string, string[]>();
-			for (const row of db.query('SELECT * FROM matrix_repo_dirs').all() as DirRow[]) {
-				const key = JSON.stringify([row.logic_id, row.repo_id]);
-				dirs.set(key, [...(dirs.get(key) ?? []), row.path]);
-			}
 			const semantics = new Map<string, CellSemanticRow>();
 			for (const row of db
 				.query('SELECT * FROM matrix_repo_cell_semantics')
 				.all() as CellSemanticRow[]) {
-				semantics.set(JSON.stringify([row.logic_id, row.repo_id]), row);
+				semantics.set(JSON.stringify([row.logic_label, row.repo_id]), row);
 			}
+			const implFiles = new Map<string, Set<string>>();
+			for (const row of db
+				.query('SELECT logic_label, repo_id, file FROM implementations')
+				.all() as ImplementationRow[]) {
+				const key = JSON.stringify([row.logic_label, row.repo_id]);
+				implFiles.set(key, new Set([...(implFiles.get(key) ?? []), row.file]));
+			}
+			const knownFiles = new Set(
+				(
+					db.query('SELECT repo_id, path FROM repo_files').all() as RepoFileRow[]
+				).map((row) => JSON.stringify([row.repo_id, row.path]))
+			);
 
 			for (const logic of payload.infoData.logics) {
 				for (const repoId of REPO_IDS) {
 					const key = JSON.stringify([logic.id, repoId]);
-					const expectedDirs = dirs.get(key) ?? [];
 					const cell = logic.repos[repoId];
-					expect(cell.present).toBe(expectedDirs.length > 0);
-					expect(cell.dirs).toEqual(expectedDirs);
 					const semantic = semantics.get(key);
-					expect(cell.status ?? null).toBe(semantic?.status ?? null);
-					expect(cell.note ?? null).toBe(semantic?.note ?? null);
+					const files = implFiles.get(key) ?? new Set<string>();
+					expect(cell.present).toBe(files.size > 0 || semantic !== undefined);
+					if (semantic) {
+						expect(cell.status ?? null).toBe(semantic.status);
+						expect(cell.note ?? null).toBe(semantic.note);
+					}
+					const expectedFiles = [...files]
+						.filter((file) => knownFiles.has(JSON.stringify([repoId, file])))
+						.sort();
+					expect(cell.files.map((file) => file.relPath).sort()).toEqual(expectedFiles);
 				}
 			}
 		} finally {

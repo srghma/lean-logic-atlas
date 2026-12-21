@@ -64,38 +64,20 @@ def parseLogicsRow (row : Array String) : Except String (Array String) := do
   let g2Status ← sqlOptionalTextCell row 9 "g2_status"
   let noLeanImplementation ← sqlOptionalNatCell row 10 "no_lean_implementation"
   let notes ← sqlOptionalTextCell row 11 "notes"
+  let description ← sqlTextCell row 12 "description"
+  let differences ← sqlTextCell row 13 "differences"
   return #[
     label, subtitle, kind, language, familyId, essentiallyUndecidable,
-    g1Applicable, g1Status, g2Applicable, g2Status, noLeanImplementation, notes
+    g1Applicable, g1Status, g2Applicable, g2Status, noLeanImplementation, notes,
+    description, differences
   ]
 
-def parseMatrixLogicsRow (row : Array String) : Except String (Array String) := do
-  let id ← sqlTextCell row 0 "id"
-  let shortName ← sqlTextCell row 1 "short_name"
-  let fullName ← sqlTextCell row 2 "full_name"
-  let familyId ← sqlTextCell row 3 "family_id"
-  let description ← sqlTextCell row 4 "description"
-  let differences ← sqlTextCell row 5 "differences"
-  let mappingStatus ← sqlTextCell row 6 "logic_mapping_status"
-  return #[id, shortName, fullName, familyId, description, differences, mappingStatus]
-
-def parseMatrixRepoDirsRow (row : Array String) : Except String (Array String) := do
-  let logicId ← sqlTextCell row 0 "logic_id"
-  let repoId ← sqlTextCell row 1 "repo_id"
-  let path ← sqlTextCell row 2 "path"
-  return #[logicId, repoId, path]
-
 def parseMatrixRepoCellSemanticsRow (row : Array String) : Except String (Array String) := do
-  let logicId ← sqlTextCell row 0 "logic_id"
+  let logicLabel ← sqlTextCell row 0 "logic_label"
   let repoId ← sqlTextCell row 1 "repo_id"
   let status ← sqlOptionalTextCell row 2 "status"
   let note ← sqlOptionalTextCell row 3 "note"
-  return #[logicId, repoId, status, note]
-
-def parseMatrixLogicNodesRow (row : Array String) : Except String (Array String) := do
-  let matrixId ← sqlTextCell row 0 "matrix_id"
-  let logicLabel ← sqlTextCell row 1 "logic_label"
-  return #[matrixId, logicLabel]
+  return #[logicLabel, repoId, status, note]
 
 def parseRelationsRow (row : Array String) : Except String (Array String) := do
   let kind ← sqlTextCell row 0 "kind"
@@ -121,25 +103,18 @@ def writeDirectHumanMigration (inputDirectory outputDirectory : System.FilePath)
     ["id", "label", "description", "cluster_id"] parseCategoriesRow
   let logicsSql ← csvInsertSql inputDirectory "logics"
     ["label", "subtitle", "kind", "language", "family_id", "essentially_undecidable",
-      "g1_applicable", "g1_status", "g2_applicable", "g2_status", "no_lean_implementation", "notes"]
+      "g1_applicable", "g1_status", "g2_applicable", "g2_status", "no_lean_implementation", "notes",
+      "description", "differences"]
     parseLogicsRow
-  let matrixLogicsSql ← csvInsertSql inputDirectory "matrix_logics"
-    ["id", "short_name", "full_name", "family_id", "description", "differences",
-      "logic_mapping_status"] parseMatrixLogicsRow
-  let matrixRepoDirsSql ← csvInsertSql inputDirectory "matrix_repo_dirs"
-    ["logic_id", "repo_id", "path"] parseMatrixRepoDirsRow
   let matrixCellSemanticsSql ← csvInsertSql inputDirectory "matrix_repo_cell_semantics"
-    ["logic_id", "repo_id", "status", "note"] parseMatrixRepoCellSemanticsRow
-  let matrixLogicNodesSql ← csvInsertSql inputDirectory "matrix_logic_nodes"
-    ["matrix_id", "logic_label"] parseMatrixLogicNodesRow
+    ["logic_label", "repo_id", "status", "note"] parseMatrixRepoCellSemanticsRow
   let worksSql ← worksInsertSql inputDirectory
   let relationsSql ← csvInsertSql inputDirectory "relations"
     ["kind", "status", "note", "from_label", "to_label", "strict", "strict_status"]
     parseRelationsRow
   let migration := sqlMigration "020-generated-human.sql" enhancementHeader
     (String.intercalate "\n"
-      [categoriesSql, logicsSql, matrixLogicsSql, matrixRepoDirsSql,
-        matrixCellSemanticsSql, matrixLogicNodesSql, worksSql, relationsSql] ++ "\n")
+      [categoriesSql, logicsSql, matrixCellSemanticsSql, worksSql, relationsSql] ++ "\n")
   writeSqlMigrations outputDirectory #[migration] humanMigrationAllowlist
 
 def grammarRequest (row : GrammarSemanticsRow) : DeclarationRequest :=
@@ -204,12 +179,12 @@ def resolvedGrammarRow (scans : Array RepoScan) (row : GrammarSemanticsRow) :
     let fileText ← optionTextOrError file "missing grammar file for override"
     let lineNumber ← optionNatOrError line "missing grammar line for override"
     verifyOverrideReference scans row.repoId fileText lineNumber
-      s!"grammar override {row.logicId}/{row.repoId}"
+      s!"grammar override {row.logicLabel}/{row.repoId}"
   let kindText ← optionTextOrError kind "missing grammar kind"
   let fileText ← optionTextOrError file "missing grammar file"
   let lineNumber ← optionNatOrError line "missing grammar line"
   return #[
-    sqlQuote row.logicId, sqlQuote row.repoId, sqlQuote row.label, sqlQuote row.symbol,
+    sqlQuote row.logicLabel, sqlQuote row.repoId, sqlQuote row.label, sqlQuote row.symbol,
     optionalTextSql row.declarationSymbol, sqlQuote kindText, sqlQuote fileText,
     toString lineNumber, sqlQuote row.gist, optionalTextSql row.status, sqlQuote row.resolution
   ]
@@ -270,7 +245,7 @@ def optionalNatKey (value : Option Nat) : String :=
 
 def grammarSortKey (row : GrammarSemanticsRow) : String :=
   csvSortKey #[
-    row.logicId, row.repoId, row.label, row.symbol, optionalStringKey row.declarationSymbol,
+    row.logicLabel, row.repoId, row.label, row.symbol, optionalStringKey row.declarationSymbol,
     optionalStringKey row.kind, optionalStringKey row.file, optionalNatKey row.line,
     row.gist, optionalStringKey row.status, row.resolution
   ]
@@ -314,7 +289,7 @@ def writeResolvedDeclarationMigrations (scans : Array RepoScan)
   let migrations := #[
     sqlMigration "041-generated-grammars.sql" enhancementHeader
       (resolvedInsertSql "grammars"
-        ["logic_id", "repo_id", "label", "symbol", "declaration_symbol", "kind", "file",
+        ["logic_label", "repo_id", "label", "symbol", "declaration_symbol", "kind", "file",
           "line", "gist", "status", "resolution"] grammarValues),
     sqlMigration "042-generated-implementations.sql" enhancementHeader
       (resolvedInsertSql "implementations"

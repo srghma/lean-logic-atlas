@@ -86,7 +86,7 @@ const schemas = type.scope({
 	},
 	RepoLogicCell: {
 		present: 'boolean',
-		dirs: 'string[]',
+		files: 'FileEntry[]',
 		'status?': 'ImplStatus',
 		'note?': 'string',
 		grammars: 'GrammarLink[]'

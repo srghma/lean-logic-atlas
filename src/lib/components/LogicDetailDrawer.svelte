@@ -6,7 +6,6 @@
 		buildFileHref,
 		buildGrammarHref,
 		checkGrammarSync,
-		findFilesInDirs,
 		REPO_LABELS,
 		handleLocalLinkClick
 	} from '#lib/utils/links';
@@ -49,17 +48,19 @@
 
 			<!-- Body -->
 			<div class="flex-1 space-y-6 overflow-y-auto p-6">
-				<div class="rounded-xl border border-violet-800/40 bg-violet-950/20 p-4">
-					<h3 class="text-xs font-semibold tracking-wider text-violet-300 uppercase">
-						Cross-Repository Comparison & Architectural Differences
-					</h3>
-					<p class="mt-1.5 text-sm leading-relaxed text-zinc-200">{logic.differences}</p>
-				</div>
+				{#if logic.differences}
+					<div class="rounded-xl border border-violet-800/40 bg-violet-950/20 p-4">
+						<h3 class="text-xs font-semibold tracking-wider text-violet-300 uppercase">
+							Cross-Repository Comparison & Architectural Differences
+						</h3>
+						<p class="mt-1.5 text-sm leading-relaxed text-zinc-200">{logic.differences}</p>
+					</div>
+				{/if}
 
 				{#each REPO_ORDER as repoId (repoId)}
 					{@const cell = logic.repos[repoId]}
 					{@const repo = treeData.repos[repoId]}
-					{@const dirFiles = findFilesInDirs(repo, cell?.dirs ?? [])}
+					{@const cellFiles = cell?.files ?? []}
 					<section
 						class="rounded-xl border p-4 {focusRepo === repoId
 							? 'border-indigo-500 bg-zinc-900/80'
@@ -136,18 +137,18 @@
 							</div>
 						{/if}
 
-						{#if dirFiles.length > 0}
+						{#if cellFiles.length > 0}
 							<details class="mt-3">
 								<summary
 									class="flex cursor-pointer items-center gap-1.5 text-xs text-zinc-400 hover:text-zinc-200"
 								>
 									<FolderOpen class="h-3.5 w-3.5" />
-									Scanned logic files in {cell?.dirs.join(', ')} ({dirFiles.length} indexed)
+									Implementation files ({cellFiles.length} indexed)
 								</summary>
 								<div
 									class="mt-2 max-h-48 space-y-1 overflow-y-auto rounded-lg border border-zinc-800 bg-zinc-950 p-2"
 								>
-									{#each dirFiles as f (f.relPath)}
+									{#each cellFiles as f (f.relPath)}
 										<div class="flex items-center justify-between gap-2 px-1.5 py-0.5 text-xs">
 											<a
 												href={buildFileHref(repo, f.relPath, f.decls[0]?.line ?? 1, linkMode)}

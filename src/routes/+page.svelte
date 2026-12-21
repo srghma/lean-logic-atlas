@@ -28,7 +28,7 @@
 		const treeData = schemaModule.ScannedProjectsPayload.assert(data.treeData);
 		const infoData = schemaModule.LogicInfoPayload.assert(data.infoData);
 		const zooData = schemaModule.LogicZooPayload.assert(data.zooData);
-		validateAllCrossFile(treeData, infoData, zooData, data.matrixCoverage, true);
+		validateAllCrossFile(treeData, infoData, zooData, true);
 		return { treeData, infoData, zooData, catalog: data.catalog };
 	});
 	const treeData = $derived(payload.treeData);

@@ -3,8 +3,6 @@ import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { Database } from '../src/lib/server/sqlite-database';
 
-type MatrixRepoDir = { logic_id: string; repo_id: string; path: string };
-type MatrixLogicNode = { matrix_id: string; logic_label: string };
 type Work = { id: number; author: string; work: string; year: number };
 type ReferencePart = { work_id?: number | null; text?: string | null };
 type RelationReference = {
@@ -120,7 +118,9 @@ describe('human CSV/JSONL generated projections', () => {
 				'g2_applicable',
 				'g2_status',
 				'no_lean_implementation',
-				'notes'
+				'notes',
+				'description',
+				'differences'
 			],
 			convert: (row) => ({
 				label: row.label,
@@ -134,29 +134,17 @@ describe('human CSV/JSONL generated projections', () => {
 				g2_applicable: nullableNumber(row.g2_applicable),
 				g2_status: nullableText(row.g2_status),
 				no_lean_implementation: nullableNumber(row.no_lean_implementation),
-				notes: nullableText(row.notes)
+				notes: nullableText(row.notes),
+				description: row.description,
+				differences: row.differences
 			})
-		},
-		{
-			file: 'matrix_logics.csv',
-			table: 'matrix_logics',
-			keys: [
-				'id',
-				'short_name',
-				'full_name',
-				'family_id',
-				'description',
-				'differences',
-				'logic_mapping_status'
-			],
-			convert: (row) => ({ ...row })
 		},
 		{
 			file: 'matrix_repo_cell_semantics.csv',
 			table: 'matrix_repo_cell_semantics',
-			keys: ['logic_id', 'repo_id', 'status', 'note'],
+			keys: ['logic_label', 'repo_id', 'status', 'note'],
 			convert: (row) => ({
-				logic_id: row.logic_id,
+				logic_label: row.logic_label,
 				repo_id: row.repo_id,
 				status: nullableText(row.status),
 				note: nullableText(row.note)
@@ -192,35 +180,6 @@ describe('human CSV/JSONL generated projections', () => {
 			}
 		});
 	}
-
-	it('round-trips matrix directories and logic nodes through SQLite', () => {
-		const db = new Database(resolve('.catalogue/catalogue.db'), { readonly: true });
-		try {
-			const directories = readCsv('data/matrix_repo_dirs.csv').map((row) => ({
-				logic_id: row.logic_id,
-				repo_id: row.repo_id,
-				path: row.path
-			}));
-			const nodes = readCsv('data/matrix_logic_nodes.csv').map((row) => ({
-				matrix_id: row.matrix_id,
-				logic_label: row.logic_label
-			}));
-			const databaseDirectories = db
-				.query(
-					'SELECT logic_id, repo_id, path FROM matrix_repo_dirs ORDER BY logic_id, repo_id, path'
-				)
-				.all() as MatrixRepoDir[];
-			const databaseNodes = db
-				.query(
-					'SELECT matrix_id, logic_label FROM matrix_logic_nodes ORDER BY matrix_id, logic_label'
-				)
-				.all() as MatrixLogicNode[];
-			expect(databaseDirectories).toEqual(directories);
-			expect(databaseNodes).toEqual(nodes);
-		} finally {
-			db.close();
-		}
-	});
 
 	it('round-trips works, citations, and ordered reference parts', () => {
 		const db = new Database(resolve('.catalogue/catalogue.db'), { readonly: true });
@@ -330,7 +289,7 @@ describe('human CSV/JSONL generated projections', () => {
 					? resolveDeclaration(row.repo_id, row.declaration_symbol, row.file)
 					: undefined;
 				return {
-					logic_id: row.logic_id,
+					logic_label: row.logic_label,
 					repo_id: row.repo_id,
 					label: row.label,
 					symbol: row.symbol,
@@ -344,7 +303,7 @@ describe('human CSV/JSONL generated projections', () => {
 				};
 			});
 			const grammarSemanticKeys = [
-				'logic_id',
+				'logic_label',
 				'repo_id',
 				'label',
 				'symbol',
@@ -358,7 +317,7 @@ describe('human CSV/JSONL generated projections', () => {
 			];
 			const actualGrammarSemantics = db
 				.query(
-					'SELECT logic_id, repo_id, label, symbol, declaration_symbol, kind, file, line, gist, status, resolution FROM grammars'
+					'SELECT logic_label, repo_id, label, symbol, declaration_symbol, kind, file, line, gist, status, resolution FROM grammars'
 				)
 				.all() as Record<string, unknown>[];
 			expect(project(actualGrammarSemantics, grammarSemanticKeys)).toEqual(
@@ -366,7 +325,7 @@ describe('human CSV/JSONL generated projections', () => {
 			);
 
 			const grammarKeys = [
-				'logic_id',
+				'logic_label',
 				'repo_id',
 				'label',
 				'symbol',
@@ -377,7 +336,7 @@ describe('human CSV/JSONL generated projections', () => {
 				'status'
 			];
 			const expectedGrammars = expectedGrammarSemantics.map((row) => ({
-				logic_id: row.logic_id,
+				logic_label: row.logic_label,
 				repo_id: row.repo_id,
 				label: row.label,
 				symbol: row.symbol,
@@ -389,7 +348,7 @@ describe('human CSV/JSONL generated projections', () => {
 			}));
 			const actualGrammars = db
 				.query(
-					'SELECT logic_id, repo_id, label, symbol, kind, file, line, gist, status FROM grammars'
+					'SELECT logic_label, repo_id, label, symbol, kind, file, line, gist, status FROM grammars'
 				)
 				.all() as Record<string, unknown>[];
 			expect(project(actualGrammars, grammarKeys)).toEqual(project(expectedGrammars, grammarKeys));

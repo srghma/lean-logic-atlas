@@ -27,17 +27,11 @@ import { readSqliteExport } from './sqlite-catalogue';
 type DbRow = Record<string, string | number | null>;
 type SqlParam = string | number | null;
 
-export interface MatrixCoveragePayload {
-	nodes: Record<string, readonly string[]>;
-	exclusions: string[];
-}
-
 export interface SqliteWebPayload {
 	treeData: ScannedProjectsPayload;
 	infoData: LogicInfoPayload;
 	zooData: LogicZooPayload;
 	catalog: LogicCatalog;
-	matrixCoverage: MatrixCoveragePayload;
 }
 
 function rows(db: Database, sql: string, params: SqlParam[] = []): DbRow[] {
@@ -69,6 +63,10 @@ function enumText<T extends string>(row: DbRow, key: string): T {
 
 function rowKey(logicId: string, repoId: RepoId): string {
 	return `${logicId}\u0000${repoId}`;
+}
+
+function fileKey(repoId: RepoId, path: string): string {
+	return `${repoId}\u0000${path}`;
 }
 
 function declarationHits(rows: DbRow[]): DeclHit[] {
@@ -238,77 +236,126 @@ function buildInfoData(db: Database, updatedAt: string): LogicInfoPayload {
 		label: text(row, 'label'),
 		description: text(row, 'description')
 	}));
-	const dirRows = rows(db, 'SELECT * FROM matrix_repo_dirs ORDER BY logic_id, repo_id, path');
+	// Cell overrides and grammar links are keyed by logic label + repo.
 	const cellSemanticRows = rows(
 		db,
-		'SELECT * FROM matrix_repo_cell_semantics ORDER BY logic_id, repo_id'
+		'SELECT * FROM matrix_repo_cell_semantics ORDER BY logic_label, repo_id'
 	);
 	const grammarRows = rows(
 		db,
-		'SELECT * FROM grammars ORDER BY logic_id, repo_id, file, line, label, symbol'
+		'SELECT * FROM grammars ORDER BY logic_label, repo_id, file, line, label, symbol'
 	);
-	const dirs = new Map<string, string[]>();
+	const implementationRows = rows(
+		db,
+		'SELECT * FROM implementations ORDER BY logic_label, repo_id, file, line'
+	);
 	const cellSemantics = new Map<string, DbRow>();
 	const grammars = new Map<string, GrammarLink[]>();
-	for (const row of dirRows) {
-		const key = rowKey(text(row, 'logic_id'), enumText<RepoId>(row, 'repo_id'));
-		dirs.set(key, [...(dirs.get(key) ?? []), text(row, 'path')]);
-	}
+	const implementationsByLabelRepo = new Map<string, DbRow[]>();
 	for (const row of cellSemanticRows) {
-		const key = rowKey(text(row, 'logic_id'), enumText<RepoId>(row, 'repo_id'));
+		const key = rowKey(text(row, 'logic_label'), enumText<RepoId>(row, 'repo_id'));
 		cellSemantics.set(key, row);
 	}
 	for (const row of grammarRows) {
-		const key = rowKey(text(row, 'logic_id'), enumText<RepoId>(row, 'repo_id'));
+		const key = rowKey(text(row, 'logic_label'), enumText<RepoId>(row, 'repo_id'));
 		grammars.set(key, [...(grammars.get(key) ?? []), grammarFromRow(row)]);
 	}
-	const logics: LogicFamilyInfo[] = rows(db, 'SELECT * FROM matrix_logics').map((row) => {
-		const id = text(row, 'id');
-		const repos = {} as Record<RepoId, RepoLogicCell>;
-		for (const repoId of REPO_IDS) {
-			const key = rowKey(id, repoId);
-			const cellDirs = dirs.get(key) ?? [];
-			const cellSemantic = cellSemantics.get(key);
-			const status = cellSemantic ? optionalText(cellSemantic, 'status') : undefined;
-			const note = cellSemantic ? optionalText(cellSemantic, 'note') : undefined;
-			repos[repoId] = {
-				present: cellDirs.length > 0,
-				dirs: cellDirs,
-				...(status === undefined ? {} : { status: status as ImplStatus }),
-				...(note === undefined ? {} : { note }),
-				grammars: grammars.get(key) ?? []
+	for (const row of implementationRows) {
+		const key = rowKey(text(row, 'logic_label'), enumText<RepoId>(row, 'repo_id'));
+		implementationsByLabelRepo.set(key, [...(implementationsByLabelRepo.get(key) ?? []), row]);
+	}
+
+	// Scan data used to enrich implementation file references into file entries.
+	const fileRows = rows(db, 'SELECT repo_id, path, line_count FROM repo_files');
+	const declarationRows = rows(
+		db,
+		'SELECT repo_id, path, line, kind, name, namespace FROM declarations'
+	);
+	const filesByRepoPath = new Map<string, DbRow>();
+	for (const row of fileRows) {
+		filesByRepoPath.set(
+			fileKey(enumText<RepoId>(row, 'repo_id'), text(row, 'path')),
+			row
+		);
+	}
+	const declarationsByRepoPath = new Map<string, DbRow[]>();
+	for (const row of declarationRows) {
+		const key = fileKey(enumText<RepoId>(row, 'repo_id'), text(row, 'path'));
+		declarationsByRepoPath.set(key, [
+			...(declarationsByRepoPath.get(key) ?? []),
+			row
+		]);
+	}
+
+	// Map implementation statuses onto the matrix cell badge vocabulary.
+	function deriveImplStatus(impls: DbRow[]): string | undefined {
+		const statuses = new Set(impls.map((row) => text(row, 'status')));
+		if (statuses.has('verified')) return 'complete';
+		if (statuses.has('partial')) return 'partial';
+		if (statuses.has('pedagogical')) return 'pedagogical';
+		return undefined;
+	}
+
+	// One file entry per distinct file referenced by a cell's implementations,
+	// enriched with scan data (line count + declarations).
+	function cellFiles(repoId: RepoId, impls: DbRow[]): FileEntry[] {
+		const seen = new Set<string>();
+		const files: FileEntry[] = [];
+		for (const impl of impls) {
+			const path = text(impl, 'file');
+			if (seen.has(path)) continue;
+			seen.add(path);
+			const key = fileKey(repoId, path);
+			const file = filesByRepoPath.get(key);
+			if (!file) continue;
+			files.push({
+				name: basename(path),
+				relPath: path,
+				lineCount: natural(file, 'line_count'),
+				decls: declarationHits(declarationsByRepoPath.get(key) ?? [])
+			});
+		}
+		return files;
+	}
+
+	const logics: LogicFamilyInfo[] = rows(db, 'SELECT * FROM logics ORDER BY label').map(
+		(row) => {
+			const label = text(row, 'label');
+			const repos = {} as Record<RepoId, RepoLogicCell>;
+			for (const repoId of REPO_IDS) {
+				const key = rowKey(label, repoId);
+				const cellSemantic = cellSemantics.get(key);
+				const impls = implementationsByLabelRepo.get(key) ?? [];
+				const status = cellSemantic
+					? optionalText(cellSemantic, 'status')
+					: deriveImplStatus(impls);
+				// A curated cell semantics row overrides status and note entirely;
+				// implementation notes are only used when no row exists.
+				const note = cellSemantic
+					? optionalText(cellSemantic, 'note')
+					: impls.map((impl) => optionalText(impl, 'note')).find((n) => n !== undefined);
+				repos[repoId] = {
+					present: impls.length > 0 || cellSemantic !== undefined,
+					files: cellFiles(repoId, impls),
+					...(status === undefined ? {} : { status: status as ImplStatus }),
+					...(note === undefined ? {} : { note }),
+					grammars: grammars.get(key) ?? []
+				};
+			}
+			return {
+				id: label,
+				shortName: label,
+				fullName: text(row, 'subtitle'),
+				family: enumText<LogicCategory>(row, 'family_id'),
+				description: text(row, 'description'),
+				differences: text(row, 'differences'),
+				repos
 			};
 		}
-		return {
-			id,
-			shortName: text(row, 'short_name'),
-			fullName: text(row, 'full_name'),
-			family: enumText<LogicCategory>(row, 'family_id'),
-			description: text(row, 'description'),
-			differences: text(row, 'differences'),
-			repos
-		};
-	});
+	);
 	return { schemaVersion: 1, updatedAt, categories, logics };
 }
 
-function readMatrixCoverage(db: Database): MatrixCoveragePayload {
-	const nodes: Record<string, string[]> = {};
-	for (const row of rows(
-		db,
-		'SELECT matrix_id, logic_label FROM matrix_logic_nodes ORDER BY matrix_id, logic_label'
-	)) {
-		const matrixId = text(row, 'matrix_id');
-		nodes[matrixId] = [...(nodes[matrixId] ?? []), text(row, 'logic_label')];
-	}
-	return {
-		nodes,
-		exclusions: rows(
-			db,
-			"SELECT id FROM matrix_logics WHERE logic_mapping_status = 'excluded' ORDER BY id"
-		).map((row) => text(row, 'id'))
-	};
-}
 
 export function buildSqliteWebPayload(
 	db: Database,
@@ -319,8 +366,7 @@ export function buildSqliteWebPayload(
 		treeData: buildTreeData(db, now),
 		infoData: buildInfoData(db, now),
 		zooData: zoo,
-		catalog: toBuilderCatalog(catalog),
-		matrixCoverage: readMatrixCoverage(db)
+		catalog: toBuilderCatalog(catalog)
 	};
 }
 

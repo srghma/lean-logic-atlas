@@ -118,17 +118,6 @@ function flattenDirFiles(nodes: DirNode[]): FileEntry[] {
 	return out;
 }
 
-export function findFilesInDirs(repo: RepoTree | undefined, dirs: string[]): FileEntry[] {
-	if (!repo || dirs.length === 0) return [];
-	const all = flattenDirFiles(repo.logicRoots);
-	return all.filter((file) =>
-		dirs.some(
-			(dir) =>
-				file.relPath === dir || file.relPath === `${dir}.lean` || file.relPath.startsWith(`${dir}/`)
-		)
-	);
-}
-
 export function checkGrammarSync(
 	treeData: ScannedProjectsPayload,
 	repoId: RepoId,

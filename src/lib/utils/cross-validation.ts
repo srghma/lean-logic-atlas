@@ -132,35 +132,6 @@ export function validateZooEdgeUniqueness(zooData: LogicZooPayload): void {
 	}
 }
 
-export interface MatrixCoverage {
-	nodes: Record<string, readonly string[]>;
-	exclusions?: readonly string[];
-}
-
-/**
- * Check that every matrix logic row is represented in the graph, either by a
- * direct node or by one of its explicit split-node representatives. SQLite
- * callers supply the mapping stored in matrix_logic_nodes.
- */
-export function validateMatrixCoverage(
-	infoData: LogicInfoPayload,
-	zooData: LogicZooPayload,
-	coverage: MatrixCoverage
-): void {
-	const nodeIds = new Set(zooData.nodes.map((node) => node.id));
-	const exclusions = new Set(coverage.exclusions ?? []);
-	const uncovered = infoData.logics.filter((logic) => {
-		if (exclusions.has(logic.id)) return false;
-		const candidates = coverage.nodes[logic.id] ?? [];
-		return !candidates.some((id) => nodeIds.has(id));
-	});
-	if (uncovered.length > 0) {
-		throw new Error(
-			`[cross-validation] matrix rows have no graph nodes: ${uncovered.map((logic) => logic.id).join(', ')}`
-		);
-	}
-}
-
 /**
  * Full cross-file validation. Call at app startup after schema assertion.
  * Throws on the first inconsistency found.
@@ -169,12 +140,10 @@ export function validateAllCrossFile(
 	treeData: ScannedProjectsPayload,
 	infoData: LogicInfoPayload,
 	zooData: LogicZooPayload,
-	coverage: MatrixCoverage,
 	allowGrammarWarnings = false
 ): void {
 	validateRepoConsistency(treeData, infoData, zooData);
 	validateInfoGrammarLinks(infoData, treeData, allowGrammarWarnings);
-	validateMatrixCoverage(infoData, zooData, coverage);
 	validateZooEdgeEndpoints(zooData);
 	validateZooNodeUniqueness(zooData);
 	validateZooEdgeUniqueness(zooData);
