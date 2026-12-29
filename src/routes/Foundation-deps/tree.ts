@@ -7,6 +7,8 @@ export interface TreeRow {
 	path: string;
 	prefix: string;
 	depth: number;
+	fileCount?: number;
+	isCollapsed?: boolean;
 	node?: DepNode;
 }
 
@@ -24,21 +26,40 @@ interface DirBucket {
 	path: string;
 	dirs: Map<string, DirBucket>;
 	files: DepNode[];
+	fileCount: number;
 }
 
 const makeDir = (name: string, path: string): DirBucket => ({
 	name,
 	path,
 	dirs: new Map(),
-	files: []
+	files: [],
+	fileCount: 0
 });
 
-export const buildTreeRows = (nodes: readonly DepNode[]): TreeRow[] => {
+export const collectDirPaths = (nodes: readonly DepNode[]): string[] => {
+	const dirs = new Set<string>();
+	for (const node of nodes) {
+		const parts = node.id.split('/');
+		let acc = '';
+		for (let i = 0; i < parts.length - 1; i++) {
+			acc = acc ? `${acc}/${parts[i]}` : (parts[i] ?? '');
+			dirs.add(acc);
+		}
+	}
+	return [...dirs].sort();
+};
+
+export const buildTreeRows = (
+	nodes: readonly DepNode[],
+	collapsedDirs: ReadonlySet<string> = new Set()
+): TreeRow[] => {
 	const root = makeDir('', '');
 
 	for (const node of nodes) {
 		const parts = node.id.split('/');
 		let cur = root;
+		cur.fileCount += 1;
 		for (let i = 0; i < parts.length - 1; i++) {
 			const seg = parts[i] ?? '';
 			const nextPath = cur.path ? `${cur.path}/${seg}` : seg;
@@ -48,6 +69,7 @@ export const buildTreeRows = (nodes: readonly DepNode[]): TreeRow[] => {
 				cur.dirs.set(seg, child);
 			}
 			cur = child;
+			cur.fileCount += 1;
 		}
 		cur.files.push(node);
 	}
@@ -68,15 +90,18 @@ export const buildTreeRows = (nodes: readonly DepNode[]): TreeRow[] => {
 			const nextAncestor = `${ancestorPrefix}${isLast ? '    ' : '│   '}`;
 
 			if (item.kind === 'dir') {
+				const isCollapsed = collapsedDirs.has(item.dir.path);
 				rows.push({
 					key: `dir:${item.dir.path}`,
 					kind: 'dir',
 					name: `${item.dir.name}/`,
 					path: item.dir.path,
 					prefix: `${ancestorPrefix}${branch}`,
-					depth
+					depth,
+					fileCount: item.dir.fileCount,
+					isCollapsed
 				});
-				visit(item.dir, nextAncestor, depth + 1);
+				if (!isCollapsed) visit(item.dir, nextAncestor, depth + 1);
 			} else {
 				const name = item.node.id.split('/').pop() ?? item.node.id;
 				rows.push({
