@@ -1,0 +1,252 @@
+{
+  "generatedAt": "2026-12-29T12:46:42.686Z",
+  "rootDir": "/home/srghma/projects/lean-projects-that-can-have-linear-logics/Foundation/Foundation/Propositional",
+  "nodes": [
+    {
+      "id": "Boolean/Basic.lean",
+      "group": "semantics",
+      "lines": 179,
+      "summary": "Tarski.Valuation (α → Prop), Formula.val, IsTautology",
+      "imports": [
+        "Formula/Basic.lean"
+      ],
+      "externalImports": [
+        "Foundation.Logic.Semantics"
+      ],
+      "importedBy": [
+        "Boolean/NNFormula.lean"
+      ]
+    },
+    {
+      "id": "Boolean/NNFormula.lean",
+      "group": "semantics",
+      "lines": 82,
+      "summary": "Boolean valuation val : NNFormula α →ˡᶜ F for NNF",
+      "imports": [
+        "Boolean/Basic.lean",
+        "Formula/NNFormula.lean"
+      ],
+      "externalImports": [],
+      "importedBy": [
+        "Boolean/Tait.lean"
+      ]
+    },
+    {
+      "id": "Boolean/Tait.lean",
+      "group": "calculus",
+      "lines": 235,
+      "summary": "Tait-style consistentTheory linking Boolean NNF & LK",
+      "imports": [
+        "Boolean/NNFormula.lean",
+        "LK/Basic.lean"
+      ],
+      "externalImports": [
+        "Foundation.Vorspiel.Set.Basic"
+      ],
+      "importedBy": []
+    },
+    {
+      "id": "Dialectica/Basic.lean",
+      "group": "interpretation",
+      "lines": 145,
+      "summary": "Dialectica game: Player, Witness, Counter, Realizable, Valid",
+      "imports": [
+        "Hilbert/Basic.lean"
+      ],
+      "externalImports": [],
+      "importedBy": []
+    },
+    {
+      "id": "Entailment/Cl.lean",
+      "group": "entailment",
+      "lines": 315,
+      "summary": "Adds DNE, LEM, Peirce, ElimContra on top of Int",
+      "imports": [
+        "Entailment/Int.lean"
+      ],
+      "externalImports": [],
+      "importedBy": [
+        "Hilbert/Basic.lean",
+        "Logic/Basic.lean"
+      ]
+    },
+    {
+      "id": "Entailment/Int.lean",
+      "group": "entailment",
+      "lines": 301,
+      "summary": "Adds HasAxiomEFQ (ex falso quodlibet) on top of Minimal",
+      "imports": [
+        "Entailment/Minimal.lean"
+      ],
+      "externalImports": [],
+      "importedBy": [
+        "Entailment/Cl.lean"
+      ]
+    },
+    {
+      "id": "Entailment/Minimal.lean",
+      "group": "entailment",
+      "lines": 1111,
+      "summary": "Minimal axioms (MP, K/S, And/Or), FiniteContext, Context",
+      "imports": [],
+      "externalImports": [
+        "Foundation.Logic.Entailment",
+        "Foundation.Vorspiel.Finset.Basic"
+      ],
+      "importedBy": [
+        "Entailment/Int.lean"
+      ]
+    },
+    {
+      "id": "Formula/Basic.lean",
+      "group": "syntax",
+      "lines": 490,
+      "summary": "Standard Formula α AST, Letterless, subformulas, subst, Encodable",
+      "imports": [],
+      "externalImports": [
+        "Foundation.Logic.LogicSymbol",
+        "Mathlib.Logic.Encodable.Basic"
+      ],
+      "importedBy": [
+        "Boolean/Basic.lean",
+        "Hilbert/Basic.lean",
+        "Logic/Basic.lean"
+      ]
+    },
+    {
+      "id": "Formula/NNFormula.lean",
+      "group": "syntax",
+      "lines": 215,
+      "summary": "Negation normal form NNFormula α, neg, complexity, Theory",
+      "imports": [],
+      "externalImports": [
+        "Foundation.Logic.LogicSymbol"
+      ],
+      "importedBy": [
+        "Boolean/NNFormula.lean",
+        "LK/Basic.lean"
+      ]
+    },
+    {
+      "id": "Heyting/Semantics.lean",
+      "group": "semantics",
+      "lines": 169,
+      "summary": "Heyting.Model α, hVal, Lindenbaum model for Int logics",
+      "imports": [
+        "Hilbert/Basic.lean"
+      ],
+      "externalImports": [
+        "Foundation.Logic.LindenbaumAlgebra",
+        "Foundation.Vorspiel.Order.Heyting"
+      ],
+      "importedBy": []
+    },
+    {
+      "id": "Hilbert/Basic.lean",
+      "group": "calculus",
+      "lines": 194,
+      "summary": "Hilbert α axiomatic system, Hilbert.Proof, Subst, logic",
+      "imports": [
+        "Entailment/Cl.lean",
+        "Formula/Basic.lean",
+        "Logic/Basic.lean"
+      ],
+      "externalImports": [],
+      "importedBy": [
+        "Dialectica/Basic.lean",
+        "Heyting/Semantics.lean"
+      ]
+    },
+    {
+      "id": "LK/Basic.lean",
+      "group": "calculus",
+      "lines": 127,
+      "summary": "One-sided Gentzen LK.Sequent, LK.Derivation, eta, traversal",
+      "imports": [
+        "Formula/NNFormula.lean"
+      ],
+      "externalImports": [
+        "Foundation.Logic.Calculus"
+      ],
+      "importedBy": [
+        "Boolean/Tait.lean"
+      ]
+    },
+    {
+      "id": "Logic/Basic.lean",
+      "group": "logic",
+      "lines": 46,
+      "summary": "Logic α structure, IsTrivial, ExtensionOf",
+      "imports": [
+        "Entailment/Cl.lean",
+        "Formula/Basic.lean"
+      ],
+      "externalImports": [],
+      "importedBy": [
+        "Hilbert/Basic.lean"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "Boolean/Basic.lean",
+      "to": "Formula/Basic.lean"
+    },
+    {
+      "from": "Boolean/NNFormula.lean",
+      "to": "Boolean/Basic.lean"
+    },
+    {
+      "from": "Boolean/NNFormula.lean",
+      "to": "Formula/NNFormula.lean"
+    },
+    {
+      "from": "Boolean/Tait.lean",
+      "to": "Boolean/NNFormula.lean"
+    },
+    {
+      "from": "Boolean/Tait.lean",
+      "to": "LK/Basic.lean"
+    },
+    {
+      "from": "Dialectica/Basic.lean",
+      "to": "Hilbert/Basic.lean"
+    },
+    {
+      "from": "Entailment/Cl.lean",
+      "to": "Entailment/Int.lean"
+    },
+    {
+      "from": "Entailment/Int.lean",
+      "to": "Entailment/Minimal.lean"
+    },
+    {
+      "from": "Heyting/Semantics.lean",
+      "to": "Hilbert/Basic.lean"
+    },
+    {
+      "from": "Hilbert/Basic.lean",
+      "to": "Entailment/Cl.lean"
+    },
+    {
+      "from": "Hilbert/Basic.lean",
+      "to": "Formula/Basic.lean"
+    },
+    {
+      "from": "Hilbert/Basic.lean",
+      "to": "Logic/Basic.lean"
+    },
+    {
+      "from": "LK/Basic.lean",
+      "to": "Formula/NNFormula.lean"
+    },
+    {
+      "from": "Logic/Basic.lean",
+      "to": "Entailment/Cl.lean"
+    },
+    {
+      "from": "Logic/Basic.lean",
+      "to": "Formula/Basic.lean"
+    }
+  ]
+}
