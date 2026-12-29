@@ -7,6 +7,7 @@ _Arithmetic and provability logic "zoo" generation tooling from the Foundation p
 ## Purpose
 
 The Zoo tooling generates and maintains:
+
 - **Arithmetic theory hierarchies**: $\mathbf{I}\Sigma_n, \mathbf{I}\Pi_n, \mathbf{B}\Sigma_n, \mathbf{B}\Pi_n, \mathbf{L}\Sigma_n, \mathbf{L}\Pi_n$, etc.
 - **Provability logic classifications**: $\mathbf{GL}, \mathbf{Grz}, \mathbf{S}, \mathbf{D}, \mathbf{A}, \mathbf{GL}\alpha, \mathbf{GL}\beta$, etc.
 - **Consistency extensions**: $\mathbf{PA} + \mathrm{Con}(\mathbf{PA}), \mathbf{PA} + \neg\mathrm{Con}(\mathbf{PA}), \mathbf{I}\Sigma_1 + \mathrm{Con}(\mathbf{I}\Sigma_1)$, etc.
@@ -25,6 +26,7 @@ The Zoo tooling generates and maintains:
 ## Related Theories
 
 This tooling supports the formalization of:
+
 - Bounded arithmetic ($\mathbf{I}\Sigma_0, \mathbf{I}\Sigma_1, \dots$)
 - Peano Arithmetic ($\mathbf{PA}$) and its extensions
 - Provability logics ($\mathbf{GL}, \mathbf{Grz}, \mathbf{S}, \dots$)

@@ -12,7 +12,7 @@ $$A^\star := (A \Rightarrow \mathrm{ff})$$
 
 ## Identity, Cut, and Structural Rules
 
-$$\dfrac{}{A \vdash A} \quad (\mathrm{id})
+$$ \dfrac{}{A \vdash A} \quad (\mathrm{id})
 \qquad
 \dfrac{\Delta \vdash {?}B, {?}\Gamma \quad B, \Delta' \vdash {?}\Gamma'}{\Delta, \Delta' \vdash {?}\Gamma, {?}\Gamma'} \quad (\mathrm{cut}^?)$$
 
@@ -60,3 +60,4 @@ $$\begin{aligned}
 &\mathbf{INC} \text{ is a conservative extension of } \mathbf{MPC} \text{ (minimal propositional logic).} \\
 &\text{Provability in } \mathbf{INC} \text{ forms a (thin) polycategory; identities are } \mathrm{id} \text{ and composition is } \mathrm{cut}^?.
 \end{aligned}$$
+$$

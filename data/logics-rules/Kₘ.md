@@ -17,7 +17,7 @@ Derived: $\top$, $\land$, $\Rightarrow$, and the indexed diamond/box modalities 
 
 ## Identity, Cut, and Structural Rules
 
-No sequent rules in the semantics module — satisfaction `Satisfies m w φ` is defined recursively: atoms by the valuation $m.v\; w\; p$, falsehood as $False$, negation as $\neg$, disjunction as $\lor$, and the triangle by the existential successor-map condition above. A *judgement* bundles a model, a world, and a proposition: $Modal[m, w \vDash \varphi]$.
+No sequent rules in the semantics module — satisfaction `Satisfies m w φ` is defined recursively: atoms by the valuation $m.v\; w\; p$, falsehood as $False$, negation as $\neg$, disjunction as $\lor$, and the triangle by the existential successor-map condition above. A _judgement_ bundles a model, a world, and a proposition: $Modal[m, w \vDash \varphi]$.
 
 ## Connective Rules
 
@@ -25,7 +25,7 @@ The triangle constructor generalises the unimodal diamond: $\triangle[op]$ quant
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{the semantics is recursive and decidable on finite frames}
 && (\text{satisfaction clauses}) \\
 &\text{the multimodal framework specializes to the unimodal cube (K, T, B, D, S4, S5, and the 15-system cube) in cslib's unimodal modules}
@@ -35,3 +35,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _The database notes that cslib has multimodal `Proposition`/`Model` types (`Cslib.Logic.Modal`); the BTL proposition is a type alias, and the full multimodal K cube is not yet formalized._
+$$

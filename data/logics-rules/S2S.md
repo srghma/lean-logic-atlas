@@ -25,7 +25,7 @@ Atoms $P_a(x)$, $\mathrm{succ}_b(x, y)$, $x \in X$, $x = y$; connectives $\bot$,
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\textbf{Rabin's theorem: over a finite alphabet, an infinite binary tree language is S2S-definable} \\
 &\qquad \Longleftrightarrow \text{ it is recognized by a finite parity (equivalently Rabin) tree automaton}
 && (\mathrm{S2S} = \text{parity/Rabin-tree regular}) \\
@@ -33,4 +33,5 @@ $$\begin{aligned}
 && (\text{decidability of S2S, Rabin's Theorem 6.8})
 \end{aligned}$$
 
-_The S2S namespace is distinct from finite-ranked-tree MSO (`TreeMSO`)._ 
+_The S2S namespace is distinct from finite-ranked-tree MSO (`TreeMSO`)._
+$$

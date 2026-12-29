@@ -21,7 +21,7 @@ A proof `IsProof` $\Gamma$ $L$ is an inductively defined list of lines: the empt
 
 **Axiom schemes** (`Frege.IsAxiom`):
 
-$$\begin{aligned}
+$$ \begin{aligned}
 K:&\quad A \Rightarrow (B \Rightarrow A) \\
 S:&\quad (A \Rightarrow (B \Rightarrow C)) \Rightarrow ((A \Rightarrow B) \Rightarrow (A \Rightarrow C)) \\
 \mathrm{DNE}:&\quad \neg\neg A \Rightarrow A \\
@@ -38,7 +38,7 @@ $$
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\Gamma \vDash A \;\Longrightarrow\; \text{there is a Frege proof of } A \text{ from } \Gamma
 && (\text{implicational completeness}) \\
 &\text{every line of a proof from } \Gamma \text{ evaluates to } \mathrm{true} \text{ under every assignment satisfying } \Gamma
@@ -46,3 +46,4 @@ $$\begin{aligned}
 &\text{a proof from } \Gamma \mathbin{+\!+} \Delta \text{ yields a proof from } \Gamma \text{ of } (\Delta \Rightarrow A)
 && (\text{deduction theorem, linear overhead})
 \end{aligned}$$
+$$

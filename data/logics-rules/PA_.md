@@ -7,6 +7,7 @@ _A non-negative discrete ordered semiring: the ring axioms for $+, \cdot$ togeth
 ## Language and Formulas
 
 The arithmetic language $\mathcal{L}_{\mathrm{or}}$ has:
+
 - Constants: $0, 1$
 - Function symbols: $+, \cdot$
 - Relation symbol: $<$ (with $x \leq y := x < y \lor x = y$)
@@ -17,7 +18,7 @@ $$A, B ::= t_1 = t_2 \mid t_1 < t_2 \mid \mathrm{tt} \mid \mathrm{ff} \mid A \la
 
 ## Axioms of $\mathbf{PA}^-$
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\forall x.\, x + 0 = x && \text{(addZero)} \\
 &\forall x y z.\, (x + y) + z = x + (y + z) && \text{(addAssoc)} \\
 &\forall x y.\, x + y = y + x && \text{(addComm)} \\
@@ -53,3 +54,4 @@ $$\begin{aligned}
 ## Hierarchy
 
 $$\mathbf{EQ}\, \mathcal{L}_{\mathrm{or}} \;\subseteq\; \mathbf{R}_0 \;\subsetneq\; \mathbf{Q} \;\subsetneq\; \mathbf{PA}^- \;\subseteq\; \mathbf{IOpen} \;\subseteq\; \mathbf{I}\Sigma_0 \;\subseteq\; \cdots \;\subseteq\; \mathbf{PA}$$
+$$

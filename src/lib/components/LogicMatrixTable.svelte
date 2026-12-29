@@ -207,7 +207,9 @@
 	<!-- Matrix Table: viewport-height scroll container so the horizontal
 	     scrollbar stays visible at the bottom of the viewport instead of
 	     sitting at the bottom of the full 193-row table. -->
-	<div class="max-h-[calc(100vh-12rem)] overflow-auto rounded-xl border border-zinc-800 bg-zinc-900/40 shadow-xl">
+	<div
+		class="max-h-[calc(100vh-12rem)] overflow-auto rounded-xl border border-zinc-800 bg-zinc-900/40 shadow-xl"
+	>
 		<table class="w-full min-w-[1280px] border-collapse text-left text-xs">
 			<thead
 				class="sticky top-0 z-10 bg-zinc-900/95 text-[11px] tracking-wider text-zinc-400 uppercase backdrop-blur"
@@ -341,7 +343,12 @@
 										{#if cell.files.length > 0}
 											<div class="flex flex-col gap-1">
 												{#each cell.files as f (f.relPath)}
-													{@const href = buildFileHref(repo, f.relPath, f.decls[0]?.line ?? 1, linkMode)}
+													{@const href = buildFileHref(
+														repo,
+														f.relPath,
+														f.decls[0]?.line ?? 1,
+														linkMode
+													)}
 													<a
 														{href}
 														onclick={(event) => handleLocalLinkClick(event, linkMode)}
@@ -350,10 +357,18 @@
 														title={`${f.relPath} — ${f.lineCount} lines, ${f.decls.length} declarations`}
 														class="group flex items-center gap-1.5 rounded-md border border-zinc-800 bg-zinc-950/80 px-2 py-1 text-[11px] text-zinc-200 transition-colors hover:border-indigo-500/60 hover:bg-indigo-950/30"
 													>
-														<FileCode class="h-3 w-3 shrink-0 text-zinc-500 group-hover:text-indigo-300" />
-														<span class="truncate font-mono text-[10px]">{f.relPath.split('/').pop()}</span>
-														<span class="shrink-0 text-[10px] text-zinc-500">L{f.decls[0]?.line ?? 1}</span>
-														<ExternalLink class="ml-auto h-3 w-3 shrink-0 text-zinc-500 group-hover:text-indigo-300" />
+														<FileCode
+															class="h-3 w-3 shrink-0 text-zinc-500 group-hover:text-indigo-300"
+														/>
+														<span class="truncate font-mono text-[10px]">
+															{f.relPath.split('/').pop()}
+														</span>
+														<span class="shrink-0 text-[10px] text-zinc-500">
+															L{f.decls[0]?.line ?? 1}
+														</span>
+														<ExternalLink
+															class="ml-auto h-3 w-3 shrink-0 text-zinc-500 group-hover:text-indigo-300"
+														/>
 													</a>
 												{/each}
 											</div>

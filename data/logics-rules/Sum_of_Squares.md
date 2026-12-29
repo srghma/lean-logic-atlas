@@ -23,7 +23,7 @@ No line-based rules — the certificate identity is the entire proof object.
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{no common zero of } F \text{ can exist: the left-hand side is nonnegative at any common zero}
 && (\text{soundness}) \\
 &\tilde{E} \text{ a degree-} d \text{ pseudo-expectation} \;\Longrightarrow\; \text{no refutation of degree} \leq d
@@ -31,3 +31,4 @@ $$\begin{aligned}
 &\text{every Nullstellensatz refutation of degree} \leq d \text{ is a sum-of-squares refutation of degree} \leq d
 && (\mathbf{NS} \leq \mathbf{SOS})
 \end{aligned}$$
+$$

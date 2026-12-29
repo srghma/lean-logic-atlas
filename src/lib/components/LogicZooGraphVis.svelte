@@ -881,7 +881,9 @@
 				</label>
 			</div>
 
-			<span class="text-[10px] text-zinc-400">Top-down tree · weaker at top · middle-drag to pan</span>
+			<span class="text-[10px] text-zinc-400">
+				Top-down tree · weaker at top · middle-drag to pan
+			</span>
 			<button
 				type="button"
 				onclick={centerGraph}

@@ -25,7 +25,7 @@ The closure is monotone in its body relation (`interpretation_respects`); the de
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{reflexivity, edge inclusion, and transitivity of the closure relation}
 && (\text{realize\_tc\_refl / \_of\_body / \_trans}) \\
 &\text{over finite ordered structures, FO(TC) captures NL (Immerman)}
@@ -33,3 +33,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _This development provides logical syntax and semantics, not a complexity-class capture theorem._
+$$

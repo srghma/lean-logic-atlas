@@ -1,4 +1,4 @@
-# *-Autonomous Categories ($\mathbf{*\text{-}Autonomous}$)
+# _-Autonomous Categories ($\mathbf{_\text{-}Autonomous}$)
 
 > **Gödel Incompleteness Status:** **Not applicable** (categorical semantics framework for linear logic; not a logic capable of expressing arithmetic).
 
@@ -26,8 +26,9 @@ _(These are the structure maps of a linearly distributive category; the coherenc
 
 ## Key Facts
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{Every Girard quantale is a (thin) } *\text{-autonomous category:} \\
 &\quad \text{objects} = \text{elements},\; a \to b \iff a \le b,\; \otimes = {\cdot} * {\cdot},\; \multimap = \text{residuation},\; \text{dualizing object } d \\
 &\text{Representability: polymorphisms } \Gamma \to \Delta \text{ correspond to morphisms } {\textstyle\bigotimes} \Gamma \to {\textstyle\mathbin{⅋}} \Delta
 \end{aligned}$$
+$$

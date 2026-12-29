@@ -23,7 +23,7 @@ Superposition (composition) of operations: if $f, g_1, \dots, g_m \in C$ then $f
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{extensionality for positive-arity Boolean clones}
 && (\texttt{BooleanClone.ext\_pos}) \\
 &\text{coordinatewise Boolean dual of an operation and of a clone}
@@ -33,3 +33,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _Unique to cslib-frontier: it formalizes `BooleanClone`, Post's complete classification of all Boolean clones, and the affine, monotone, and self-dual clones._
+$$

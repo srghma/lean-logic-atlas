@@ -8,7 +8,7 @@ _Direct and mutual first-order interpretations between theories. A framework for
 
 A **direct interpretation** $\pi$ from a theory $T$ in language $L_1$ to a language $L_2$ consists of:
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\mathrm{domain}: && \text{a } L_1\text{-formula defining the domain of the interpretation} \\
 &\mathrm{rel}: && \text{for each } k\text{-ary relation } R \text{ of } L_2, \text{ an } L_1\text{-formula} \\
 &\mathrm{func}: && \text{for each } k\text{-ary function } f \text{ of } L_2, \text{ an } L_1\text{-formula defining its graph}
@@ -43,3 +43,4 @@ Two theories $T_1$ and $T_2$ are **mutually interpretable** ($T_1 \bowtie T_2$) 
 - **Mutual interpretability**: $T_1 \bowtie T_2$ is an equivalence relation.
 - **Example**: $\mathbf{R}_0 \bowtie \mathbf{R}$ (Cobham's theories are mutually interpretable).
 - **Essential undecidability**: If $T_1 \triangleright T_2$ and $T_2$ is essentially undecidable, then $T_1$ is also essentially undecidable.
+$$

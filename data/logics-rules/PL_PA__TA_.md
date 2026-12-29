@@ -14,7 +14,7 @@ That is, this relative provability logic is exactly Solovay's logic $\mathbf{S} 
 
 - **Decidable**: The relative provability logic is decidable.
 - **$\mathbf{GL} \subsetneq \mathbf{S}$**: Strictly stronger than GL (adds the T axiom).
-- **Arithmetical interpretation**: $\mathbf{PL}(\mathbf{PA}, \mathbf{TA}) \vdash \varphi$ iff $\mathbf{TA} \vdash \varphi^*$ for any arithmetical realization $*$.
+- **Arithmetical interpretation**: $\mathbf{PL}(\mathbf{PA}, \mathbf{TA}) \vdash \varphi$ iff $\mathbf{TA} \vdash \varphi^_$ for any arithmetical realization $_$.
 - **$\mathbf{TA}$ is complete**: Since $\mathbf{TA}$ is the complete theory of $\mathbb{N}$, the relative provability logic captures exactly the validities of $\mathbb{N}$ under the arithmetical interpretation.
 
 ## Hierarchy

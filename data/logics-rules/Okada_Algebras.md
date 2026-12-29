@@ -8,7 +8,7 @@ _The algebraic core of Okada's semantic proof of cut-elimination: given a provab
 
 A **provability system** $\mathcal{S}$ consists of a relation $R\; \Delta\; d$ between multisets $\Delta$ of formulas ("contexts") and succedents $d$, satisfying:
 
-$$\dfrac{R\; \Delta\; d}{R\; (\Gamma + \Delta)\; d} \quad (\text{left weakening})
+$$ \dfrac{R; \Delta; d}{R; (\Gamma + \Delta); d} \quad (\text{left weakening})
 \qquad
 \dfrac{R\; (\Gamma + \Gamma + \Delta)\; d}{R\; (\Gamma + \Delta)\; d} \quad (\text{left contraction})$$
 
@@ -36,3 +36,4 @@ $$\begin{aligned}
 &\text{Used to show that a sequent calculus \textbf{without a general cut rule} still derives everything} \\
 &\text{that a calculus sound for generalized Heyting algebras derives (e.g. } \mathbf{IL.LJm} \text{ to } \mathbf{INC}\text{).}
 \end{aligned}$$
+$$

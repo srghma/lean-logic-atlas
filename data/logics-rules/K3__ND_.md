@@ -26,7 +26,7 @@ $$\dfrac{\Gamma, [\mathbf{f} : A] \vdash \Delta}{\Gamma \vdash \Delta, \neg A} \
 
 $$\dfrac{\Gamma \vdash \Delta, A \quad \Gamma \vdash \Delta, B}{\Gamma \vdash \Delta, A \land B} \; (\land i_{\mathbf{t}}) \qquad\qquad \dfrac{\Gamma \vdash \Delta, A, B}{\Gamma \vdash \Delta, A \lor B} \; (\lor i_{\mathbf{t}})$$
 
-Elimination rules (for the values $\mathbf{f}$ and $\mathbf{u}$; the first premise is the *major premise*):
+Elimination rules (for the values $\mathbf{f}$ and $\mathbf{u}$; the first premise is the _major premise_):
 
 $$\dfrac{\Gamma, [\mathbf{u} : \neg A] \vdash \Delta, \neg A \quad \Gamma \vdash \Delta, A}{\Gamma \vdash \Delta} \; (\neg e_{\mathbf{f}}) \qquad\qquad \dfrac{\Gamma, [\mathbf{f} : \neg A] \vdash \Delta, \neg A \quad \Gamma, [\mathbf{u} : A] \vdash \Delta}{\Gamma \vdash \Delta} \; (\neg e_{\mathbf{u}})$$
 
@@ -44,9 +44,10 @@ $$\dfrac{\Gamma, [\mathbf{f} : A \to B] \vdash \Delta, A \to B \quad \Gamma, [\m
 
 ## Key Facts (Soundness and Completeness)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\textbf{Soundness:} && \Gamma \vdash \Delta \text{ derivable} \;\Longrightarrow\; \Gamma \vdash \Delta \text{ valid} \\
 &\textbf{Completeness:} && \Gamma \vdash \Delta \text{ valid, with all assumptions signed } \mathbf{f} \text{ or } \mathbf{u} \;\Longrightarrow\; \Gamma \vdash \Delta \text{ derivable}
 \end{aligned}$$
 
 _A judgement is valid iff its finite set of signed formulas (assumptions, plus the conclusions signed $\mathbf{t}$) is valid; every cut-free derivable sequent yields an ND-derivable judgement, with the $\mathbf{f}$- and $\mathbf{u}$-signed formulas as assumptions and the $\mathbf{t}$-signed formulas as conclusions._
+$$

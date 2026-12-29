@@ -24,21 +24,22 @@ $$
 
 ## Connective Rules
 
-$$\dfrac{I_1 \quad I_2}{I_1 + I_2} \quad (\mathrm{add})
+$$ \dfrac{I_1 \quad I_2}{I_1 + I_2} \quad (\mathrm{add})
 \qquad
 \dfrac{I}{c \cdot I} \quad (c \in \mathbb{Z}_{>0}) \quad (\mathrm{mul})
 $$
 
-$$\dfrac{\sum_v (c \cdot a_v)\, x_v \geq b}{\sum_v a_v\, x_v \geq \lceil b / c \rceil} \quad (c > 0) \quad (\mathrm{div}\text{, Chvátal rounded division})
+$$ \dfrac{\sum_v (c \cdot a_v), x_v \geq b}{\sum_v a_v, x_v \geq \lceil b / c \rceil} \quad (c > 0) \quad (\mathrm{div}\text{, Chvátal rounded division})
 $$
 
 _Rounding is sound because the left-hand side takes integer values on integer points._
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{every line of a proof from } \Gamma \text{ holds under every } 0/1 \text{ assignment satisfying } \Gamma
 && (\text{soundness}) \\
 &\Gamma \text{ has no } 0/1 \text{ solution} \;\Longleftrightarrow\; \Gamma \text{ has a cutting planes refutation}
 && (\text{refutation completeness})
 \end{aligned}$$
+$$

@@ -14,7 +14,7 @@ $$a \to b = \begin{cases} \max(-a,\; b) & \text{if } a \le b \\ \min(-a,\; b) & 
 
 As a table (row $a$, column $b$):
 
-$$\begin{array}{c|ccc}
+$$ \begin{array}{c|ccc}
 \to & -1 & 0 & 1 \\ \hline
 -1 & 1 & 1 & 1 \\
 0 & -1 & 0 & 1 \\
@@ -36,3 +36,4 @@ $$\begin{aligned}
 &p \to p \text{ is valid, but } q \vdash p \to p \text{ is not } (q \text{ would be unused}) \\
 &\text{The weakening rule is not admissible in the sequent calculus } \mathbf{LR^\to}.
 \end{aligned}$$
+$$

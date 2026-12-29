@@ -25,7 +25,7 @@ No proof rules — this is a formula transformation producing a CNF equisatisfia
 
 The one-directional definitional clauses per connective, at the polarity required:
 
-$$\begin{aligned}
+$$ \begin{aligned}
 (B \land C)^+ &\;\supseteq\; L_{B \land C} \Rightarrow (L_B \land L_C), & (B \land C)^- &\;\supseteq\; (L_B \land L_C) \Rightarrow L_{B \land C} \\
 (B \lor C)^+ &\;\supseteq\; L_{B \lor C} \Rightarrow (L_B \lor L_C), & (B \lor C)^- &\;\supseteq\; (L_B \lor L_C) \Rightarrow L_{B \lor C} \\
 (B \Rightarrow C)^+ &\;\supseteq\; L_{B \Rightarrow C} \Rightarrow (L_B \Rightarrow L_C) \text{ with } B^-,\; C^+, & (B \Rightarrow C)^- &\;\supseteq\; (L_B \Rightarrow L_C) \Rightarrow L_{B \Rightarrow C}
@@ -45,3 +45,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _Unlike the Tseitin transformation, the extension of a model of $A$ is not unique: a variable of a subformula that occurs only positively may be false while the subformula is true._
+$$

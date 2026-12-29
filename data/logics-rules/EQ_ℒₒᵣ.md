@@ -7,13 +7,14 @@ _The equality axioms for first-order logic in the arithmetic language $\mathcal{
 ## Language
 
 The arithmetic language $\mathcal{L}_{\mathrm{or}}$ has:
+
 - Constants: $0, 1$
 - Function symbols: $+, \cdot$ (binary)
 - Relation symbols: $=$ (equality), $<$ (strict order)
 
 ## Axioms of $\mathbf{EQ}\, \mathcal{L}_{\mathrm{or}}$
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\forall x.\, x = x && \text{(refl)} \\
 &\forall x y.\, x = y \rightarrow y = x && \text{(symm)} \\
 &\forall x y z.\, x = y \land y = z \rightarrow x = z && \text{(trans)} \\
@@ -30,3 +31,4 @@ $$\begin{aligned}
 ## Hierarchy
 
 $$\mathbf{EQ}\, \mathcal{L}_{\mathrm{or}} \;\subseteq\; \mathbf{R}_0 \;\subseteq\; \mathbf{R} \;\subseteq\; \mathbf{Q} \;\subseteq\; \mathbf{PA}^- \;\subseteq\; \cdots \;\subseteq\; \mathbf{PA}$$
+$$

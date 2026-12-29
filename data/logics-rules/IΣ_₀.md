@@ -18,7 +18,7 @@ Since the broad $\Sigma_0$ hierarchy equals the prenex $\Sigma_0$ hierarchy at l
 
 ## Key Properties
 
-- **$\mathbf{I}\Sigma^+_0 = \mathbf{I}\Sigma_0 = \mathbf{I}\Delta_0$**: All three coincide at level 0.
+- **$\mathbf{I}\Sigma^+\_0 = \mathbf{I}\Sigma_0 = \mathbf{I}\Delta_0$**: All three coincide at level 0.
 - **Essentially undecidable**: Extends $\mathbf{Q}$.
 
 ## Hierarchy

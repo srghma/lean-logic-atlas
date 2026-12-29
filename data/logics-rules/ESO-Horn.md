@@ -24,14 +24,14 @@ No proof rules — truth is given by the **least model**: the least relations cl
 
 The definite clauses act as inference rules over the relation variables:
 
-$$\dfrac{\mathrm{guard} \quad R_{j_1}(\bar{y}_1) \quad \dots \quad R_{j_m}(\bar{y}_m)}{R(\bar{y})} \quad (\text{definite clause})
+$$ \dfrac{\mathrm{guard} \quad R_{j_1}(\bar{y}_1) \quad \dots \quad R_{j_m}(\bar{y}_m)}{R(\bar{y})} \quad (\text{definite clause})
 \qquad
 \dfrac{\mathrm{guard} \quad R_{j_1}(\bar{y}_1) \quad \dots \quad R_{j_m}(\bar{y}_m)}{\bot} \quad (\text{goal clause})
 $$
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{the closed relations are exactly the pre-fixed points of the immediate-consequence operator}
 && (\text{closed\_iff\_consequence\_le}) \\
 &\text{truth is decided by the single canonical least fixed point, with no search over relations}
@@ -41,3 +41,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _Grädel's textbook definition allows arbitrary first-order guards; his original paper allows only input literals in clause bodies, and the two variants are equivalent on ordered structures with successor and endpoint constants._
+$$

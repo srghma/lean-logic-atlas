@@ -12,7 +12,7 @@ $$\text{Players} = \{\text{Eloise } (\mathcal{E}), \text{ Abelard } (\mathcal{A}
 
 For each formula $\varphi$ and player $P$, the type of arguments $\mathrm{Argument}(P, \varphi)$ is defined by induction:
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\mathrm{Argument}(P, \bot) = \mathrm{Unit} \\
 &\mathrm{Argument}(P, p) = \mathrm{Unit} \text{ for atomic } p \\
 &\mathrm{Argument}(\mathcal{E}, \varphi \land \psi) = \mathrm{Argument}(\mathcal{E}, \varphi) \times \mathrm{Argument}(\mathcal{E}, \psi) \\
@@ -50,3 +50,4 @@ $$\Vdash \varphi \iff \exists w.\, \forall V, c.\, \llbracket w \mid c \rrbracke
 - **Sound for intuitionistic logic**: If $\varphi$ is provable in intuitionistic logic, then $\Vdash \varphi$.
 - **Witnesses and counters**: Eloise provides witnesses, Abelard provides counters.
 - **Game semantics**: The Dialectica interpretation can be seen as a game semantics for intuitionistic logic.
+$$

@@ -24,7 +24,7 @@ A certificate is an arithmetic circuit with an input-wire labeling $Fin\, n \to 
 
 No line-based rules: the circuit itself is the whole certificate. Simulations compile line-based systems into circuits:
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{every Nullstellensatz certificate } P \text{ of } q \text{ from } F \text{ compiles to } C(x, y) = \sum_i y_i \cdot P_i(x)
 && (\mathbf{NS} \leq \mathbf{IPS}) \\
 &\text{every PC proof compiles line-by-line into a linear-in-axioms certificate, at most } 5 \text{ nodes per line}
@@ -41,3 +41,4 @@ $$\begin{aligned}
 &\text{over a field, } \mathbf{IPS} \text{ refutability coincides with Nullstellensatz refutability}
 && (\text{completeness over fields})
 \end{aligned}$$
+$$

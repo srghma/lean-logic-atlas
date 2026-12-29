@@ -22,14 +22,14 @@ A proof from a set $\Gamma$ of equations is a line-based DAG derivation; there a
 
 ## Connective Rules
 
-$$\dfrac{a_1 x_1 + \dots + a_n x_n = b \qquad c_1 x_1 + \dots + c_n x_n = d}{(a_1 + c_1) x_1 + \dots + (a_n + c_n) x_n = b + d} \quad (\mathrm{add})
+$$ \dfrac{a_1 x_1 + \dots + a_n x_n = b \qquad c_1 x_1 + \dots + c_n x_n = d}{(a_1 + c_1) x_1 + \dots + (a_n + c_n) x_n = b + d} \quad (\mathrm{add})
 \qquad
 \dfrac{a_1 x_1 + \dots + a_n x_n = b}{\lambda a_1 x_1 + \dots + \lambda a_n x_n = \lambda b} \quad (\lambda \in R) \quad (\mathrm{scalar\text{-}mul})
 $$
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{the rules are sound: every derived equation holds under every } 0/1 \text{ assignment satisfying } \Gamma
 && (\text{rules sound}) \\
 &\text{a refutation derives } 0 = 1
@@ -37,3 +37,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _The calculus takes coefficients in an arbitrary semiring (Krajíček works over a finite field or $\mathbb{Q}$); completeness is not treated._
+$$

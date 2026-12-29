@@ -2,11 +2,11 @@
 
 > **Gödel Incompleteness Status:** **Cannot prove Gödel 1 or Gödel 2** (decidable, complete propositional logic; cannot express arithmetic).
 
-_A *signed formula* is a pair of a truth value and a formula; the proof systems of [Multlog2024] for $\mathbf{K}_3$ act on collections of signed formulas: the sequents of the sequent calculus, and the assumptions of natural deduction. A valuation satisfies a finite set of signed formulas when some signed formula $(s, A)$ in it has $A$ evaluating to $s$ — the set is read disjunctively, as a sequent is. Formalized as `Kleene.SignedFormula` in `Manyvalued/Logics/Kleene/SignedFormula.lean`._
+_A _signed formula_ is a pair of a truth value and a formula; the proof systems of [Multlog2024] for $\mathbf{K}_3$ act on collections of signed formulas: the sequents of the sequent calculus, and the assumptions of natural deduction. A valuation satisfies a finite set of signed formulas when some signed formula $(s, A)$ in it has $A$ evaluating to $s$ — the set is read disjunctively, as a sequent is. Formalized as `Kleene.SignedFormula` in `Manyvalued/Logics/Kleene/SignedFormula.lean`._
 
 ## Formulas and Abbreviations
 
-The *signs* are the three truth values, written $\mathbf{f}$, $\mathbf{u}$, $\mathbf{t}$ (written $f$, $*$, $t$ in [Multlog2024]):
+The _signs_ are the three truth values, written $\mathbf{f}$, $\mathbf{u}$, $\mathbf{t}$ (written $f$, $*$, $t$ in [Multlog2024]):
 
 $$s ::= \mathbf{f} \mid \mathbf{u} \mid \mathbf{t} \qquad\qquad [s : A] \;:\text{a signed formula (pair } (s, A)\text{)}$$
 

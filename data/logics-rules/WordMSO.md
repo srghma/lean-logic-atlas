@@ -17,7 +17,7 @@ Variables are de Bruijn-style: `Formula α m n` has $m$ free first-order and $n$
 
 ## Identity, Cut, and Structural Rules
 
-No proof rules — semantics `Formula.Realize` is satisfaction in the word structure under an assignment of the free variables. A *sentence* is a formula without free variables and defines the language of the words whose structure satisfies it. The empty word is the empty structure, in which every existential quantifier is false and every universal quantifier is true.
+No proof rules — semantics `Formula.Realize` is satisfaction in the word structure under an assignment of the free variables. A _sentence_ is a formula without free variables and defines the language of the words whose structure satisfies it. The empty word is the empty structure, in which every existential quantifier is false and every universal quantifier is true.
 
 ## Connective Rules
 
@@ -25,7 +25,7 @@ Atoms $P_a(x)$, $x < y$, $x \in X$; connectives $\bot$, $\Rightarrow$; existenti
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{every FO-definable language is MSO-definable}
 && (\mathbf{FO[<]} \subseteq \mathbf{WordMSO}) \\
 &\text{Büchi–Elgot–Trakhtenbrot: MSO-definable languages of finite words are exactly the regular languages}
@@ -33,3 +33,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _The companion modules compile MSO formulas to Büchi automata (for $\omega$-words, S1S) and provide the monadic restriction `IsMonadic` of relational second-order logic._
+$$

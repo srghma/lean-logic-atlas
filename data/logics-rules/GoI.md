@@ -2,7 +2,7 @@
 
 > **Gödel Incompleteness Status:** **Cannot prove Gödel 1 or Gödel 2** (a semantics construction for the decidable propositional logic $\mathbf{MLL}$; it is not a theory of arithmetic).
 
-_Simplified Geometry of Interaction for multiplicative linear logic without neutrals (unit-free $\mathbf{MLL}$), after Girard (*GoI V*) and Seiller (*Interaction graphs: multiplicatives*). A **project** $\mathfrak{a}$ over a carrier $\alpha$ is a pair of a *wager* $\mathfrak{a}.\mathrm{wager} \in \mathbb{N}$ (a remnant of self-closed cycles) and a *plot* $\mathfrak{a}.\mathrm{plot} \in \mathrm{Perm}(\alpha)$ (a permutation of loci). Projects compose by $+$ (disjoint sum of loci) and $*$ (composition of plots), and interact via **execution** $\mathbin{∷}$ (trace), inducing a phase semantics of **conducts**._
+_Simplified Geometry of Interaction for multiplicative linear logic without neutrals (unit-free $\mathbf{MLL}$), after Girard (*GoI V*) and Seiller (*Interaction graphs: multiplicatives*). A **project** $\mathfrak{a}$ over a carrier $\alpha$ is a pair of a *wager* $\mathfrak{a}.\mathrm{wager} \in \mathbb{N}$ (a remnant of self-closed cycles) and a *plot* $\mathfrak{a}.\mathrm{plot} \in \mathrm{Perm}(\alpha)$ (a permutation of loci). Projects compose by $+$ (disjoint sum of loci) and $\*$ (composition of plots), and interact via **execution** $\mathbin{∷}$ (trace), inducing a phase semantics of **conducts**._
 
 _Formalized in `Foundation-pre-855/Foundation/LinearLogic/MLL/GoI.lean` (structure `MLL.GoI.Project`, verified) on top of `Foundation/LinearLogic/MLL/Propositional.lean`._
 

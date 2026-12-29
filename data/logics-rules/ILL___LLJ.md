@@ -12,7 +12,7 @@ $$A, B ::= X \mid \top \mid A \otimes B \mid A \,\&\, B \mid A \oplus B \mid A \
 
 ## Identity, Cut, and Structural Rules
 
-$$\dfrac{}{A \vdash A} \quad (\mathrm{id})
+$$ \dfrac{}{A \vdash A} \quad (\mathrm{id})
 \qquad
 \dfrac{\Delta \vdash B \quad B, \Delta' \vdash \gamma}{\Delta, \Delta' \vdash \gamma} \quad (\mathrm{cut})$$
 
@@ -55,3 +55,4 @@ Up-linear implication:
 $$\dfrac{\Delta \vdash A \quad B, \Gamma \vdash \gamma}{\Delta, \Gamma, A \multimap B \vdash \gamma} \quad (\multimap_L)
 \qquad
 \dfrac{A, \Delta \vdash B}{\Delta \vdash A \multimap B} \quad (\multimap_R)$$
+$$

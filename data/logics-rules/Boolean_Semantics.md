@@ -24,7 +24,7 @@ _The connective rules of $\mathbf{LK}$ are sound for this semantics: each rule p
 
 ## Key Facts (Soundness and Completeness)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\textbf{Soundness:} && LK \vdash \Delta \vdash \Gamma \;\Longrightarrow\; \Delta \vdash \Gamma \text{ valid in every Boolean algebra} \\
 &\textbf{Completeness:} && \Delta \vdash \Gamma \text{ valid in all Boolean algebras} \;\Longrightarrow\; LK \vdash \Delta \vdash \Gamma \\
 &\textbf{Characterisation:} && LK \vdash \Delta \vdash \Gamma \;\Longleftrightarrow\; \Delta \vdash \Gamma \text{ valid in all Boolean algebras}
@@ -34,3 +34,4 @@ $$\begin{aligned}
 &\text{The Lindenbaum–Tarski algebra of } \mathbf{CPC} \text{ (formulas modulo provable equivalence) is a Boolean algebra.} \\
 &\text{Provability in } \mathbf{LK} \text{ forms a (thin) polycategory; evaluation in a Boolean algebra is a polyfunctor (soundness, categorically).}
 \end{aligned}$$
+$$

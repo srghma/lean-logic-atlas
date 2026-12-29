@@ -12,7 +12,7 @@ Same as $\mathbf{GL}$: propositional modal logic with $\Box$.
 
 $\mathbf{Grz}$ is the smallest normal modal logic containing:
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\Box(\varphi \to \psi) \to (\Box\varphi \to \Box\psi) && \text{(K)} \\
 &\Box\varphi \to \Box\Box\varphi && \text{(4, transitivity)} \\
 &\Box\varphi \to \varphi && \text{(T, reflexivity)} \\
@@ -38,3 +38,4 @@ Equivalently: $R$ is a converse well-founded partial order (Noetherian).
 ## Hierarchy
 
 $$\mathbf{S4} \;\subsetneq\; \mathbf{Grz} \;=\; \mathbf{GL} + \mathbf{T}$$
+$$

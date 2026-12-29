@@ -10,7 +10,7 @@ First-order language $\mathcal{L}_{\mathrm{set}}$ with a single binary relation 
 
 ## Axioms of $\mathbf{BST}$
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\forall x y.\, x = y \leftrightarrow \forall z.\, (z \in x \leftrightarrow z \in y) && \text{(extensionality)} \\
 &\exists e.\, \forall z.\, z \notin e && \text{(empty set)} \\
 &\forall x y.\, \exists z.\, \forall w.\, (w \in z \leftrightarrow w = x \lor w = y) && \text{(pairing)} \\
@@ -33,3 +33,4 @@ Plus the equality axioms $\mathbf{EQ}\, \mathcal{L}_{\mathrm{set}}$.
 ## Hierarchy
 
 $$\mathbf{BST} \;\subsetneq\; \mathbf{Z} = \mathbf{BST} + \mathbf{SEP} \;\subsetneq\; \mathbf{ZF} = \mathbf{Z} + \mathbf{REPL}$$
+$$

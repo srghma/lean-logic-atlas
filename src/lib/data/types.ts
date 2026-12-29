@@ -83,13 +83,7 @@ export interface CategoryMeta {
 	description: string;
 }
 
-export type ImplStatus =
-	| 'verified'
-	| 'partial'
-	| 'unverified'
-	| 'todo'
-	| 'removed'
-	| 'pedagogical';
+export type ImplStatus = 'verified' | 'partial' | 'unverified' | 'todo' | 'removed' | 'pedagogical';
 
 export interface GrammarLink {
 	label: string;
@@ -317,12 +311,7 @@ export interface Implementation {
 
 /** Verification status for Gödel-theorem applicability (G1/G2) checks. */
 export type GuidanceStatus =
-	| 'not-applicable'
-	| 'lean-verified'
-	| 'partial'
-	| 'literature-only'
-	| 'unverified'
-	| 'unsupported';
+	'not-applicable' | 'lean-verified' | 'partial' | 'literature-only' | 'unverified' | 'unsupported';
 
 export interface CatalogNode {
 	id: NonEmptyString;

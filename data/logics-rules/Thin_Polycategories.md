@@ -10,7 +10,7 @@ _Symmetry (the action of permutations on inputs and outputs) is built in by usin
 
 Four thin structures over a type of colours $C$:
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\textbf{Thin polycategory} && \mathrm{Hom}\; \Gamma\; \Delta \quad (\Gamma, \Delta \text{ finsets}) \\
 &\textbf{Thin multiset polycategory} && \mathrm{Hom}\; \Gamma\; \Delta \quad (\Gamma, \Delta \text{ multisets; for linear logic}) \\
 &\textbf{Thin coloured operad} && \mathrm{Hom}\; \Gamma\; B \quad (\Gamma \text{ finset, single output } B) \\
@@ -38,3 +38,4 @@ $$\begin{aligned}
 &\text{A Girard quantale } Q \text{ is a thin multiset polycategory:} & \mathrm{Hom}\; \Gamma\; \Delta &\;:\Longleftrightarrow\; {\textstyle\prod} \Gamma * {\textstyle\prod} \Delta^\perp \le d \\
 &\text{A meet-semilattice with top (Heyting algebra) } L \text{ is a thin coloured operad:} & \mathrm{Hom}\; \Gamma\; B &\;:\Longleftrightarrow\; {\textstyle\bigwedge} \Gamma \le B
 \end{aligned}$$
+$$

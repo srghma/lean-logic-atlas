@@ -14,7 +14,7 @@ A **Kripke model** for a relational first-order language $L$ consists of:
 
 ## Conditions
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{Domain nonempty}: && \forall w.\, D(w) \neq \emptyset \\
 &\text{Domain antimonotone}: && w \geq v \rightarrow D(w) \subseteq D(v) \\
 &\text{Relation monotone}: && R_w(\vec{a}) \land w \geq v \rightarrow R_v(\vec{a})
@@ -40,3 +40,4 @@ w \Vdash \exists x.\, \varphi &\iff \exists a \in D(w).\, w \Vdash \varphi[a/x]
 - **Classical semantics**: For classical logic, one can use a single world or the double-negation translation.
 - **Monotonicity**: The forcing relation is monotone: $w \Vdash \varphi \land w \geq v \rightarrow v \Vdash \varphi$ (for appropriate formulas).
 - **Constant domain**: A Kripke model with $D(w) = C$ for all $w$ is a constant-domain model.
+$$

@@ -18,6 +18,7 @@ $$\alpha_n := \neg\Box^{[n]}\bot \to \neg\Box^{[n+1]}\bot$$
 $\mathbf{A} = \mathbf{GL}\alpha\,\mathrm{Set.univ} = \mathbf{GL} + \{\alpha_n \mid n \in \mathbb{N}\}$.
 
 That is, $\mathbf{A}$ is the smallest logic containing:
+
 - All axioms of $\mathbf{GL}$: K, 4, Löb
 - All $\alpha_n$ for $n \in \mathbb{N}$
 
@@ -25,7 +26,7 @@ That is, $\mathbf{A}$ is the smallest logic containing:
 
 - **Decidable**: $\mathbf{A}$ is decidable.
 - **$\mathbf{GL} \subsetneq \mathbf{A} \subsetneq \mathbf{D}$**: Strict inclusions.
-- **$\mathbf{A} \equiv \mathbf{PL}(\mathbf{PA}, \mathbf{PA} + \mathrm{Con}_\omega(\mathbf{PA}))$**: The relative provability logic of $\mathbf{PA} + \mathrm{Con}_\omega(\mathbf{PA})$ over $\mathbf{PA}$.
+- **$\mathbf{A} \equiv \mathbf{PL}(\mathbf{PA}, \mathbf{PA} + \mathrm{Con}\_\omega(\mathbf{PA}))$**: The relative provability logic of $\mathbf{PA} + \mathrm{Con}_\omega(\mathbf{PA})$ over $\mathbf{PA}$.
 - **$\mathbf{A}$ proves $\neg\Box^{[n]}\bot$ for all $n$**: By induction using $\alpha_n$.
 
 ## Hierarchy

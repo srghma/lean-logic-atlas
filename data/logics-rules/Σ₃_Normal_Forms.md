@@ -31,7 +31,7 @@ an OR of width-$k$ CNFs.
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\Pi_3^k(f) = \Sigma_3^k(\neg f)
 && (\text{De Morgan duality}) \\
 &|f^{-1}(1)| \;\leq\; \Sigma_3^k(f) \cdot 2^{(1 - 1/k + \varepsilon) N + C D}
@@ -41,3 +41,4 @@ $$\begin{aligned}
 &\text{the exponent } 1/k \text{ cannot be improved: parity is an OR of } 2^{n/k - 1} \text{ formulas of width } k
 && (\text{tightness})
 \end{aligned}$$
+$$

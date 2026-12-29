@@ -25,7 +25,7 @@ Ordinary first-order connectives and quantifiers over positions; the order $<$ a
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{a language is first-order definable iff it is the language of a sentence over the word vocabulary}
 && (\text{foDefinable\_iff\_exists\_sentence}) \\
 &\text{first-order definable languages of finite words are exactly the star-free regular languages (McNaughton–Papert)}
@@ -35,3 +35,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _References: Libkin, Elements of Finite Model Theory, Sections 1.3 and 7.4._
+$$

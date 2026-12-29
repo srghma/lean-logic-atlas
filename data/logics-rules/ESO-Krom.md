@@ -24,14 +24,14 @@ No proof rules — satisfiability on a finite structure $M$ is characterized by 
 
 The guarded 2-clauses act as propositional implications over ground atoms:
 
-$$\dfrac{\mathrm{guard} \quad lit_1}{lit_2?} \quad (\text{when the clause is } \mathrm{guard} \rightarrow (lit_1? \lor lit_2?) \text{ with one slot empty})
+$$ \dfrac{\mathrm{guard} \quad lit_1}{lit_2?} \quad (\text{when the clause is } \mathrm{guard} \rightarrow (lit_1? \lor lit_2?) \text{ with one slot empty})
 \qquad
 \dfrac{}{\bot} \quad (\text{when both slots are empty and the guard holds})
 $$
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{SO∃-Krom embeds into ordinary ESO preserving truth (}toESO\text{), hence is isomorphism-invariant}
 && (\text{fragment of } \mathbf{ESO}) \\
 &\text{finite-model truth is decided by the 2-SAT implication graph (Aspvall–Plass–Tarjan)}
@@ -39,3 +39,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _Matching the clause shape of Grädel's textbook definition (SO-KROM / Σ¹₁-KROM); the original SO∃-Krom characterization of NL holds over successor structures with quantifier-free guards._
+$$

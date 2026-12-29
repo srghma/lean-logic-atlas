@@ -10,7 +10,7 @@ Same as $\mathbf{PA}^-$: language $\mathcal{L}_{\mathrm{or}}$ with $0, 1, +, \cd
 
 ## Axioms of $\mathbf{R}$
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{All axioms of } \mathbf{R}_0 \\
 &\forall n \in \mathbb{N}.\; \forall x.\, x \leq \overline{n} \lor \overline{n} \leq x && \text{(Ω₅)}
 \end{aligned}$$
@@ -26,3 +26,4 @@ $$\begin{aligned}
 ## Hierarchy
 
 $$\mathbf{EQ}\, \mathcal{L}_{\mathrm{or}} \;\subseteq\; \mathbf{R}_0 \;\subsetneq\; \mathbf{R} \;\subsetneq\; \mathbf{Q} \;\subsetneq\; \mathbf{PA}^-$$
+$$

@@ -22,14 +22,14 @@ A derivation is a binary tree `StabbingPlanes.Tree φ ctx` parameterized by the 
 
 ## Connective Rules
 
-$$\dfrac{T_{\mathrm{left}} \;\; T_{\mathrm{right}}}{\text{branch on } a \cdot x \leq b - 1 \;\big|\; a \cdot x \geq b} \quad (\mathrm{branch})
+$$ \dfrac{T_{\mathrm{left}} ;; T_{\mathrm{right}}}{\text{branch on } a \cdot x \leq b - 1 ;\big|; a \cdot x \geq b} \quad (\mathrm{branch})
 \qquad
 \dfrac{}{\text{Farkas certificate at a leaf}} \quad (\mathrm{leaf})
 $$
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{every } 0/1 \text{ assignment reaching a leaf falsifies the weighted clause sum, hence some active clause}
 && (\text{soundness}) \\
 &\text{a cutting planes refutation compiles to an } \mathbf{SP} \text{ tree with } T.\mathrm{size} \leq 2 \cdot |\mathrm{ls}| + 1
@@ -37,3 +37,4 @@ $$\begin{aligned}
 &\text{unit-coefficient quasi-polynomial } \mathbf{SP} \text{ refutations of Tseitin formulas on bounded-degree expanders}
 && (\text{separation from PC and Resolution})
 \end{aligned}$$
+$$

@@ -23,7 +23,7 @@ $$(\forall x.\, \varphi(x) \leftrightarrow \neg \psi(x)) \rightarrow \varphi(0) 
 ## Key Properties
 
 - **$\mathbf{I}\Delta_0 = \mathbf{I}\Sigma_0$**: The two are equivalent (every $\Sigma_0$ formula is $\Delta_0$ and vice versa).
-- **$\mathbf{I}\Delta_0 = \mathbf{I}\Sigma^+_0$**: The broad hierarchy collapses at level 0.
+- **$\mathbf{I}\Delta_0 = \mathbf{I}\Sigma^+\_0$**: The broad hierarchy collapses at level 0.
 - **Bounded collection**: $\mathbf{I}\Delta_0$ proves $\mathbf{B}\Sigma_1$ (bounded $\Sigma_1$ collection).
 - **Essentially undecidable**: Extends $\mathbf{Q}$.
 

@@ -23,7 +23,7 @@ The term formers: variables, sorts, dependent products $\prod(A, B)$ (written $\
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{renaming is functorial and capture-avoiding substitution composes}
 && (\texttt{rename\_rename}, \texttt{subst\_subst}) \\
 &\text{substitution commutes with beta instantiation}
@@ -31,3 +31,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _The lambda cube (the full PTS with its typing rules) is a companion development; this module provides the annotated de Bruijn syntax._
+$$

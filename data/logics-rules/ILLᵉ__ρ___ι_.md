@@ -14,7 +14,7 @@ $$A \multimap B := ({\neg}A) \mathbin{⅋} B \qquad (\text{up-linear implication
 
 Contexts $\Delta, \Gamma$ are multisets (exchange is implicit).
 
-$$\dfrac{}{A \vdash A} \quad (\mathrm{id})
+$$ \dfrac{}{A \vdash A} \quad (\mathrm{id})
 \qquad
 \dfrac{\Delta \vdash B, \Gamma \quad B, \Delta' \vdash \Gamma'}{\Delta, \Delta' \vdash \Gamma, \Gamma'} \quad (\mathrm{cut})$$
 
@@ -49,3 +49,4 @@ $$\dfrac{!\Delta, !A \vdash {?}\Gamma}{!\Delta, !?A \vdash {?}\Gamma} \quad ({!?
 \dfrac{!\Delta \vdash {?}B, {?}\Gamma}{!\Delta \vdash {?!}B, {?}\Gamma} \quad ({?!}R^{!?})$$
 
 _These rules are not sound in arbitrary Girard quantales; soundness is stated for $\mathbf{ILC}$ ($\iota = \mathrm{false}$)._
+$$

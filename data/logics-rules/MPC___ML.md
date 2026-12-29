@@ -87,17 +87,17 @@ Unlike the Gentzen sequent presentation above, `Foundation` formalizes minimal p
 
 `FFL.Entailment.Minimal` is a typeclass extending:
 
-| Typeclass | Axiom / Rule | Lean Signature |
-| :--- | :--- | :--- |
-| `ModusPonens 𝓢` | `mdp` (`⨀`) | `𝓢 ⊢ φ 🡒 ψ → 𝓢 ⊢ φ → 𝓢 ⊢ ψ` |
-| `NegationEquiv 𝓢` | `neg_equiv` (`Axioms.NegEquiv`) | `𝓢 ⊢ ∼φ 🡘 (φ 🡒 ⊥)` |
-| `HasAxiomVerum 𝓢` | `verum` (`Axioms.Verum`) | `𝓢 ⊢ ⊤` |
-| `HasAxiomImplyK 𝓢` | `implyK` (`Axioms.ImplyK`) | `𝓢 ⊢ φ 🡒 ψ 🡒 φ` |
-| `HasAxiomImplyS 𝓢` | `implyS` (`Axioms.ImplyS`) | `𝓢 ⊢ (φ 🡒 ψ 🡒 χ) 🡒 (φ 🡒 ψ) 🡒 φ 🡒 χ` |
-| `HasAxiomAndElim 𝓢` | `and₁`, `and₂` (`Axioms.AndElim₁`, `AndElim₂`) | `𝓢 ⊢ φ ⋏ ψ 🡒 φ`, `𝓢 ⊢ φ ⋏ ψ 🡒 ψ` |
-| `HasAxiomAndInst 𝓢` | `and₃` (`Axioms.AndInst`) | `𝓢 ⊢ φ 🡒 ψ 🡒 φ ⋏ ψ` |
-| `HasAxiomOrInst 𝓢` | `or₁`, `or₂` (`Axioms.OrInst₁`, `OrInst₂`) | `𝓢 ⊢ φ 🡒 φ ⋎ ψ`, `𝓢 ⊢ ψ 🡒 φ ⋎ ψ` |
-| `HasAxiomOrElim 𝓢` | `or₃` (`Axioms.OrElim`) | `𝓢 ⊢ (φ 🡒 χ) 🡒 (ψ 🡒 χ) 🡒 (φ ⋎ ψ 🡒 χ)` |
+| Typeclass           | Axiom / Rule                                   | Lean Signature                        |
+| :------------------ | :--------------------------------------------- | :------------------------------------ |
+| `ModusPonens 𝓢`     | `mdp` (`⨀`)                                    | `𝓢 ⊢ φ 🡒 ψ → 𝓢 ⊢ φ → 𝓢 ⊢ ψ`           |
+| `NegationEquiv 𝓢`   | `neg_equiv` (`Axioms.NegEquiv`)                | `𝓢 ⊢ ∼φ 🡘 (φ 🡒 ⊥)`                    |
+| `HasAxiomVerum 𝓢`   | `verum` (`Axioms.Verum`)                       | `𝓢 ⊢ ⊤`                               |
+| `HasAxiomImplyK 𝓢`  | `implyK` (`Axioms.ImplyK`)                     | `𝓢 ⊢ φ 🡒 ψ 🡒 φ`                       |
+| `HasAxiomImplyS 𝓢`  | `implyS` (`Axioms.ImplyS`)                     | `𝓢 ⊢ (φ 🡒 ψ 🡒 χ) 🡒 (φ 🡒 ψ) 🡒 φ 🡒 χ`   |
+| `HasAxiomAndElim 𝓢` | `and₁`, `and₂` (`Axioms.AndElim₁`, `AndElim₂`) | `𝓢 ⊢ φ ⋏ ψ 🡒 φ`, `𝓢 ⊢ φ ⋏ ψ 🡒 ψ`      |
+| `HasAxiomAndInst 𝓢` | `and₃` (`Axioms.AndInst`)                      | `𝓢 ⊢ φ 🡒 ψ 🡒 φ ⋏ ψ`                   |
+| `HasAxiomOrInst 𝓢`  | `or₁`, `or₂` (`Axioms.OrInst₁`, `OrInst₂`)     | `𝓢 ⊢ φ 🡒 φ ⋎ ψ`, `𝓢 ⊢ ψ 🡒 φ ⋎ ψ`      |
+| `HasAxiomOrElim 𝓢`  | `or₃` (`Axioms.OrElim`)                        | `𝓢 ⊢ (φ 🡒 χ) 🡒 (ψ 🡒 χ) 🡒 (φ ⋎ ψ 🡒 χ)` |
 
 ### Contexts and Sequent Rule Correspondence
 
@@ -108,27 +108,27 @@ Although `Foundation/Vorspiel/Multiset.lean` and `Multiset.adjunctiveSet` (`Foun
 
 Both `FiniteContext` and `Context` carry instances of `Entailment.Minimal`, `Axiomatized`, and `Deduction` (`FiniteContext` also has `StrongCut`), so every sequent rule in $\mathbf{MPC}$ corresponds to a derived rule in `Minimal.lean`:
 
-| Sequent Rule | `FiniteContext` / `Context` Correspondence | Hilbert-Level Correspondence |
-| :--- | :--- | :--- |
-| $(\mathrm{id})$ | `FiniteContext.id`, `FiniteContext.by_axm`, `FiniteContext.by_axm₀`, `Context.by_axm` | `C_id` (`𝓢 ⊢ φ 🡒 φ`) |
-| $(\mathrm{cut})$ | `StrongCut (FiniteContext F 𝓢) (FiniteContext F 𝓢)` (`StrongCut.cut`); single-formula cut via `FiniteContext.deduct` + `FiniteContext.mdp'` + `weakening` | `C_trans` (`𝓢 ⊢ φ 🡒 ψ → 𝓢 ⊢ ψ 🡒 χ → 𝓢 ⊢ φ 🡒 χ`); generalized form `cut` (`Minimal.lean`) |
-| $(\mathrm{weak}_L)$ | `FiniteContext.weakening` (`List.Subset`), `Context.weakening` (`Set.Subset`), `Axiomatized.to_adjoin` | `C_of_conseq` / `dhyp`, `left_K_intro_right` |
-| $(\mathrm{contr}_L)$ | Implicit in `FiniteContext.weakening` (`(A :: A :: Δ) ⊆ (A :: Δ)`) and `Context` (`Set`) | `C_of_CC` (`𝓢 ⊢ φ 🡒 φ 🡒 ψ → 𝓢 ⊢ φ 🡒 ψ`) |
-| $(\mathrm{tt}_L)^*$ | Derivable via `FiniteContext.weakening` / `Context.weakening` | `left_K_intro_right` |
-| $(\mathrm{tt}_R)$ | `Entailment.HasAxiomVerum` instances on `FiniteContext` and `Context.minimal` | `HasAxiomVerum.verum`, `CV` (`𝓢 ⊢ φ 🡒 ⊤`) |
-| $(\land_{L1}), (\land_{L2})$ | `K_left` / `K_right` on `by_axm₀` + `deduct` + `mdp` + `weakening` | `HasAxiomAndElim.and₁`, `and₂`, `left_K_intro_left`, `left_K_intro_right` |
-| $(\land_R)$ | `K_intro` (via `Entailment.Minimal` instance on `FiniteContext`/`Context`) | `HasAxiomAndInst.and₃`, `K_intro`, `CK_of_C_of_C` |
-| $(\lor_L)$ | `FiniteContext.deduct` / `Context.deduct` + `left_A_intro` + `deductInv` (or `of_C_of_C_of_A` / `A_cases`) | `HasAxiomOrElim.or₃`, `left_A_intro`, `of_C_of_C_of_A` |
-| $(\lor_{R1}), (\lor_{R2})$ | `A_intro_left`, `A_intro_right` (via `Entailment.Minimal` instance on `FiniteContext`/`Context`) | `HasAxiomOrInst.or₁`, `or₂`, `A_intro_left`, `A_intro_right` |
-| $(\Rightarrow_L)$ | `deduct` + `weakening` + `by_axm₀` + `mdp` twice | `inner_mdp` (`𝓢 ⊢ φ ⋏ (φ 🡒 ψ) 🡒 ψ`) |
-| $(\Rightarrow_R)$ | `FiniteContext.deduct`, `Context.deduct` (`Deduction.ofInsert`) | — (Deduction Theorem into Hilbert implication) |
+| Sequent Rule                 | `FiniteContext` / `Context` Correspondence                                                                                                                | Hilbert-Level Correspondence                                                             |
+| :--------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------- |
+| $(\mathrm{id})$              | `FiniteContext.id`, `FiniteContext.by_axm`, `FiniteContext.by_axm₀`, `Context.by_axm`                                                                     | `C_id` (`𝓢 ⊢ φ 🡒 φ`)                                                                     |
+| $(\mathrm{cut})$             | `StrongCut (FiniteContext F 𝓢) (FiniteContext F 𝓢)` (`StrongCut.cut`); single-formula cut via `FiniteContext.deduct` + `FiniteContext.mdp'` + `weakening` | `C_trans` (`𝓢 ⊢ φ 🡒 ψ → 𝓢 ⊢ ψ 🡒 χ → 𝓢 ⊢ φ 🡒 χ`); generalized form `cut` (`Minimal.lean`) |
+| $(\mathrm{weak}_L)$          | `FiniteContext.weakening` (`List.Subset`), `Context.weakening` (`Set.Subset`), `Axiomatized.to_adjoin`                                                    | `C_of_conseq` / `dhyp`, `left_K_intro_right`                                             |
+| $(\mathrm{contr}_L)$         | Implicit in `FiniteContext.weakening` (`(A :: A :: Δ) ⊆ (A :: Δ)`) and `Context` (`Set`)                                                                  | `C_of_CC` (`𝓢 ⊢ φ 🡒 φ 🡒 ψ → 𝓢 ⊢ φ 🡒 ψ`)                                                  |
+| $(\mathrm{tt}_L)^*$          | Derivable via `FiniteContext.weakening` / `Context.weakening`                                                                                             | `left_K_intro_right`                                                                     |
+| $(\mathrm{tt}_R)$            | `Entailment.HasAxiomVerum` instances on `FiniteContext` and `Context.minimal`                                                                             | `HasAxiomVerum.verum`, `CV` (`𝓢 ⊢ φ 🡒 ⊤`)                                                |
+| $(\land_{L1}), (\land_{L2})$ | `K_left` / `K_right` on `by_axm₀` + `deduct` + `mdp` + `weakening`                                                                                        | `HasAxiomAndElim.and₁`, `and₂`, `left_K_intro_left`, `left_K_intro_right`                |
+| $(\land_R)$                  | `K_intro` (via `Entailment.Minimal` instance on `FiniteContext`/`Context`)                                                                                | `HasAxiomAndInst.and₃`, `K_intro`, `CK_of_C_of_C`                                        |
+| $(\lor_L)$                   | `FiniteContext.deduct` / `Context.deduct` + `left_A_intro` + `deductInv` (or `of_C_of_C_of_A` / `A_cases`)                                                | `HasAxiomOrElim.or₃`, `left_A_intro`, `of_C_of_C_of_A`                                   |
+| $(\lor_{R1}), (\lor_{R2})$   | `A_intro_left`, `A_intro_right` (via `Entailment.Minimal` instance on `FiniteContext`/`Context`)                                                          | `HasAxiomOrInst.or₁`, `or₂`, `A_intro_left`, `A_intro_right`                             |
+| $(\Rightarrow_L)$            | `deduct` + `weakening` + `by_axm₀` + `mdp` twice                                                                                                          | `inner_mdp` (`𝓢 ⊢ φ ⋏ (φ 🡒 ψ) 🡒 ψ`)                                                      |
+| $(\Rightarrow_R)$            | `FiniteContext.deduct`, `Context.deduct` (`Deduction.ofInsert`)                                                                                           | — (Deduction Theorem into Hilbert implication)                                           |
 
 ### Fundamental Laws in Lean (`Foundation/Propositional/Entailment/Minimal.lean`)
 
-| Law | Lean Identifier | Type |
-| :--- | :--- | :--- |
-| $A \Rightarrow (B \Rightarrow A)$ | `HasAxiomImplyK.implyK` | `𝓢 ⊢ φ 🡒 ψ 🡒 φ` |
-| $(A \Rightarrow B \Rightarrow C) \Rightarrow ((A \Rightarrow B) \Rightarrow (A \Rightarrow C))$ | `HasAxiomImplyS.implyS` | `𝓢 ⊢ (φ 🡒 ψ 🡒 χ) 🡒 (φ 🡒 ψ) 🡒 φ 🡒 χ` |
-| $(A \Rightarrow B) \Rightarrow (\neg B \Rightarrow \neg A)$ | `CCCNN` | `𝓢 ⊢ (φ 🡒 ψ) 🡒 (∼ψ 🡒 ∼φ)` |
-| $A \Rightarrow \neg\neg A$ | `dni` | `𝓢 ⊢ φ 🡒 ∼∼φ` |
-| $\neg\neg\neg A \Leftrightarrow \neg A$ | `tneIff` (from `tne` and `dni`) | `𝓢 ⊢ ∼∼∼φ 🡘 ∼φ` |
+| Law                                                                                             | Lean Identifier                 | Type                                |
+| :---------------------------------------------------------------------------------------------- | :------------------------------ | :---------------------------------- |
+| $A \Rightarrow (B \Rightarrow A)$                                                               | `HasAxiomImplyK.implyK`         | `𝓢 ⊢ φ 🡒 ψ 🡒 φ`                     |
+| $(A \Rightarrow B \Rightarrow C) \Rightarrow ((A \Rightarrow B) \Rightarrow (A \Rightarrow C))$ | `HasAxiomImplyS.implyS`         | `𝓢 ⊢ (φ 🡒 ψ 🡒 χ) 🡒 (φ 🡒 ψ) 🡒 φ 🡒 χ` |
+| $(A \Rightarrow B) \Rightarrow (\neg B \Rightarrow \neg A)$                                     | `CCCNN`                         | `𝓢 ⊢ (φ 🡒 ψ) 🡒 (∼ψ 🡒 ∼φ)`           |
+| $A \Rightarrow \neg\neg A$                                                                      | `dni`                           | `𝓢 ⊢ φ 🡒 ∼∼φ`                       |
+| $\neg\neg\neg A \Leftrightarrow \neg A$                                                         | `tneIff` (from `tne` and `dni`) | `𝓢 ⊢ ∼∼∼φ 🡘 ∼φ`                     |

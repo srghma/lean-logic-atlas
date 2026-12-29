@@ -10,7 +10,7 @@ Same as $\mathbf{PA}^-$: language $\mathcal{L}_{\mathrm{or}}$ with $0, 1, +, \cd
 
 ## Axioms of $\mathbf{R}_0$
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{All equality axioms } \mathbf{EQ}\, \mathcal{L}_{\mathrm{or}} \\
 &\forall n m \in \mathbb{N}.\; \overline{n} + \overline{m} = \overline{n+m} && \text{(Ω₁)} \\
 &\forall n m \in \mathbb{N}.\; \overline{n} \cdot \overline{m} = \overline{n \cdot m} && \text{(Ω₂)} \\
@@ -35,3 +35,4 @@ where $\overline{n}$ denotes the numeral for $n$.
 ## Hierarchy
 
 $$\mathbf{EQ}\, \mathcal{L}_{\mathrm{or}} \;\subseteq\; \mathbf{R}_0 \;\subsetneq\; \mathbf{R} \;\subsetneq\; \mathbf{Q} \;\subsetneq\; \mathbf{PA}^-$$
+$$

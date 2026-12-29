@@ -14,7 +14,7 @@ That is, this relative provability logic is exactly Dzhaparidze's logic $\mathbf
 
 - **Decidable**: The relative provability logic is decidable.
 - **$\mathbf{A} \subsetneq \mathbf{D}$**: Strictly stronger than Artemov's logic.
-- **$\mathrm{Rfn}_{\Sigma_1}$**: The $\Sigma_1$-reflection principle: $\mathrm{Pr}_{\Sigma_1}(\ulcorner \varphi \urcorner) \rightarrow \varphi$ for $\Sigma_1$ sentences $\varphi$.
+- **$\mathrm{Rfn}\_{\Sigma_1}$**: The $\Sigma_1$-reflection principle: $\mathrm{Pr}_{\Sigma_1}(\ulcorner \varphi \urcorner) \rightarrow \varphi$ for $\Sigma_1$ sentences $\varphi$.
 - **Arithmetical interpretation**: $\mathbf{PL}(\mathbf{I}\Sigma_1, \mathbf{I}\Sigma_1 + \mathrm{Rfn}_{\Sigma_1}) \vdash \varphi$ iff $\mathbf{I}\Sigma_1 + \mathrm{Rfn}_{\Sigma_1}(\mathbf{I}\Sigma_1) \vdash \varphi^*$.
 
 ## Hierarchy

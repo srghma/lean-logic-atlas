@@ -25,7 +25,7 @@ The expression constructors: union $\cup$, complement $\overline{\;\;}$ (relativ
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{star-free languages are regular}
 && (\text{closure under the regular operations}) \\
 &\{\varepsilon\} \text{ is star-free} \;\Longleftrightarrow\; \text{ the alphabet is finite}
@@ -35,3 +35,4 @@ $$\begin{aligned}
 &\textbf{McNaughton–Papert: } \mathbf{FO[<]}\, \text{definable languages} \;=\; \text{ star-free languages}
 && (\text{logic–automata correspondence})
 \end{aligned}$$
+$$

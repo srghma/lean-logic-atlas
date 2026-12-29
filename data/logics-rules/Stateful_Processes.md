@@ -30,10 +30,11 @@ $$\alpha ::= \mathrm{assign}\;x\;e \mid \mathrm{sendValue}\;p\;e \mid \mathrm{re
 
 Symbolic transitions (`Process.Tr`), collected into the LTS `Process.lts`:
 
-$$\dfrac{}{\mathrm{pre}\;\mathit{prf}\;P \xrightarrow{\mathit{prf.toAct}} P} \qquad
+$$ \dfrac{}{\mathrm{pre};\mathit{prf};P \xrightarrow{\mathit{prf.toAct}} P} \qquad
 \dfrac{}{\mathbf{if}\;e\;\mathbf{then}\;P_1\;\mathbf{else}\;P_2 \xrightarrow{\mathrm{condThen}\;e} P_1} \qquad
 \dfrac{}{\mathbf{if}\;e\;\mathbf{then}\;P_1\;\mathbf{else}\;P_2 \xrightarrow{\mathrm{condElse}\;e} P_2}$$
 
 $$\dfrac{(l, P) \in \mathit{branches}}{p\;\&\;\mathit{branches} \xrightarrow{\mathrm{recvLabel}\;p\;l} P}$$
 
 **Limitations:** no process polymorphism (procedures take no process parameters); recursion is syntax-only (tail-recursive fragment).
+$$

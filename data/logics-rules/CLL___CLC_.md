@@ -14,7 +14,7 @@ $$A^\star := (A \multimap \bot) \qquad (\text{classical linear negation})$$
 
 Contexts: $\Delta$ is a multiset (left), $\Gamma$ is a finset (right); exchange is implicit.
 
-$$\dfrac{}{A \vdash A} \quad (\mathrm{id})
+$$ \dfrac{}{A \vdash A} \quad (\mathrm{id})
 \qquad
 \dfrac{!\Delta \vdash B, \Gamma \quad !\Delta', !B \vdash \Gamma'}{!\Delta, !\Delta' \vdash \Gamma, \Gamma'} \quad (\mathrm{cut}^!)$$
 
@@ -57,3 +57,4 @@ $$\dfrac{!\Delta, A_1 \vdash \Gamma \quad !\Delta, A_2 \vdash \Gamma}{!\Delta, A
 $$\dfrac{!\Delta, B \vdash \Gamma \quad \Theta \vdash A, \Xi}{!\Delta, \Theta, !(A \multimap B) \vdash \Gamma, \Xi} \quad (\multimap_L^!)
 \qquad
 \dfrac{!\Delta, A \vdash B, \Gamma}{!\Delta \vdash A \multimap B, \Gamma} \quad (\multimap_R^!)$$
+$$

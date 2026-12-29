@@ -14,7 +14,7 @@ $$\neg A := (A \Rightarrow \mathrm{ff})$$
 
 ## Identity, Cut, and Structural Rules
 
-$$\dfrac{}{A \vdash A} \quad (\mathrm{id})
+$$ \dfrac{}{A \vdash A} \quad (\mathrm{id})
 \qquad
 \dfrac{\Delta \vdash B \quad B, \Delta' \vdash \gamma}{\Delta, \Delta' \vdash \gamma} \quad (\mathrm{cut})$$
 
@@ -58,3 +58,4 @@ $$\begin{aligned}
 &\text{Algebraic models: generalized Heyting algebras with an arbitrary element interpreting } \mathrm{ff} \\
 &\text{(soundness and completeness hold for this semantics); for Heyting algebras } (\mathrm{ff} \mapsto \bot)\text{, } \mathbf{LJ^m} \text{ is sound.}
 \end{aligned}$$
+$$

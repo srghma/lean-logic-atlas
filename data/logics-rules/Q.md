@@ -10,7 +10,7 @@ Same as $\mathbf{PA}^-$: language $\mathcal{L}_{\mathrm{or}}$ with $0, 1, +, \cd
 
 ## Axioms of $\mathbf{Q}$
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\forall a.\, a + 1 \neq 0 && \text{(succNeZero)} \\
 &\forall a b.\, a + 1 = b + 1 \rightarrow a = b && \text{(succInj)} \\
 &\forall a.\, a = 0 \lor \exists b.\, a = b + 1 && \text{(zeroOrSucc)} \\
@@ -35,3 +35,4 @@ Together with the equality axioms $\mathbf{EQ}\, \mathcal{L}_{\mathrm{or}}$.
 $$\mathbf{EQ}\, \mathcal{L}_{\mathrm{or}} \;\subseteq\; \mathbf{R}_0 \;\subsetneq\; \mathbf{R} \;\subsetneq\; \mathbf{Q} \;\subsetneq\; \mathbf{PA}^-$$
 
 Note: $\mathbf{R}_0 \subsetneq \mathbf{Q}$ because $\mathbf{Q}$ proves $\forall x. x+0 = x$ but $\mathbf{R}_0$ does not (countermodel: $\omega+1$ with $\top + 0 = 0$).
+$$

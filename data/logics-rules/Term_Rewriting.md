@@ -26,7 +26,7 @@ A rewrite step replaces an instance of $lhs$ by the corresponding instance of $r
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\textbf{Critical-pair theorem: if every rule satisfies } termVars(rhs) \subseteq termVars(lhs) \text{ and all critical pairs are joinable,} \\
 &\qquad \text{ then } Step\; R \text{ is locally confluent on } L.Term\; \beta \text{ for every variable type } \beta
 && (\text{local confluence}) \\
@@ -37,3 +37,4 @@ $$\begin{aligned}
 &\text{the computable enumeration is sound and complete for finite TRSs}
 && (\texttt{criticalPairsOfList})
 \end{aligned}$$
+$$

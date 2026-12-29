@@ -24,7 +24,7 @@ The binder may be nested arbitrarily and used at any polarity (unlike LFP, no po
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{finite stabilization at stage } |M|^k
 && (\text{stage\_card\_eq\_ifpVal}) \\
 &\text{every checked FO(LFP) formula agrees with its IFP interpretation on every finite structure}
@@ -34,3 +34,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _(On infinite structures, `ifpVal` captures the $\omega$-stage union rather than the transfinite closure ordinal; the classical Gurevich–Shelah theorem applies to finite structures.)_
+$$

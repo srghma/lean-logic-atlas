@@ -26,9 +26,10 @@ The statement constructors: assignment, sequential composition, conditional, `wh
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{all syntax constructors are primitive recursive}
 && (\texttt{primrec\_aexp\_*}, \texttt{primrec\_bexp\_*}, \texttt{primrec\_stmt\_*}) \\
 &\text{the Gödel numbering is an exact bijection between syntax and codes}
 && (\text{denumerability})
 \end{aligned}$$
+$$

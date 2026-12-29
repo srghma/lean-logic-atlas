@@ -2,7 +2,7 @@
 
 > **Gödel Incompleteness Status:** Not applicable — coherence spaces are a denotational **semantics** for linear logic, not a deductive system.
 
-_Denotational semantics for linear logic (Foundation-pre-855): a **coherence space** is a web (type) $\alpha$ equipped with a reflexive, symmetric **coherence relation** $x \mathrel{⁐} y$; its **points** are the cliques of the web. Linear connectives are interpreted as coherence-space constructions: $\bot / \top$, $\otimes$, $\mathbin{\text{⅋}}$, $\&$, $\oplus$, linear negation $(-)^\perp$, and (stable) functions. Reference: Girard–Lafont–Taylor, _Proofs and Types_ [G.T.L89]._
+_Denotational semantics for linear logic (Foundation-pre-855): a **coherence space** is a web (type) $\alpha$ equipped with a reflexive, symmetric **coherence relation** $x \mathrel{⁐} y$; its **points** are the cliques of the web. Linear connectives are interpreted as coherence-space constructions: $\bot / \top$, $\otimes$, $\mathbin{\text{⅋}}$, $\&$, $\oplus$, linear negation $(-)^\perp$, and (stable) functions. Reference: Girard–Lafont–Taylor, *Proofs and Types* [G.T.L89]._
 
 Implemented in `Foundation/Semantics/CoherenceSpace/Basic.lean` (`LO.CoherenceSpace`, status: verified).
 

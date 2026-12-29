@@ -21,12 +21,12 @@ Programs form a free monad: `return` and heterogeneous `bind` sequence computati
 
 ## Connective Rules
 
-$$\dfrac{}{\mathrm{return}\; a} \quad \dfrac{M \quad f}{M \gg\!\!= f} \quad \dfrac{q : \iota}{\mathrm{query}\; q} \quad (\text{one typed oracle call})
+$$ \dfrac{}{\mathrm{return}; a} \quad \dfrac{M \quad f}{M \gg!!= f} \quad \dfrac{q : \iota}{\mathrm{query}; q} \quad (\text{one typed oracle call})
 $$
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{interpretation in any same-universe monad by answering each call with a handler (}interpret\text{), preserving sequencing; interpretations compose}
 && (\texttt{interpret\_interpret}) \\
 &\text{heterogeneous call substitution into another } OracleComp \text{ composes, and on a single universe agrees with } interpret
@@ -36,3 +36,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _The design follows VCVio (Devon Tuma, Quang Dao, and collaborators): `OracleSpec` and `OracleComp` are their definitions, and `interpret` is their `simulateQ`._
+$$

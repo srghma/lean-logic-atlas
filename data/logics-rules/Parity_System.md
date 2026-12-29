@@ -24,14 +24,14 @@ $$
 
 ## Connective Rules
 
-$$\dfrac{\bigoplus_{i \in S_1} x_i = b_1 \qquad \bigoplus_{i \in S_2} x_i = b_2}{\bigoplus_{i \in S_1 \triangle S_2} x_i = b_1 \oplus b_2} \quad (\text{summation, result width} \leq w)
+$$ \dfrac{\bigoplus_{i \in S_1} x_i = b_1 \qquad \bigoplus_{i \in S_2} x_i = b_2}{\bigoplus_{i \in S_1 \triangle S_2} x_i = b_1 \oplus b_2} \quad (\text{summation, result width} \leq w)
 \qquad
 \dfrac{}{0 = 0} \quad \dfrac{}{\bigoplus_{i \in S} x_i = b} \quad (S \in P,\; |S| \leq w)
 $$
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{every derived equation holds under every satisfying assignment}
 && (\text{soundness}) \\
 &\text{a system from which } 0 = 1 \text{ is derivable is unsatisfiable}
@@ -39,3 +39,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _Tseitin parity systems are provided in the companion module `ParitySystem.Tseitin`._
+$$

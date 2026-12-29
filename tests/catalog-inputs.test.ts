@@ -414,14 +414,11 @@ describe('human CSV/JSONL generated projections', () => {
 
 	it('decl_id references are consistent across semantic tables', () => {
 		const db = new Database(resolve('.catalogue/catalogue.db'), { readonly: true });
-		const count = (sql: string): number =>
-			(db.query(sql).all() as { n: number }[])[0]!.n;
+		const count = (sql: string): number => (db.query(sql).all() as { n: number }[])[0]!.n;
 		try {
 			for (const table of ['grammars', 'implementations', 'evidence']) {
 				expect(
-					count(
-						`SELECT COUNT(*) AS n FROM ${table} WHERE resolution = 'auto' AND decl_id IS NULL`
-					),
+					count(`SELECT COUNT(*) AS n FROM ${table} WHERE resolution = 'auto' AND decl_id IS NULL`),
 					`${table}: auto rows must reference a declaration`
 				).toBe(0);
 				expect(

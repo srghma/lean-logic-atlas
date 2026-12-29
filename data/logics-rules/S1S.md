@@ -25,7 +25,7 @@ As in WordMSO: atoms $P_a(x)$, $x < y$, $x \in X$; connectives $\bot$, $\Rightar
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\textbf{Büchi's theorem (1962): over a finite alphabet, an ω-language is S1S-definable} \\
 &\qquad \Longleftrightarrow \text{ it is ω-regular (accepted by a finite nondeterministic Büchi automaton)}
 && (\mathrm{S1S} = \omega\text{-regular}) \\
@@ -34,3 +34,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _References: Büchi (1962); Thomas, Automata on Infinite Objects; Languages, Automata, and Logic._
+$$

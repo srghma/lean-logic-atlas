@@ -25,7 +25,7 @@ The counting quantifiers $\exists^{\geq m} x_i$ and $\exists^{= m} x_i$ bind one
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{the embedding } \mathrm{FO}^k \hookrightarrow \mathrm{C}^k \text{ preserves truth, quantifier rank, and free variables}
 && (\text{fragment embedding}) \\
 &\text{bijections preserve the meaning of counting quantifiers}
@@ -33,3 +33,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _References: Cai–Fürer–Immerman (variable lower bounds for graph identification); Immerman, Descriptive Complexity, Section 12.3._
+$$

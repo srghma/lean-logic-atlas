@@ -23,7 +23,7 @@ The binder binds a $k$-ary relation variable $R$ and $k$ first-order variables $
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{on a domain of size } n, \text{ an arity-} k \text{ fixed point stabilizes at stage } n^k
 && (\text{iterate\_card\_pow\_eq\_lfp}) \\
 &\text{over finite ordered structures, FO(LFP) captures P (Immerman–Vardi)}
@@ -31,3 +31,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _The native polynomial-time evaluator and the ordered characterization are in the companion computability modules._
+$$

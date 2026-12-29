@@ -21,7 +21,7 @@ for $\varphi$ in the prenex $\Sigma_1$ hierarchy.
 
 ## Key Properties
 
-- **$\mathbf{I}\Sigma_1 = \mathbf{I}\Pi_1 = \mathbf{I}\Sigma^+_1 = \mathbf{L}\Sigma_1 = \mathbf{L}\Pi_1$**: All these fragments coincide.
+- **$\mathbf{I}\Sigma_1 = \mathbf{I}\Pi_1 = \mathbf{I}\Sigma^+\_1 = \mathbf{L}\Sigma_1 = \mathbf{L}\Pi_1$**: All these fragments coincide.
 - **Base theory for provability logic**: $\mathbf{I}\Sigma_1$ is the standard base for Solovay's arithmetical completeness theorem for GL.
 - **Can prove Gödel's second theorem**: $\mathbf{I}\Sigma_1$ can formalize its own syntax and prove that if it is consistent, then it cannot prove its own consistency.
 - **Essentially undecidable**: Extends $\mathbf{Q}$.

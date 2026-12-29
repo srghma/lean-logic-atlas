@@ -2,7 +2,7 @@
 
 > **Gödel Incompleteness Status:** **Can prove Gödel 1 and Gödel 2.** $\mathbf{Z}$ (with the Axiom of Infinity) defines $\omega$ by separation and interprets $\mathbf{PA}$, so it can prove $\mathrm{Con}(\mathbf{PA})$ and formalize its own syntax; if consistent, it can prove neither its own consistency (**Gödel 2**) nor decide every true sentence (**Gödel 1**).
 
-_First-order set theory in the language $\mathcal{L}_{\mathrm{set}} = \{\in\}$ (with equality), over classical first-order logic with equality ($\mathbf{EQ}\;\mathcal{L}_{\mathrm{set}}$). $\mathbf{Z}$ is Zermelo set theory: the $\mathbf{ZF}$ axioms **without** the axiom schema of replacement. Reference: Schindler, _Set Theory: Exploring Independence and Truth_ [Sch14]._
+_First-order set theory in the language $\mathcal{L}_{\mathrm{set}} = \{\in\}$ (with equality), over classical first-order logic with equality ($\mathbf{EQ}\;\mathcal{L}_{\mathrm{set}}$). $\mathbf{Z}$ is Zermelo set theory: the $\mathbf{ZF}$ axioms **without** the axiom schema of replacement. Reference: Schindler, *Set Theory: Exploring Independence and Truth* [Sch14]._
 
 Implemented in `Foundation/FirstOrder/SetTheory/Basic/Axioms.lean` (`LO.FirstOrder.SetTheory.Zermelo`, notation $\mathbf{Z}$, status: verified).
 

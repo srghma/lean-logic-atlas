@@ -7,6 +7,7 @@ _Arithmetical Comprehension: second-order arithmetic ($\mathbf{Z}_2$) restricted
 ## Language
 
 Second-order arithmetic language $\mathcal{L}_{\mathrm{or}}$ with:
+
 - Number variables: $x, y, z, \dots$
 - Set variables: $X, Y, Z, \dots$
 - Membership: $x \in X$
@@ -22,7 +23,7 @@ i.e., for any arithmetic property $\varphi$, there exists a set $X = \{n \mid \v
 
 ## Key Properties
 
-- **$\mathbf{ACA}_0 \subseteq \mathbf{Z}_2$**: $\mathbf{ACA}_0$ is a fragment of full second-order arithmetic.
+- **$\mathbf{ACA}\_0 \subseteq \mathbf{Z}\_2$**: $\mathbf{ACA}_0$ is a fragment of full second-order arithmetic.
 - **Arithmetical comprehension only**: Sets can only be defined by arithmetic formulas (no set quantifiers).
 - **Can prove Gödel 1 and 2**: $\mathbf{ACA}_0$ can formalize its own syntax.
 - **Essentially undecidable**: Extends $\mathbf{Q}$.

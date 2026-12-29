@@ -10,7 +10,7 @@ $$A, B ::= X \mid A \to B$$
 
 ## Identity, Cut, and Structural Rules
 
-$$\dfrac{}{A \vdash A} \quad (\mathrm{id})
+$$ \dfrac{}{A \vdash A} \quad (\mathrm{id})
 \qquad
 \dfrac{A, A, \Delta \vdash C}{A, \Delta \vdash C} \quad (\mathrm{contr})
 \qquad
@@ -32,3 +32,4 @@ $$\begin{aligned}
 &\text{Church's relevant deduction theorem: } B \text{ deducible from } \Gamma, A \text{ (all used)} \;\Longleftrightarrow\; A \to B \text{ deducible from } \Gamma \\
 &\text{Modus ponens is admissible; } \to_R \text{ is invertible.}
 \end{aligned}$$
+$$

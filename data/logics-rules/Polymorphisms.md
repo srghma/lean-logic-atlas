@@ -17,7 +17,7 @@ $$
 
 Preservation passes to the elementary relational constructions underlying primitive-positive definitions:
 
-$$\dfrac{f \text{ preserves } R_1 \qquad f \text{ preserves } R_2}{f \text{ preserves } R_1 \cap R_2} \quad (\texttt{iInter})
+$$ \dfrac{f \text{ preserves } R_1 \qquad f \text{ preserves } R_2}{f \text{ preserves } R_1 \cap R_2} \quad (\texttt{iInter})
 \qquad
 \dfrac{f \text{ preserves } R}{f \text{ preserves } R \text{ after variable substitution}} \quad (\texttt{substitute})
 \qquad
@@ -30,7 +30,7 @@ No logical connectives — this is the preservation interface between operations
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{preservation of conjunctions, variable substitutions, and existential projections}
 && (\texttt{iInter}, \texttt{substitute}, \texttt{project}) \\
 &\text{these are the elementary preservation rules underlying primitive-positive definitions}
@@ -38,3 +38,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _The companion development formalizes symmetric polymorphisms for basic LP / width-1 CSPs, symmetric algebras, symmetric absorption, and subdirect products (universal algebra)._
+$$

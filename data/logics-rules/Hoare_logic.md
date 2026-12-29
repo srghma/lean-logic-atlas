@@ -14,17 +14,17 @@ $$
 
 The rules generate obligations for pure results, calls, sequential composition, and consequence — compositionally, before any backend is chosen:
 
-$$\dfrac{}{\{p\}\; \mathrm{pure}\; v \;\{post\}} \quad (\mathrm{pure})
+$$ \dfrac{}{{p}; \mathrm{pure}; v ;{post}} \quad (\mathrm{pure})
 \qquad
 \dfrac{\{p\}\; D_1 \;\{post_1\} \qquad \{post_1\}\; D_2 \;\{post_2\}}{\{p\}\; D_1 \mathbin{;} D_2 \;\{post_2\}} \quad (\mathrm{bind})
 $$
 
-$$\dfrac{\{p'\}\; D \;\{post'\} \quad p \Rightarrow p' \quad \forall v\, s',\; post'\; v\; s' \Rightarrow post\; v\; s'}{\{p\}\; D \;\{post\}} \quad (\mathrm{consequence})
+$$ \dfrac{{p'}; D ;{post'} \quad p \Rightarrow p' \quad \forall v, s',; post'; v; s' \Rightarrow post; v; s'}{{p}; D ;{post}} \quad (\mathrm{consequence})
 $$
 
 ## Connective Rules
 
-$$\dfrac{\{p\}\; D \;\{post\}}{\{p\}\; \mathrm{call}\; q \;\{post\}} \quad (\mathrm{call})
+$$ \dfrac{{p}; D ;{post}}{{p}; \mathrm{call}; q ;{post}} \quad (\mathrm{call})
 \qquad
 \dfrac{\{p\}\; D \;\{post\}}{\{p\}\; \mathrm{callOfFn}\; f \;\{post\}} \quad (\mathrm{call\_ofFn})
 $$
@@ -33,9 +33,10 @@ On deterministic specifications (`HasStepFn f`), the semantic triple is equivale
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{a semantic client proof transports through any implementation (}Hoare.\mathrm{realize}\text{)}
 && (\text{implementation transport}) \\
 &\text{a semantic client contract transports across an interface implementation (}Hoare.\mathrm{link}\text{)}
 && (\text{interface transport})
 \end{aligned}$$
+$$

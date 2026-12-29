@@ -14,7 +14,7 @@ That is, this relative provability logic is exactly Artemov's logic $\mathbf{A} 
 
 - **Decidable**: The relative provability logic is decidable.
 - **$\mathbf{GL} \subsetneq \mathbf{A}$**: Strictly stronger than GL.
-- **$\mathrm{Con}_\omega$**: The $\omega$-consistency statement is $\bigwedge_{n \in \mathbb{N}} \neg\Box^n\bot$ (all iterated consistencies).
+- **$\mathrm{Con}\_\omega$**: The $\omega$-consistency statement is $\bigwedge_{n \in \mathbb{N}} \neg\Box^n\bot$ (all iterated consistencies).
 - **Arithmetical interpretation**: $\mathbf{PL}(\mathbf{I}\Sigma_1, \mathbf{I}\Sigma_1 + \mathrm{Con}_\omega) \vdash \varphi$ iff $\mathbf{I}\Sigma_1 + \mathrm{Con}_\omega(\mathbf{I}\Sigma_1) \vdash \varphi^*$.
 
 ## Hierarchy

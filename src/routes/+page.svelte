@@ -121,33 +121,33 @@
 				<!-- Link Target Mode (dev server only: the published static site
 					always uses GitHub links) -->
 				{#if !published}
-				<div
-					class="flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950 p-1 text-xs"
-				>
-					<span class="px-2 text-zinc-500">Links open:</span>
-					<button
-						type="button"
-						onclick={() => (linkMode = 'github')}
-						class="inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-medium transition-colors {linkMode ===
-						'github'
-							? 'bg-indigo-600 text-white'
-							: 'text-zinc-400 hover:text-zinc-200'}"
+					<div
+						class="flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950 p-1 text-xs"
 					>
-						<ExternalLink class="h-3 w-3" />
-						GitHub #L
-					</button>
-					<button
-						type="button"
-						onclick={() => (linkMode = 'antigravity')}
-						class="inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-medium transition-colors {linkMode ===
-						'antigravity'
-							? 'bg-indigo-600 text-white'
-							: 'text-zinc-400 hover:text-zinc-200'}"
-					>
-						<Code2 class="h-3 w-3" />
-						Antigravity IDE local
-					</button>
-				</div>
+						<span class="px-2 text-zinc-500">Links open:</span>
+						<button
+							type="button"
+							onclick={() => (linkMode = 'github')}
+							class="inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-medium transition-colors {linkMode ===
+							'github'
+								? 'bg-indigo-600 text-white'
+								: 'text-zinc-400 hover:text-zinc-200'}"
+						>
+							<ExternalLink class="h-3 w-3" />
+							GitHub #L
+						</button>
+						<button
+							type="button"
+							onclick={() => (linkMode = 'antigravity')}
+							class="inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-medium transition-colors {linkMode ===
+							'antigravity'
+								? 'bg-indigo-600 text-white'
+								: 'text-zinc-400 hover:text-zinc-200'}"
+						>
+							<Code2 class="h-3 w-3" />
+							Antigravity IDE local
+						</button>
+					</div>
 				{/if}
 			</div>
 

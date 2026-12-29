@@ -33,3 +33,4 @@ $$\begin{aligned}
 &\mathbf{LS} \text{ and } \mathbf{LS}_+ \text{ have exact rank } n \text{ on the Chvátal–Cook–Hartmann half-cube corner system}
 && (\text{unconditional lower bounds})
 \end{aligned}$$
+$$

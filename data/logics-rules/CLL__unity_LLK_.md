@@ -14,7 +14,7 @@ $${\neg}A = A^\perp \;(\text{linear negation}), \qquad A \multimap B := ({\neg}A
 
 ## Identity, Cut, and Structural Rules
 
-$$\dfrac{}{A \vdash A} \quad (\mathrm{id})
+$$ \dfrac{}{A \vdash A} \quad (\mathrm{id})
 \qquad
 \dfrac{\Delta \vdash B, \Gamma \quad B, \Delta' \vdash \Gamma'}{\Delta, \Delta' \vdash \Gamma, \Gamma'} \quad (\mathrm{cut})$$
 
@@ -77,3 +77,4 @@ Linear negation:
 $$\dfrac{\Delta \vdash B, \Gamma}{\Delta, {\neg}B \vdash \Gamma} \quad ({\neg}L)
 \qquad
 \dfrac{A, \Delta \vdash \Gamma}{\Delta \vdash {\neg}A, \Gamma} \quad ({\neg}R)$$
+$$

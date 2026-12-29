@@ -2,7 +2,7 @@
 
 > **Gödel Incompleteness Status:** **Cannot prove Gödel 1 or Gödel 2** (decidable propositional relevance logic; cannot express arithmetic).
 
-_The implicational fragment of relevance logic in the form introduced by Alonzo Church, _The weak theory of implication_ (1951). Church's "use" criterion: a formula may only be listed among the premises of a deduction if it is actually used — weakening is forbidden, contraction is kept. Formalized as `Relevance.Formula` / `Relevance.Thm` in `RequestProject/Relevance/Church.lean`._
+_The implicational fragment of relevance logic in the form introduced by Alonzo Church, *The weak theory of implication* (1951). Church's "use" criterion: a formula may only be listed among the premises of a deduction if it is actually used — weakening is forbidden, contraction is kept. Formalized as `Relevance.Formula` / `Relevance.Thm` in `RequestProject/Relevance/Church.lean`._
 
 ## Formulas and Abbreviations
 
@@ -12,7 +12,7 @@ $$A, B ::= X \mid A \to B$$
 
 Church's Hilbert-style system has **modus ponens** as its only rule and four axiom schemes:
 
-$$\begin{aligned}
+$$ \begin{aligned}
 I: &\quad A \to A && (\text{identity}) \\
 B: &\quad (A \to B) \to ((C \to A) \to (C \to B)) && (\text{prefixing}) \\
 C: &\quad (A \to (B \to C)) \to (B \to (A \to C)) && (\text{permutation}) \\
@@ -42,3 +42,4 @@ $$\begin{aligned}
 &\text{transitivity as a rule}, \quad \text{assertion: } A \to ((A \to B) \to B) \\
 &K: A \to (B \to A) \text{ is \textbf{not} a theorem (proved via the Sugihara matrix).}
 \end{aligned}$$
+$$

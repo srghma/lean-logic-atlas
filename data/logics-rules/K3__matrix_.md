@@ -26,7 +26,7 @@ Strong Kleene truth tables: $neg$ swaps $T \leftrightarrow F$ and fixes $U$; $co
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{De Morgan laws hold: } neg(x \sqcap y) = neg(x) \sqcup neg(y) \text{ and dually}
 && (\text{De Morgan negation}) \\
 &\text{the algebra unifies classical logic (} \iota = \emptyset\text{), } K_3 \text{ and } LP \text{ (} \iota = Unit\text{), and FDE (} \iota = Bool\text{)}
@@ -36,3 +36,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _The cslib repository defines the K3 truth algebra directly (`Kleene.Value`: the three-valued lattice with the information order); cslib-frontier recovers K3 as the $\iota = Unit$ specialization of `TruthValue`._
+$$

@@ -14,7 +14,7 @@ A derivation `LineProof R Γ` is a reverse-chronological list of lines, each a h
 
 ## Identity, Cut, and Structural Rules
 
-$$\dfrac{}{x} \quad (x \in \Gamma) \qquad (\mathrm{hyp})
+$$ \dfrac{}{x} \quad (x \in \Gamma) \qquad (\mathrm{hyp})
 \qquad
 \dfrac{x_1 \;\dots\; x_n}{c} \quad ((x_1, \dots, x_n) \vdash c \in R) \quad (\mathrm{rule})
 $$
@@ -27,7 +27,7 @@ No specific connectives — the framework is parameterized over the line type an
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{inductive soundness with respect to any semantic predicate preserved by } R
 && (\texttt{LineProof.holds}) \\
 &\text{stepwise rule simulation between rule systems with linear line-count overhead}
@@ -35,3 +35,4 @@ $$\begin{aligned}
 &\text{the bridge from sound derivations of arity} \leq 2 \text{ to semantic derivations}
 && (\text{SemanticDerivation})
 \end{aligned}$$
+$$

@@ -1,6 +1,6 @@
 # Full FO Theory of ℝ (Full First-Order Theory of the Reals)
 
-> **Gödel Incompleteness Status:** **Cannot prove Gödel 1 or Gödel 2** (the full first-order theory of $(\mathbb{R}, +, \cdot, <)$ is decidable by Tarski's quantifier elimination — it is complete and decidable, so Gödel's incompleteness theorems do not apply; it is not recursively axiomatizable as a *theory of arithmetic* on $\mathbb{N}$).
+> **Gödel Incompleteness Status:** **Cannot prove Gödel 1 or Gödel 2** (the full first-order theory of $(\mathbb{R}, +, \cdot, <)$ is decidable by Tarski's quantifier elimination — it is complete and decidable, so Gödel's incompleteness theorems do not apply; it is not recursively axiomatizable as a _theory of arithmetic_ on $\mathbb{N}$).
 
 _The full first-order theory of $(\mathbb{R}, +, \cdot, <)$: Boolean formulas compare integer polynomial expressions with zero, and their semantics is a subset of real coordinate space, with quantification over real variables performed by the problem using the formula. This shares the finite syntax and semantics of the existential theory of the reals (`RealArithmetic.Formula`), but allows arbitrary first-order quantification._
 
@@ -13,7 +13,7 @@ A, B &::= t = 0 \;\mid\; t < 0 \;\mid\; \neg A \;\mid\; A \land B \;\mid\; A \lo
 \end{aligned}
 $$
 
-The *solution set* `Formula.solutionSet` is the described real set; `Term.toPolynomial` connects the expression grammar to Mathlib's multivariate polynomials.
+The _solution set_ `Formula.solutionSet` is the described real set; `Term.toPolynomial` connects the expression grammar to Mathlib's multivariate polynomials.
 
 ## Identity, Cut, and Structural Rules
 
@@ -25,7 +25,7 @@ Boolean combinations of polynomial comparisons, with arbitrary nesting of existe
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{the full first-order theory of } (\mathbb{R}, +, \cdot, <) \text{ is decidable (Tarski's quantifier elimination)}
 && (\text{completeness \& decidability}) \\
 &\text{evaluation agrees with the associated multivariate polynomial}
@@ -35,3 +35,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _The existential fragment is the ETR problem (see `ETR__Existential_Theory_of_Reals_.md`); unlike arithmetic on $\mathbb{N}$, real closed fields admit quantifier elimination, so no Gödel phenomenon arises._
+$$

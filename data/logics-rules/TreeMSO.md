@@ -25,9 +25,10 @@ Atoms $x = y$, $x \in X$, $P_f(x)$, $S_k(x, y)$; connectives $\bot$, $\Rightarro
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{the root predicate and prefix order are definable from the child relations}
 && (\text{derived formulas}) \\
 &\text{MSO on finite ranked trees is decidable and defines exactly the regular tree languages (Thatcher–Wright)}
 && (\text{tree-automata equivalence})
 \end{aligned}$$
+$$

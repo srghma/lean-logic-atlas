@@ -14,7 +14,7 @@ That is, this relative provability logic is exactly $\mathbf{GL}$ plus $\neg\Box
 
 - **Decidable**: The relative provability logic is decidable.
 - **$\mathbf{GL} \subsetneq \mathbf{PL}(\mathbf{PA}, \mathbf{PA} + \mathrm{Con})$**: Strictly stronger than GL.
-- **Arithmetical interpretation**: $\mathbf{PL}(\mathbf{PA}, \mathbf{PA} + \mathrm{Con}(\mathbf{PA})) \vdash \varphi$ iff $\mathbf{PA} + \mathrm{Con}(\mathbf{PA}) \vdash \varphi^*$ for any arithmetical realization $*$.
+- **Arithmetical interpretation**: $\mathbf{PL}(\mathbf{PA}, \mathbf{PA} + \mathrm{Con}(\mathbf{PA})) \vdash \varphi$ iff $\mathbf{PA} + \mathrm{Con}(\mathbf{PA}) \vdash \varphi^_$ for any arithmetical realization $_$.
 
 ## Hierarchy
 

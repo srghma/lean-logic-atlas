@@ -13,6 +13,7 @@ A signature $S$ provides, for each participant $p$, typed local variables $S.\ma
 $$\mathit{prf} ::= p.x \coloneqq e \;\mid\; p.e \mathbin{\text{⮕}} q.x \;\mid\; p \mathbin{\text{⮕}} q\,[l]$$
 
 (in cslib: `Prefix` with)
+
 - `assign`: $p$ assigns $x$ the value computed from $e$;
 - `com`: $p$ communicates the evaluation of $e$ to $q$, which stores it in $x$;
 - `sel`: $p$ communicates the selection label $l$ (a static tag for choice) to $q$.

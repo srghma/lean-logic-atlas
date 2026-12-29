@@ -21,7 +21,7 @@ for $\varphi$ in the broad $\Sigma_1$ hierarchy.
 
 ## Key Properties
 
-- **$\mathbf{I}\Sigma^+_1 = \mathbf{I}\Sigma_1 = \mathbf{I}\Pi_1$**: All three coincide.
+- **$\mathbf{I}\Sigma^+\_1 = \mathbf{I}\Sigma_1 = \mathbf{I}\Pi_1$**: All three coincide.
 - **Base theory for Gödel G2 and Solovay**: $\mathbf{I}\Sigma^+_1$ is the standard base theory for formalizing provability logic.
 - **Essentially undecidable**: Extends $\mathbf{Q}$.
 

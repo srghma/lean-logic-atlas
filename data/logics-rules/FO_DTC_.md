@@ -25,7 +25,7 @@ The closure node binds two $k$-tuples in one formula body and is applied to two 
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{on deterministic bodies, deterministic closure coincides with ordinary closure}
 && (\text{interpretation\_iff\_of\_rightUnique}) \\
 &\text{the translation } toTC \text{ preserves meaning from DTC to TC semantics}
@@ -33,3 +33,4 @@ $$\begin{aligned}
 &\text{over finite ordered structures, FO(DTC) captures L (Immerman, Theorem 4.2)}
 && (\text{complexity capture})
 \end{aligned}$$
+$$

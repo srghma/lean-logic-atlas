@@ -25,7 +25,7 @@ The KPT disjunction of a universal theory $T$ and a sentence $\forall \bar{x}\, 
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\textbf{KPT Witnessing Theorem: } T \vdash \forall \bar{x}\, \exists \bar{y}\, \varphi \;\Longleftrightarrow\; \text{ a KPT disjunction is provable}
 && (\texttt{kpt\_witnessing\_iff}, \texttt{kpt\_multivar\_iff}) \\
 &\textbf{Universal Herbrand Theorem: bidirectional characterizations for arbitrary universal theories}
@@ -39,3 +39,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _Scope note: the concrete conditional-arithmetic base theory is a finite 9-symbol, 16-axiom quantifier-free universal theory — *not* Cook's PV (1975) or KPT's PV₁ (1991); it omits Cobham's poly-time function symbols, induction on notation, $\Sigma^b_1$ bounded quantifiers, and any poly-time Turing-machine bridge. Full PV/PV₁ and $\Sigma^b_1$ witnessing remain open._
+$$

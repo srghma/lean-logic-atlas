@@ -13,7 +13,7 @@ $$
 \end{aligned}
 $$
 
-Derived connectives and blocks: $\bigwedge$, $\exists\!\bar{v}$, $\forall\!\bar{v}$; clauses and CNFs embed as `ofClause` / `ofCNF`. A formula is *closed* when it has no free variables; its value is then independent of the assignment.
+Derived connectives and blocks: $\bigwedge$, $\exists\!\bar{v}$, $\forall\!\bar{v}$; clauses and CNFs embed as `ofClause` / `ofCNF`. A formula is _closed_ when it has no free variables; its value is then independent of the assignment.
 
 ## Identity, Cut, and Structural Rules
 
@@ -23,15 +23,15 @@ No proof rules — QBF is an evaluated syntax with Boolean semantics `QBF.eval`.
 
 The quantifiers range over the two truth values:
 
-$$\mathrm{eval}\; \sigma\; (\exists v.\, \varphi) = \mathrm{true} \;\Longleftrightarrow\; \mathrm{eval}\; \sigma[v \mapsto \mathrm{true}]\; \varphi = \mathrm{true} \;\lor\; \mathrm{eval}\; \sigma[v \mapsto \mathrm{false}]\; \varphi = \mathrm{true}
+$$ \mathrm{eval}; \sigma; (\exists v., \varphi) = \mathrm{true} ;\Longleftrightarrow; \mathrm{eval}; \sigma[v \mapsto \mathrm{true}]; \varphi = \mathrm{true} ;\lor; \mathrm{eval}; \sigma[v \mapsto \mathrm{false}]; \varphi = \mathrm{true}
 $$
 
-$$\mathrm{eval}\; \sigma\; (\forall v.\, \varphi) = \mathrm{true} \;\Longleftrightarrow\; \mathrm{eval}\; \sigma[v \mapsto \mathrm{true}]\; \varphi = \mathrm{true} \;\land\; \mathrm{eval}\; \sigma[v \mapsto \mathrm{false}]\; \varphi = \mathrm{true}
+$$ \mathrm{eval}; \sigma; (\forall v., \varphi) = \mathrm{true} ;\Longleftrightarrow; \mathrm{eval}; \sigma[v \mapsto \mathrm{true}]; \varphi = \mathrm{true} ;\land; \mathrm{eval}; \sigma[v \mapsto \mathrm{false}]; \varphi = \mathrm{true}
 $$
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{the value of a formula depends only on its free variables}
 && (\text{eval congruence}) \\
 &\text{a closed formula has the same value under every assignment}
@@ -41,3 +41,4 @@ $$\begin{aligned}
 &\mathrm{TQBF} \text{ (true closed QBFs) is PSPACE-complete}
 && (\text{Stockmeyer–Meyer; Arora–Barak §4.2})
 \end{aligned}$$
+$$

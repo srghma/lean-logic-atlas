@@ -14,7 +14,7 @@ $$
 \end{aligned}
 $$
 
-A *learning scheme* is a predicate $P\, M\, F\, C$ saying which clauses may be learned at trail $M$ with database $F$; `IsLearningScheme` requires that $P$ allows an asserting clause at every conflict above level $0$, and `IsAnalysisScheme` restricts $P$ to clauses obtained from a false clause of the database by resolving with the reasons of trail literals.
+A _learning scheme_ is a predicate $P\, M\, F\, C$ saying which clauses may be learned at trail $M$ with database $F$; `IsLearningScheme` requires that $P$ allows an asserting clause at every conflict above level $0$, and `IsAnalysisScheme` restricts $P$ to clauses obtained from a false clause of the database by resolving with the reasons of trail literals.
 
 ## Identity, Cut, and Structural Rules
 
@@ -22,7 +22,7 @@ The transition relation `EagerStep` on states (trail + database): every step oth
 
 ## Connective Rules
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\textbf{unit propagation:} && \text{while no clause is false, extend the trail by implied unit literals} \\
 &\textbf{decide:} && \text{if no clause is false and no unit propagation applies, assign a fresh decision literal} \\
 &\textbf{restart:} && \text{whenever the current trail falsifies no clause, reset to level } 0 \\
@@ -42,3 +42,4 @@ $$\begin{aligned}
 &\qquad \text{at most } |\varphi| + n \cdot k \text{ lines}
 && (\text{resolution simulation})
 \end{aligned}$$
+$$

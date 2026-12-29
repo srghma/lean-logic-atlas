@@ -2,7 +2,7 @@
 
 > **Gödel Incompleteness Status:** Not applicable — the Geometry of Interaction is a **semantics** (an interpretation of $\mathbf{MLL}$ proofs as permutations / partial computations), not a deductive system.
 
-_A simplified Geometry of Interaction semantics for multiplicative linear logic (Foundation-pre-855), after Girard, _Geometry of Interaction V: Logic in the hyperfinite factor_ [Gir11] and Seiller, _Interaction graphs: multiplicatives_ [Sei12]. A **project** $\mathbb{a}$ on a carrier $\alpha$ is a pair of a **wager** $\mathbb{a}.\mathrm{wager} \in \mathbb{N}$ (a remnant of self-closed cycles) and a **plot** $\mathbb{a}.\mathrm{plot}$, a permutation of the loci $\alpha$. Proofs of $\mathbf{MLL}$ are interpreted as projects; cut becomes composition (execution / trace); facts are **conducts**, i.e. biorthogonal-closed sets of projects._
+_A simplified Geometry of Interaction semantics for multiplicative linear logic (Foundation-pre-855), after Girard, *Geometry of Interaction V: Logic in the hyperfinite factor* [Gir11] and Seiller, *Interaction graphs: multiplicatives* [Sei12]. A **project** $\mathbb{a}$ on a carrier $\alpha$ is a pair of a **wager** $\mathbb{a}.\mathrm{wager} \in \mathbb{N}$ (a remnant of self-closed cycles) and a **plot** $\mathbb{a}.\mathrm{plot}$, a permutation of the loci $\alpha$. Proofs of $\mathbf{MLL}$ are interpreted as projects; cut becomes composition (execution / trace); facts are **conducts**, i.e. biorthogonal-closed sets of projects._
 
 Implemented in `Foundation/LinearLogic/MLL/GoI.lean` (`LO.Propositional.LinearLogic.Multiplicative.GoI`, status: verified).
 

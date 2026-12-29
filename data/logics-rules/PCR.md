@@ -19,20 +19,21 @@ Every satisfying Boolean assignment gives a common zero of the complete encoding
 
 ## Identity, Cut, and Structural Rules
 
-Proofs are polynomial calculus proofs (`PC.IsProof`): a sequence of lines, from the last line to the first, each an input polynomial, a scalar linear combination of two earlier lines, or an earlier line multiplied by a variable. A *refutation* contains the polynomial $1$. Size is the sum of the numbers of supported monomials over all lines; degree is the largest total degree of a line.
+Proofs are polynomial calculus proofs (`PC.IsProof`): a sequence of lines, from the last line to the first, each an input polynomial, a scalar linear combination of two earlier lines, or an earlier line multiplied by a variable. A _refutation_ contains the polynomial $1$. Size is the sum of the numbers of supported monomials over all lines; degree is the largest total degree of a line.
 
 ## Connective Rules
 
-$$\dfrac{p \quad q}{c \cdot p + d \cdot q} \quad (c, d \in R) \quad (\mathrm{lin})
+$$ \dfrac{p \quad q}{c \cdot p + d \cdot q} \quad (c, d \in R) \quad (\mathrm{lin})
 \qquad
 \dfrac{p}{x \cdot p} \quad (x \in V) \quad (\mathrm{var}\text{-mul})
 $$
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{every line vanishes at every common zero of the inputs}
 && (\text{soundness over any nontrivial commutative ring}) \\
 &\varphi \text{ unsatisfiable} \;\Longleftrightarrow\; \varphi.\mathrm{toPCRPolys} \text{ has a PCR refutation over a field}
 && (\text{refutation completeness over fields})
 \end{aligned}$$
+$$

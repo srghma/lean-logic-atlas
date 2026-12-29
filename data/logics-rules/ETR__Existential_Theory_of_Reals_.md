@@ -1,6 +1,6 @@
 # ETR (Existential Theory of Reals)
 
-> **Gödel Incompleteness Status:** **Cannot prove Gödel 1 or Gödel 2** ($\mathbf{ETR}$ is decidable — Tarski's quantifier elimination — and its existential fragment cannot express arithmetic; the *full* first-order theory of $\mathbb{R}$ is also decidable but is not r.e.-axiomatizable in a way that triggers Gödel).
+> **Gödel Incompleteness Status:** **Cannot prove Gödel 1 or Gödel 2** ($\mathbf{ETR}$ is decidable — Tarski's quantifier elimination — and its existential fragment cannot express arithmetic; the _full_ first-order theory of $\mathbb{R}$ is also decidable but is not r.e.-axiomatizable in a way that triggers Gödel).
 
 _The existential first-order theory of $(\mathbb{R}, +, \cdot, <)$: Boolean formulas compare integer polynomial expressions with zero, and their semantics is a subset of real coordinate space; quantification is performed by the problem using the formula. This is the finite syntax and semantics of the formal abstract of `edemaine/lean-canny`. A dedicated expression grammar retains integer coefficients and a concrete input encoding; `Term.toPolynomial` connects it to Mathlib's mathematical polynomials._
 
@@ -13,7 +13,7 @@ A, B &::= t = 0 \;\mid\; t < 0 \;\mid\; \neg A \;\mid\; A \land B \;\mid\; A \lo
 \end{aligned}
 $$
 
-The *solution set* `Formula.solutionSet` is the described real set; `Term.eval_toPolynomial` shows evaluation agrees with the associated multivariate polynomial, and `solutionSet_rename` shows renaming pulls back solution sets.
+The _solution set_ `Formula.solutionSet` is the described real set; `Term.eval_toPolynomial` shows evaluation agrees with the associated multivariate polynomial, and `solutionSet_rename` shows renaming pulls back solution sets.
 
 ## Identity, Cut, and Structural Rules
 
@@ -25,7 +25,7 @@ Boolean combinations of polynomial comparisons $t = 0$ and $t < 0$, with existen
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{the existential theory of } (\mathbb{R}, +, \cdot, <) \text{ is decidable (Tarski; in NP — the ETR problem)}
 && (\text{decidability}) \\
 &\text{evaluation agrees with the associated multivariate polynomial}
@@ -35,3 +35,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _The full first-order theory of $\mathbb{R}$ (with all quantifiers) is also decidable by quantifier elimination; see `Full_FO_Theory_of_ℝ.md`._
+$$

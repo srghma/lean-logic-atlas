@@ -25,7 +25,7 @@ The first-order matrix $\varphi$ is an ordinary first-order sentence; the only s
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{Fagin's theorem: the ESO-definable classes of finite structures are exactly the NP-decidable ones}
 && (\text{generalized spectra} = \mathrm{NP}) \\
 &\text{ESO-definable classes contain the FO-definable ones and are closed under } \cap, \cup, \text{ and isomorphism}
@@ -33,3 +33,4 @@ $$\begin{aligned}
 &\text{truth is invariant under isomorphism of expansions}
 && (\text{isomorphism invariance})
 \end{aligned}$$
+$$

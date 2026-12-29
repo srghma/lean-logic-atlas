@@ -25,7 +25,7 @@ The primitive connectives are `atom`, `top`, `neg`, `conj`, `eqv`, `iff`; the de
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{finite-domain reduction: every formula } \varphi \text{ depends on at most } |atoms(\varphi)| \text{ indeterminate values, so validity over any infinite domain coincides with validity over } Fin\, (|atoms(\varphi)| + 2)\\
 &\qquad \text{— all infinite indeterminate domains validate the same formulas, and infinite-valued validity is decidable}
 && (\text{finite-domain reduction \& decidability}) \\
@@ -36,3 +36,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _References: Kleene (Section 64); Dunn (Section 3); Priest (Section III); Dugundji (1940)._
+$$

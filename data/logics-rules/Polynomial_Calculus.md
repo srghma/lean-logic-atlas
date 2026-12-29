@@ -15,7 +15,7 @@ $$
 
 ## Identity, Cut, and Structural Rules
 
-$$\dfrac{}{F_i} \quad (\text{an input polynomial is a line})
+$$ \dfrac{}{F_i} \quad (\text{an input polynomial is a line})
 \qquad
 \dfrac{ls \text{ a proof from } F \qquad ls' \text{ a proof from } F}{ls \mathbin{+\!+} ls' \text{ a proof from } F} \quad (\mathrm{append})
 $$
@@ -24,14 +24,14 @@ Proofs from the same inputs concatenate (`PC.IsProof.append`); zero lines may be
 
 ## Connective Rules
 
-$$\dfrac{p \quad q}{c \cdot p + d \cdot q} \quad (c, d \in R) \quad (\mathrm{lin}\text{, scalar linear combination})
+$$ \dfrac{p \quad q}{c \cdot p + d \cdot q} \quad (c, d \in R) \quad (\mathrm{lin}\text{, scalar linear combination})
 \qquad
 \dfrac{p}{x \cdot p} \quad (x \text{ a variable}) \quad (\mathrm{var\text{-}mul})
 $$
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{every line vanishes at every common zero of the inputs}
 && (\texttt{IsProof.eval\_eq\_zero}, \text{ soundness}) \\
 &\text{a monomial multiple of an input, and any nonzero finite linear combination of input polynomials, are derivable with size and degree bounds}
@@ -41,3 +41,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _References: de Rezende et al., *Automating Algebraic Proof Systems Is NP-Hard* (STOC 2021), §8.1, p. 217 — the same two rules, size $\sum_i \|p_i\|$, and degree; a refutation there ends with $1$, here it contains $1$ (equivalent after discarding the lines above it)._
+$$

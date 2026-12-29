@@ -25,7 +25,7 @@ The language of finite words with unary indices; additional relation symbols may
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{the sentence } clockedSearch \text{ on finite words identifies with the existence of a polynomial-time function returning a witness on every positive instance}
 && (\texttt{standard\_clockedSearch\_iff}) \\
 &\text{the countermodel rules out even non-strict length bounds, and an extra output bit makes the bound strict}
@@ -35,3 +35,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _References: Sazonov, *A logical approach to the problem “P = NP?”* (1980), Theorem 3.8 and Remark 3.9, p. 568; see also the correction in Sazonov (1981), p. 490; Bydžovský–Müller on polynomial-time ultrapowers._
+$$

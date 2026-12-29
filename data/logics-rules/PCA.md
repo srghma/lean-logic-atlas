@@ -18,7 +18,7 @@ Application of two partial values, `ap app x y`, is defined when $x$ and $y$ are
 
 ## Identity, Cut, and Structural Rules
 
-Terms with variables in $Fin\; n$ and constants in the carrier have partial values `eval`. **Combinatory completeness**: every term built from variables, constants, and application can be abstracted over its last variable — `abs` is bracket abstraction, and `dom_eval_abs` / `ap_eval_abs` say that the abstraction always denotes and that applying it to $a$ evaluates the term with $a$ in place of the last variable. The identity combinator is $i = s \cdot k \cdot k$, with `app_i`: $i \cdot a = a$. A *sub-pca* is a subset containing $k$ and $s$ and closed under application.
+Terms with variables in $Fin\; n$ and constants in the carrier have partial values `eval`. **Combinatory completeness**: every term built from variables, constants, and application can be abstracted over its last variable — `abs` is bracket abstraction, and `dom_eval_abs` / `ap_eval_abs` say that the abstraction always denotes and that applying it to $a$ evaluates the term with $a$ in place of the last variable. The identity combinator is $i = s \cdot k \cdot k$, with `app_i`: $i \cdot a = a$. A _sub-pca_ is a subset containing $k$ and $s$ and closed under application.
 
 ## Connective Rules
 
@@ -26,7 +26,7 @@ No inference rules — the pca axioms are the two combinatory equations above, w
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &i \cdot a = a
 && (\texttt{app\_i}) \\
 &\text{bracket abstraction always denotes, and applying it evaluates the term}
@@ -36,3 +36,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _A pca is a `structure` on its carrier rather than a class, because realizability uses many pcas on one carrier (Kleene's first model relative to each oracle lives on $\mathbb{N}$; sub-pcas share the ambient application). The axioms follow van Oosten, Chapter 1, §1.1, which does not require $k \neq s$._
+$$

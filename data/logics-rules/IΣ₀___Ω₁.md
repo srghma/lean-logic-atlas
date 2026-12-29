@@ -21,7 +21,7 @@ for $\varphi$ in the prenex $\Sigma_0$ hierarchy.
 
 ## Key Properties
 
-- **$\mathbf{I}\Sigma_0 = \mathbf{I}\Delta_0 = \mathbf{I}\Sigma^+_0$**: All three coincide at level 0.
+- **$\mathbf{I}\Sigma_0 = \mathbf{I}\Delta_0 = \mathbf{I}\Sigma^+\_0$**: All three coincide at level 0.
 - **Proves $\mathbf{B}\Sigma_1$**: Bounded $\Sigma_1$ collection is provable in $\mathbf{I}\Sigma_0$.
 - **$\Sigma_1$-complete**: Any true $\Sigma_1$ sentence is provable in $\mathbf{I}\Sigma_0$ (since $\mathbf{R}_0 \subseteq \mathbf{I}\Sigma_0$).
 - **Essentially undecidable**: Extends $\mathbf{Q}$.

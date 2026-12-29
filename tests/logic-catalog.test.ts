@@ -227,9 +227,7 @@ describe('Catalog content invariants', () => {
 
 describe('Cross-file validation', () => {
 	test('real SQLite data passes all cross-file checks', () => {
-		expect(() =>
-			validateAllCrossFile(treeData, infoData, zooData, true)
-		).not.toThrow();
+		expect(() => validateAllCrossFile(treeData, infoData, zooData, true)).not.toThrow();
 	});
 
 	test('repo consistency: zoo node with unknown repo throws', () => {

@@ -59,7 +59,7 @@
 		<!-- Body -->
 		<div class="notes-body flex-1 overflow-y-auto px-6 py-4">
 			{#if notes}
-				<div class="prose prose-invert max-w-none">
+				<div class="prose max-w-none prose-invert">
 					{@html html}
 				</div>
 			{:else}

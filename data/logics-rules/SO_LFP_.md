@@ -25,7 +25,7 @@ A fixed-point application binds a recursive predicate $R$ over a block of elemen
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{positivity implies monotonicity: satisfaction is monotone in the predicates a formula uses positively}
 && (\text{and antitone in those used negatively}) \\
 &\text{every SO-definable class is SO(LFP)-definable}
@@ -33,3 +33,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _This development defines satisfaction and finite-structure definability; complexity capture is a separate result._
+$$

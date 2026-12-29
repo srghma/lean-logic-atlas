@@ -26,7 +26,7 @@ The truth-table operations: negation `neg` (swaps the determinate values, fixes 
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{De Morgan laws: } neg(x \sqcap y) = neg(x) \sqcup neg(y), \quad neg(x \sqcup y) = neg(x) \sqcap neg(y)
 && (\text{bounded modular lattice with De Morgan negation}) \\
 &\text{functoriality: } map \text{ preserves } conj, disj, eqv, iff \text{ along injective maps}
@@ -36,3 +36,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _The paraconsistent consequence relations (single-designated vs. paraconsistent designated sets) are developed in the companion modules for FDE/LP/$\infty$-valued logics._
+$$

@@ -22,7 +22,7 @@ $$a^{\perp\perp} = a$$
 
 To interpret the exponentials, one adds an **exponential** $!$ satisfying Seely-style conditions:
 
-$$\begin{aligned}
+$$ \begin{aligned}
 ! &\text{ monotone}, \qquad !a \le a, \qquad !a \le !!a, \\
 !&(a \sqcap b) = !a * !b, \qquad !\top = 1, \qquad ?a := (!(a^\perp))^\perp
 \end{aligned}$$
@@ -45,3 +45,4 @@ $$\begin{aligned}
 &\text{The weakly distributive rules of } \mathbf{ILC}_\iota \text{ are not sound in arbitrary Girard quantales.} \\
 &\text{A Girard quantale is a (thin) polycategory; evaluation is a polyfunctor.}
 \end{aligned}$$
+$$

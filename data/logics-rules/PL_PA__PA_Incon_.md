@@ -14,7 +14,7 @@ Note: The comma notation $\mathbf{PL}(\mathbf{PA}, \mathbf{PA} + \mathrm{Incon})
 
 - **Decidable**: The provability logic is decidable.
 - **$\mathbf{GL} \subsetneq \mathbf{GL} + \Box\bot$**: Strictly stronger than GL (adds $\Box\bot$).
-- **Arithmetical interpretation**: $\mathbf{GL} + \Box\bot \vdash \varphi$ iff $\mathbf{PA} + \neg\mathrm{Con}(\mathbf{PA}) \vdash \varphi^*$ for any arithmetical realization $*$.
+- **Arithmetical interpretation**: $\mathbf{GL} + \Box\bot \vdash \varphi$ iff $\mathbf{PA} + \neg\mathrm{Con}(\mathbf{PA}) \vdash \varphi^_$ for any arithmetical realization $_$.
 - **Inconsistent theory**: $\mathbf{PA} + \neg\mathrm{Con}(\mathbf{PA})$ asserts its own inconsistency, so $\Box\bot$ is provable.
 
 ## Hierarchy

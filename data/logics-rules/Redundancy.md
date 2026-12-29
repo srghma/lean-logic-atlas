@@ -22,7 +22,7 @@ Resolution proofs (`IsResProof`) over set-based clauses include explicit nontaut
 
 ## Connective Rules
 
-$$\begin{aligned}
+$$ \begin{aligned}
 C \text{ is blocked on } l &\;\Longleftrightarrow\; \text{every resolvent of } C \text{ on } l \text{ with a clause of } \Phi \text{ is a tautology or follows by propagation} && (\mathbf{BC}) \\
 C \text{ is a RAT on } l &\;\Longleftrightarrow\; \text{every resolvent of } C \text{ on } l \text{ with a clause of } \Phi \text{ is satisfied by the assignment falsifying } l && (\mathbf{RAT}) \\
 C \text{ is set-blocked} &\;\Longleftrightarrow\; \text{blocked relative to a whole set of clauses at once} && (\mathbf{SBC})
@@ -38,3 +38,4 @@ $$\begin{aligned}
 &\text{LRAT / RUP checking is kernel-evaluated: an executable hint-checked verifier } \texttt{checkLRATRat}
 && (\text{proof checking})
 \end{aligned}$$
+$$

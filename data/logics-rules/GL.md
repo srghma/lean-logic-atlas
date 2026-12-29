@@ -1,6 +1,6 @@
 # Gödel–Löb Provability Logic ($\mathbf{GL}$)
 
-> **Gödel Incompleteness Status:** **Cannot prove Gödel 1 or Gödel 2** (decidable propositional modal logic; cannot express arithmetic). However, $\mathbf{GL}$ is the provability logic of $\mathbf{PA}$: $\mathbf{PA} \vdash A$ iff $\mathbf{GL} \vdash A^*$ where $A^*$ is the arithmetical realization of $A$.
+> **Gödel Incompleteness Status:** **Cannot prove Gödel 1 or Gödel 2** (decidable propositional modal logic; cannot express arithmetic). However, $\mathbf{GL}$ is the provability logic of $\mathbf{PA}$: $\mathbf{PA} \vdash A$ iff $\mathbf{GL} \vdash A^_$ where $A^_$ is the arithmetical realization of $A$.
 
 _The Gödel–Löb provability logic. The modal logic of arithmetic provability: $\mathbf{GL} \equiv \mathbf{PL}(\mathbf{PA})$._
 
@@ -18,7 +18,7 @@ $$\Diamond\varphi := \neg\Box\neg\varphi$$
 
 $\mathbf{GL}$ is the smallest normal modal logic containing:
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\Box(\varphi \to \psi) \to (\Box\varphi \to \Box\psi) && \text{(K)} \\
 &\Box\varphi \to \Box\Box\varphi && \text{(4, transitivity)} \\
 &\Box(\Box\varphi \to \varphi) \to \Box\varphi && \text{(Löb, GL)}
@@ -46,3 +46,4 @@ Equivalently, for finite frames: $R$ is transitive and irreflexive (i.e., a stri
 $$\mathbf{K} \;\subsetneq\; \mathbf{GL} \;\subsetneq\; \mathbf{GL}\alpha \;\subsetneq\; \mathbf{GL}\beta \;\subsetneq\; \mathbf{S}$$
 
 $$\mathbf{GL} \;\subsetneq\; \mathbf{GL} + \Box\bot \;\subsetneq\; \mathbf{D} \;\subsetneq\; \mathbf{S}$$
+$$

@@ -22,11 +22,12 @@ $$
 
 ## Connective Rules
 
-$$\text{Resolution on } v:\qquad
+$$ \text{Resolution on } v:\qquad
 \dfrac{C_1 \quad C_2 \quad (v, \mathrm{true}) \in C_1 \quad (v, \mathrm{false}) \in C_2}{C_1.\mathrm{resolvent}\, C_2\, v}
 $$
 
 where
+
 $$
 C_1.\mathrm{resolvent}\, C_2\, v \;=\; C_1 \setminus \{(v, \mathrm{true})\} \;+\; C_2 \setminus \{(v, \mathrm{false})\}
 $$
@@ -35,7 +36,7 @@ $$
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{every assignment satisfying } C_1 \text{ and } C_2 \text{ satisfies } C_1.\mathrm{resolvent}\, C_2\, v
 && (\text{soundness}) \\
 &\square \text{ derivable from } \varphi \;\Longleftrightarrow\; \varphi \text{ is unsatisfiable}
@@ -43,4 +44,4 @@ $$\begin{aligned}
 \end{aligned}
 $$
 
-_Completeness is proved by induction on the number of variables, splitting on a variable $v$ via the restriction $\varphi.\mathrm{restrict}\, v\, b$ (fix $v$ to $b$ and delete the literal falsified by $b$ from every clause). A _refutation_ is a derivation of the empty clause $\square$._
+_Completeness is proved by induction on the number of variables, splitting on a variable $v$ via the restriction $\varphi.\mathrm{restrict}\, v\, b$ (fix $v$ to $b$ and delete the literal falsified by $b$ from every clause). A *refutation* is a derivation of the empty clause $\square$._

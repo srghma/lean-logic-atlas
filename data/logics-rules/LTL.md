@@ -23,7 +23,7 @@ The temporal modalities $X$ (next), $U$ (until), $F$ (eventually), $G$ (globally
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{every LTL formula compiles to a finite nondeterministic Büchi automaton recognizing its traces}
 && (\text{Büchi compilation}) \\
 &\text{LTL satisfiability and validity are decidable}
@@ -31,3 +31,4 @@ $$\begin{aligned}
 &\text{LTL is equivalent to FO[<] on } \omega\text{-words}
 && (\text{expressive equivalence})
 \end{aligned}$$
+$$

@@ -22,7 +22,7 @@ The term formers: integer constants, variable indices, addition, and multiplicat
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{evaluation of a term agrees with the associated multivariate polynomial}
 && (\texttt{Term.eval\_toPolynomial}) \\
 &\text{renaming variables pulls back solution sets of formulas built from terms}
@@ -30,3 +30,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _This is the shared term language of the existential theory of the reals (ETR) and the full first-order theory of $\mathbb{R}$._
+$$

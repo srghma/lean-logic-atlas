@@ -18,7 +18,7 @@ A sequent $A_1, \ldots, A_n \vdash B$ is interpreted as a morphism $\llbracket A
 
 The **posetal reflection** of a bicartesian closed category $C$ (objects modulo $X \sim Y$ iff morphisms both ways exist, ordered by existence of morphisms) is a **Heyting algebra**:
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{meet} = \text{product } (\otimes), \quad \text{join} = \text{coproduct } (\amalg), \\
 &\text{implication} = \text{exponential } ({\cdot} \Rightarrow {\cdot}), \quad \top = \text{terminal}, \quad \bot = \text{initial}
 \end{aligned}$$
@@ -32,3 +32,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _Heyting algebras are exactly the thin bicartesian closed categories (their posetal reflections)._
+$$

@@ -6,21 +6,21 @@ _Semantics of Kleene's strong three-valued logic [Kleene1952]: formulas are eval
 
 ## Truth Values
 
-The truth values $\mathbf{f}$ (false), $\mathbf{u}$ (unknown), $\mathbf{t}$ (true) form a bounded linear order (the *truth order*), with meet $\sqcap$ and join $\sqcup$:
+The truth values $\mathbf{f}$ (false), $\mathbf{u}$ (unknown), $\mathbf{t}$ (true) form a bounded linear order (the _truth order_), with meet $\sqcap$ and join $\sqcup$:
 
 $$\mathbf{f} < \mathbf{u} < \mathbf{t}, \qquad \bot = \mathbf{f}, \quad \top = \mathbf{t}, \qquad a \land b = a \sqcap b = \min(a, b), \quad a \lor b = a \sqcup b = \max(a, b)$$
 
-The *complement* $a^c$ swaps $\mathbf{t}$ and $\mathbf{f}$ and fixes $\mathbf{u}$, and satisfies the De Morgan laws:
+The _complement_ $a^c$ swaps $\mathbf{t}$ and $\mathbf{f}$ and fixes $\mathbf{u}$, and satisfies the De Morgan laws:
 
 $$\mathbf{f}^c = \mathbf{t}, \qquad \mathbf{u}^c = \mathbf{u}, \qquad \mathbf{t}^c = \mathbf{f}, \qquad (a \sqcap b)^c = a^c \sqcup b^c, \quad (a \sqcup b)^c = a^c \sqcap b^c$$
 
-The *information order* $a \sqsubseteq b \;:\Longleftrightarrow\; a = \mathbf{u} \lor a = b$ is a partial order in which $\mathbf{u}$ lies below both (incomparable) definite values; every operation is monotone in it, and $\sqcap$, $\sqcup$, ${}^c$ are the greatest monotone extensions of Boolean $\&$, $\mid$, $!$.
+The _information order_ $a \sqsubseteq b \;:\Longleftrightarrow\; a = \mathbf{u} \lor a = b$ is a partial order in which $\mathbf{u}$ lies below both (incomparable) definite values; every operation is monotone in it, and $\sqcap$, $\sqcup$, ${}^c$ are the greatest monotone extensions of Boolean $\&$, $\mid$, $!$.
 
 ## Formulas and Abbreviations
 
 $$A, B ::= X \mid \neg A \mid A \land B \mid A \lor B \mid A \to B$$
 
-A *valuation* $v$ assigns a truth value to each atom, $v : \mathrm{Atom} \to \{\mathbf{f}, \mathbf{u}, \mathbf{t}\}$, and evaluation is compositional:
+A _valuation_ $v$ assigns a truth value to each atom, $v : \mathrm{Atom} \to \{\mathbf{f}, \mathbf{u}, \mathbf{t}\}$, and evaluation is compositional:
 
 $$v(\neg A) = v(A)^c, \qquad v(A \land B) = v(A) \sqcap v(B), \qquad v(A \lor B) = v(A) \sqcup v(B), \qquad v(A \to B) = v(A)^c \sqcup v(B)$$
 
@@ -28,7 +28,7 @@ $$v(\neg A) = v(A)^c, \qquad v(A \land B) = v(A) \sqcap v(B), \qquad v(A \lor B)
 
 Negation and implication (from $a \to b = a^c \sqcup b$):
 
-$$\begin{aligned}
+$$ \begin{aligned}
 \neg \mathbf{f} &= \mathbf{t} & \neg \mathbf{u} &= \mathbf{u} & \neg \mathbf{t} &= \mathbf{f} \\
 \mathbf{f} \to b &= \mathbf{t} & & & \\
 \mathbf{u} \to \mathbf{f} &= \mathbf{u} & \mathbf{u} \to \mathbf{u} &= \mathbf{u} & \mathbf{u} \to \mathbf{t} &= \mathbf{t} \\
@@ -46,3 +46,4 @@ $$v \vDash A \;:\Longleftrightarrow\; v(A) = \mathbf{t} \qquad\qquad \Gamma \vDa
 $$A \equiv B \;:\Longleftrightarrow\; \{A\} \vDash B \;\text{and}\; \{B\} \vDash A \qquad (\text{e.g. } A \to B \equiv \neg A \lor B)$$
 
 **$\mathbf{K}_3$ has no tautologies**: there is no formula $A$ with $v(A) = \mathbf{t}$ for all valuations $v$ — the valuation assigning $\mathbf{u}$ to every atom gives every formula the value $\mathbf{u}$ (`not_tautology`). Entailment nonetheless validates the expected structural facts, e.g. $A \land B \vDash A$, $A \land B \vDash B$, $A \vDash A \land A$, $A \vDash A \lor A$, and modus ponens $A, A \to B \vDash B$.
+$$

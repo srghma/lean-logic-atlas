@@ -13,6 +13,7 @@ Same as $\mathbf{GL}$: propositional modal logic with $\Box$.
 $\mathbf{S} = \mathbf{GL} + \{\Box\varphi \to \varphi\}$ (quasi-normal sum).
 
 That is, $\mathbf{S}$ is the smallest logic containing:
+
 - All axioms of $\mathbf{GL}$: K, 4, Löb
 - The T axiom: $\Box\varphi \to \varphi$
 

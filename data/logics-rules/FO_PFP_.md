@@ -2,7 +2,7 @@
 
 > **Gödel Incompleteness Status:** **Cannot prove Gödel 1 or Gödel 2 in its pure form** (over finite structures FO(PFP) captures PSPACE, hence is decidable; pure FO(PFP) cannot express arithmetic).
 
-_FO(PFP) extends first-order logic with an unrestricted, possibly non-monotone *partial* fixed-point operator on the shared operator syntax (Vardi; Abiteboul–Vianu; Immerman). An arity-$k$ binder introduces one $k$-ary relation variable and $k$ bound elements, matching the LFP shape, but with **no positivity constraint**. Given an arbitrary relation transformer $F$, we iterate from the empty relation $\emptyset$: if some stage $t$ reaches a fixed point $F^{[t+1]}\emptyset = F^{[t]}\emptyset$, the partial fixed point $\mathrm{pfpVal}\; F$ is that unique fixed point $F^{[t]}\emptyset$; otherwise (if the sequence oscillates indefinitely without stabilizing), $\mathrm{pfpVal}\; F = \emptyset$._ 
+_FO(PFP) extends first-order logic with an unrestricted, possibly non-monotone *partial* fixed-point operator on the shared operator syntax (Vardi; Abiteboul–Vianu; Immerman). An arity-$k$ binder introduces one $k$-ary relation variable and $k$ bound elements, matching the LFP shape, but with **no positivity constraint**. Given an arbitrary relation transformer $F$, we iterate from the empty relation $\emptyset$: if some stage $t$ reaches a fixed point $F^{[t+1]}\emptyset = F^{[t]}\emptyset$, the partial fixed point $\mathrm{pfpVal}\; F$ is that unique fixed point $F^{[t]}\emptyset$; otherwise (if the sequence oscillates indefinitely without stabilizing), $\mathrm{pfpVal}\; F = \emptyset$._
 
 ## Formulas and Abbreviations
 
@@ -24,7 +24,7 @@ The binder may be nested arbitrarily and used at any polarity; on a finite unive
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{finite powerset pigeonhole bound at stage } 2^{|M|^k}
 && (\text{iterate\_two\_pow\_eq\_interpretation}) \\
 &\text{on finite structures, every FO(LFP) formula agrees with its FO(PFP) semantics}
@@ -32,3 +32,4 @@ $$\begin{aligned}
 &\text{full-tuple interpretations pull back FO(PFP) sentences preserving truth}
 && (\text{tuple pullback})
 \end{aligned}$$
+$$

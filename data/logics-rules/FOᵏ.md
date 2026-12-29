@@ -25,7 +25,7 @@ Single-variable quantifiers $\exists x_i$, $\forall x_i$ range over the $k$ avai
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{the translation to ordinary first-order logic preserves truth and quantifier rank}
 && (\text{fragment of FOL}) \\
 &\text{on linear orders, } \mathrm{FO}^2 \text{ can express } \text{``there are at least } n \text{ elements'' for every } n
@@ -33,3 +33,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _The counting extension $\mathrm{C}^k$ (counting quantifiers $\exists^{\geq m}$) is in the companion file `Cᵏ.md`._
+$$

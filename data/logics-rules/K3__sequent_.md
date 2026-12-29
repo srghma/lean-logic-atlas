@@ -2,7 +2,7 @@
 
 > **Gödel Incompleteness Status:** **Cannot prove Gödel 1 or Gödel 2** (decidable, complete propositional logic; cannot express arithmetic).
 
-_A three-sided sequent calculus for $\mathbf{K}_3$ [Multlog2024, Section 3]: a sequent is a triple $\Gamma_{\mathbf{f}} \mid \Gamma_{\mathbf{u}} \mid \Gamma_{\mathbf{t}}$ of formulas, one component per truth value — here a single list of *signed formulas* $[s : A]$. A valuation satisfies a sequent when some signed formula $(s, A)$ in it has $A$ evaluating to $s$. Each connective has one rule per sign; every logical rule is sound and invertible, valuation by valuation. Formalized as `Kleene.Derivation` in `Manyvalued/Logics/Kleene/SequentCalculus/Basic.lean`._
+_A three-sided sequent calculus for $\mathbf{K}*3$ [Multlog2024, Section 3]: a sequent is a triple $\Gamma*{\mathbf{f}} \mid \Gamma_{\mathbf{u}} \mid \Gamma_{\mathbf{t}}$ of formulas, one component per truth value — here a single list of _signed formulas_ $[s : A]$. A valuation satisfies a sequent when some signed formula $(s, A)$ in it has $A$ evaluating to $s$. Each connective has one rule per sign; every logical rule is sound and invertible, valuation by valuation. Formalized as `Kleene.Derivation` in `Manyvalued/Logics/Kleene/SequentCalculus/Basic.lean`._
 
 ## Sequents and Signed Formulas
 
@@ -46,7 +46,7 @@ $$\dfrac{\Gamma, [\mathbf{f} : B], [\mathbf{u} : B] \quad \Gamma, [\mathbf{u} : 
 
 ## Key Facts (Soundness, Completeness, Cut Elimination)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\textbf{Soundness:} && \vdash \Gamma \text{ derivable} \;\Longrightarrow\; \vdash \Gamma \text{ valid} \\
 &\textbf{Completeness:} && \vdash \Gamma \text{ valid} \;\Longrightarrow\; \vdash \Gamma \text{ has a cut-free derivation} \; (\text{[Multlog2024], Theorem 12}) \\.
 &\textbf{Cut elimination:} && \text{cut-free derivations are closed under permutation and subset of sequents} \\
@@ -55,3 +55,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _Entailment is captured by the sequent $[\mathbf{f}, \mathbf{u} : \Delta], [\mathbf{t} : A]$: $\Delta \vDash A$ iff that sequent is valid, equivalently derivable._
+$$

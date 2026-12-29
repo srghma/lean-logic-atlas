@@ -279,18 +279,12 @@ function buildInfoData(db: Database, updatedAt: string): LogicInfoPayload {
 	);
 	const filesByRepoPath = new Map<string, DbRow>();
 	for (const row of fileRows) {
-		filesByRepoPath.set(
-			fileKey(enumText<RepoId>(row, 'repo_id'), text(row, 'path')),
-			row
-		);
+		filesByRepoPath.set(fileKey(enumText<RepoId>(row, 'repo_id'), text(row, 'path')), row);
 	}
 	const declarationsByRepoPath = new Map<string, DbRow[]>();
 	for (const row of declarationRows) {
 		const key = fileKey(enumText<RepoId>(row, 'repo_id'), text(row, 'path'));
-		declarationsByRepoPath.set(key, [
-			...(declarationsByRepoPath.get(key) ?? []),
-			row
-		]);
+		declarationsByRepoPath.set(key, [...(declarationsByRepoPath.get(key) ?? []), row]);
 	}
 
 	// Map implementation statuses onto the matrix cell badge vocabulary.
@@ -325,44 +319,39 @@ function buildInfoData(db: Database, updatedAt: string): LogicInfoPayload {
 		return files;
 	}
 
-	const logics: LogicFamilyInfo[] = rows(db, 'SELECT * FROM logics ORDER BY label').map(
-		(row) => {
-			const label = text(row, 'label');
-			const repos = {} as Record<RepoId, RepoLogicCell>;
-			for (const repoId of REPO_IDS) {
-				const key = rowKey(label, repoId);
-				const cellSemantic = cellSemantics.get(key);
-				const impls = implementationsByLabelRepo.get(key) ?? [];
-				const status = cellSemantic
-					? optionalText(cellSemantic, 'status')
-					: deriveImplStatus(impls);
-				// A curated cell semantics row overrides status and note entirely;
-				// implementation notes are only used when no row exists.
-				const note = cellSemantic
-					? optionalText(cellSemantic, 'note')
-					: impls.map((impl) => optionalText(impl, 'note')).find((n) => n !== undefined);
-				repos[repoId] = {
-					present: impls.length > 0 || cellSemantic !== undefined,
-					files: cellFiles(repoId, impls),
-					...(status === undefined ? {} : { status: status as ImplStatus }),
-					...(note === undefined ? {} : { note }),
-					grammars: grammars.get(key) ?? []
-				};
-			}
-			return {
-				id: label,
-				shortName: label,
-				fullName: text(row, 'subtitle'),
-				family: enumText<LogicCategory>(row, 'family_id'),
-				description: text(row, 'description'),
-				differences: text(row, 'differences'),
-				repos
+	const logics: LogicFamilyInfo[] = rows(db, 'SELECT * FROM logics ORDER BY label').map((row) => {
+		const label = text(row, 'label');
+		const repos = {} as Record<RepoId, RepoLogicCell>;
+		for (const repoId of REPO_IDS) {
+			const key = rowKey(label, repoId);
+			const cellSemantic = cellSemantics.get(key);
+			const impls = implementationsByLabelRepo.get(key) ?? [];
+			const status = cellSemantic ? optionalText(cellSemantic, 'status') : deriveImplStatus(impls);
+			// A curated cell semantics row overrides status and note entirely;
+			// implementation notes are only used when no row exists.
+			const note = cellSemantic
+				? optionalText(cellSemantic, 'note')
+				: impls.map((impl) => optionalText(impl, 'note')).find((n) => n !== undefined);
+			repos[repoId] = {
+				present: impls.length > 0 || cellSemantic !== undefined,
+				files: cellFiles(repoId, impls),
+				...(status === undefined ? {} : { status: status as ImplStatus }),
+				...(note === undefined ? {} : { note }),
+				grammars: grammars.get(key) ?? []
 			};
 		}
-	);
+		return {
+			id: label,
+			shortName: label,
+			fullName: text(row, 'subtitle'),
+			family: enumText<LogicCategory>(row, 'family_id'),
+			description: text(row, 'description'),
+			differences: text(row, 'differences'),
+			repos
+		};
+	});
 	return { schemaVersion: 1, updatedAt, categories, logics };
 }
-
 
 export function buildSqliteWebPayload(
 	db: Database,

@@ -14,21 +14,21 @@ A postcondition that bounds the charge expresses an amortized inequality directl
 
 ## Identity, Cut, and Structural Rules
 
-$$\dfrac{}{D.\mathrm{wp}\; charge\; \mathrm{pure}\; v\; Q\; s} \quad (\mathrm{wp\_pure})
+$$ \dfrac{}{D.\mathrm{wp}; charge; \mathrm{pure}; v; Q; s} \quad (\mathrm{wp_pure})
 \qquad
 \dfrac{D.\mathrm{wp}\; charge\; p_1\; (\lambda a\, s'\, t \Rightarrow D_2.\mathrm{wp}\; charge\; (p_2\; a)\; Q\; s' \;\land\; t_1 + t_2 = t)\; s}{D.\mathrm{wp}\; charge\; (p_1 \mathbin{;} p_2)\; Q\; s} \quad (\mathrm{wp\_lift\_bind})
 $$
 
 ## Connective Rules
 
-$$\dfrac{}{D.\mathrm{wp}\; (\lambda\, \_\, \_ \Rightarrow 1)\; p\; Q\; s} \quad (\text{with unit charge, the cost is the number of operations — } \mathrm{wp\_one\_iff})
+$$ \dfrac{}{D.\mathrm{wp}; (\lambda, _, _ \Rightarrow 1); p; Q; s} \quad (\text{with unit charge, the cost is the number of operations — } \mathrm{wp_one_iff})
 $$
 
 Sequencing and consequence: `wp_bind`, `wp_mono`.
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{the weakest precondition holds exactly when the run is admissible and the postcondition holds of its answer, final state, and total charge}
 && (\mathrm{wp\_iff}) \\
 &\text{with charge } \lambda\, \_\, \_ \Rightarrow 1 \text{, the cost is the number of operations}
@@ -36,3 +36,4 @@ $$\begin{aligned}
 &\text{over } Memory.spec\; w \text{ with } Memory.charge \text{, it is the memory cost}
 && (\text{instantiation})
 \end{aligned}$$
+$$

@@ -22,7 +22,7 @@ No inference rules — the certificate identity is the entire proof object.
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{every common zero of the inputs is a zero of the proved polynomial}
 && (\text{soundness}) \\
 &\text{over nontrivial coefficients, a refutable system has no common zero}
@@ -31,3 +31,4 @@ $$\begin{aligned}
 &\qquad \text{by one of degree} \leq d_0 \cdot \text{size}
 && (\text{degree control by gap truncation})
 \end{aligned}$$
+$$

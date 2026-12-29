@@ -24,7 +24,7 @@ Both quantifier kinds nest in either order: element quantifiers $\forall x$, $\e
 
 ## Additional Laws (if applicable)
 
-$$\begin{aligned}
+$$ \begin{aligned}
 &\text{SO contains ESO and is closed under complement}
 && (\text{Definable.of\_eso, Definable.compl}) \\
 &\text{under full semantics, SOL categorically characterizes the standard model of arithmetic (second-order Peano axioms)}
@@ -32,3 +32,4 @@ $$\begin{aligned}
 \end{aligned}$$
 
 _Complexity capture is a separate result; the Foundation repository provides the second-order LK sequent calculus and Tarski semantics._
+$$

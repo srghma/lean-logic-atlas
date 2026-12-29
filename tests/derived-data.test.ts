@@ -46,17 +46,19 @@ describe('config- and directory-derived data', () => {
 			}
 			const implFiles = new Map<string, Set<string>>();
 			for (const row of db
-				.query(`SELECT i.logic_label, COALESCE(i.repo_id, d.repo_id) AS repo_id,
+				.query(
+					`SELECT i.logic_label, COALESCE(i.repo_id, d.repo_id) AS repo_id,
 				               COALESCE(i.file, d.path) AS file
-				        FROM implementations i LEFT JOIN declarations d ON i.decl_id = d.id`)
+				        FROM implementations i LEFT JOIN declarations d ON i.decl_id = d.id`
+				)
 				.all() as ImplementationRow[]) {
 				const key = JSON.stringify([row.logic_label, row.repo_id]);
 				implFiles.set(key, new Set([...(implFiles.get(key) ?? []), row.file]));
 			}
 			const knownFiles = new Set(
-				(
-					db.query('SELECT repo_id, path FROM repo_files').all() as RepoFileRow[]
-				).map((row) => JSON.stringify([row.repo_id, row.path]))
+				(db.query('SELECT repo_id, path FROM repo_files').all() as RepoFileRow[]).map((row) =>
+					JSON.stringify([row.repo_id, row.path])
+				)
 			);
 
 			for (const logic of payload.infoData.logics) {
